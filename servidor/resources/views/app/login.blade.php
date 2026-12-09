@@ -15,8 +15,9 @@
             </div>
 
             @if(session('mensaje'))
-                <div style="background: #e6f4ea; color: #137333; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.88rem; margin-bottom: 1.25rem; font-weight: 500;">
-                    ✓ {{ session('mensaje') }}
+                <div style="background: var(--verde-pastel); color: var(--primary); padding: 0.85rem 1rem; border-radius: 12px; font-size: 0.88rem; margin-bottom: 1.25rem; font-weight: 600; display:flex; align-items:center; gap:0.5rem;">
+                    <x-pk-icon name="check-circle" size="18" />
+                    <span>{{ session('mensaje') }}</span>
                 </div>
             @endif
 
@@ -30,37 +31,38 @@
 
             <form method="POST" action="/app/login/entrar">
                 @csrf
-                <div style="text-align: left; margin-bottom: 1.15rem;">
-                    <label for="correo" style="display:block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">
+                <div style="text-align: left; margin-bottom: 0.9rem;">
+                    <label for="correo" style="display:block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem;">
                         Correo Institucional UTB
                     </label>
                     <input type="email" id="correo" name="correo" placeholder="ejemplo@est.utb.edu.ec" required
                            autocomplete="username"
-                           class="form-control" style="width:100%; padding:0.75rem 1rem; border:1.5px solid var(--border); border-radius:10px; font-size:0.95rem;"
+                           class="form-control"
                            value="{{ old('correo') }}" autofocus>
                 </div>
 
                 <div style="text-align: left; margin-bottom: 1rem;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-                        <label for="contrasena" style="font-size: 0.85rem; font-weight: 600; margin:0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem;">
+                        <label for="contrasena" style="font-size: 0.82rem; font-weight: 600; margin:0;">
                             Contraseña
                         </label>
-                        <a href="/app/olvide-contrasena" style="font-size: 0.8rem; color: var(--primary); text-decoration: none; font-weight: 600;">
+                        <a href="/app/olvide-contrasena" style="font-size: 0.78rem; color: var(--primary); text-decoration: none; font-weight: 600;">
                             ¿Olvidaste tu contraseña?
                         </a>
                     </div>
                     <div style="position: relative;">
                         <input type="password" id="contrasena" name="contrasena" placeholder="••••••••" required
                                autocomplete="current-password"
-                               class="form-control" style="width:100%; padding:0.75rem 2.5rem 0.75rem 1rem; border:1.5px solid var(--border); border-radius:10px; font-size:0.95rem;">
-                        <button type="button" onclick="togglePass('contrasena')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.1rem;">
-                            👁️
+                               class="form-control" style="padding-right: 2.5rem;">
+                        <button type="button" onclick="togglePass('contrasena')" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--icono-inactivo); display:flex;" aria-label="Mostrar u ocultar contraseña">
+                            <x-pk-icon name="eye" size="18" />
                         </button>
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width:100%; font-size: 1rem; min-height:46px; border-radius:10px; font-weight:700;">
-                    Iniciar Sesión →
+                <button type="submit" class="btn btn-primary" style="width:100%; height:44px; font-size: 0.95rem;">
+                    <span>Iniciar Sesión</span>
+                    <x-pk-icon name="arrow-right" size="16" />
                 </button>
             </form>
 

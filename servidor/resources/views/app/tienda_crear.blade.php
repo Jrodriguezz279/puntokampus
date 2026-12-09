@@ -5,9 +5,11 @@
 @section('content')
 
     <div style="max-width: 640px; margin: 1rem auto;">
-        <div class="card" style="padding: 1.75rem;">
-            <div style="font-size: 2.5rem; text-align: center; margin-bottom: 0.5rem;">🏪</div>
-            <h1 style="font-size: 1.35rem; font-weight: 800; text-align: center; color: var(--primary); margin:0;">
+        <div class="card" style="padding: 1.5rem;">
+            <div style="width:52px; height:52px; border-radius:16px; background:var(--verde-pastel); color:var(--verde-principal); display:flex; align-items:center; justify-content:center; margin:0 auto 0.65rem;">
+                <x-pk-icon name="store" size="26" />
+            </div>
+            <h1 style="font-size: 1.25rem; font-weight: 800; text-align: center; color: var(--primary); margin:0;">
                 Empezar a vender en PuntoKampus
             </h1>
             <p style="font-size: 0.88rem; color: var(--text-muted); text-align: center; margin: 0.4rem 0 1.5rem;">
@@ -98,17 +100,12 @@
                               class="form-control" style="width:100%; padding:0.65rem 0.85rem; border:1px solid var(--border); border-radius:8px;" maxlength="300">{{ old('descripcion') }}</textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="font-size:1rem; min-height:46px;">
-                    Crear mi Tienda en PuntoKampus 🎉
+                <button type="submit" class="btn btn-primary" style="font-size:0.95rem; height:44px;">
+                    <x-pk-icon name="store" size="17" />
+                    <span>Crear mi Tienda en PuntoKampus</span>
                 </button>
             </form>
         </div>
-    </div>
-
-@endsection
-                Crear y Publicar mi Tienda 🚀
-            </button>
-        </form>
     </div>
 
 @endsection

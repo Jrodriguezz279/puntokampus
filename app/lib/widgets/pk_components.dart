@@ -108,7 +108,7 @@ class PKTarjeta extends StatelessWidget {
       decoration: BoxDecoration(
         color: PKColors.tarjeta,
         borderRadius: PKRadii.tarjetaAll,
-        border: Border.all(color: PKColors.borde),
+        border: Border.all(color: const Color(0x99E5E0D6)),
         boxShadow: PKShadows.tarjeta,
       ),
       child: Material(
@@ -1140,6 +1140,46 @@ class _PKWheelTimePickerState extends State<PKWheelTimePicker> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Fila compacta de metadatos con ícono vectorial profesional y texto adaptable.
+class PKInfoLinea extends StatelessWidget {
+  final IconData icono;
+  final String texto;
+  final Color? iconColor;
+  final TextStyle? style;
+  final double iconSize;
+
+  const PKInfoLinea({
+    super.key,
+    required this.icono,
+    required this.texto,
+    this.iconColor,
+    this.style,
+    this.iconSize = 14,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = style ?? PKTextStyles.etiqueta;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Icon(
+          icono,
+          size: iconSize,
+          color: iconColor ?? textStyle.color ?? PKColors.secundario,
+        ),
+        const SizedBox(width: 5),
+        Expanded(
+          child: Text(
+            texto,
+            style: textStyle,
+          ),
+        ),
+      ],
     );
   }
 }

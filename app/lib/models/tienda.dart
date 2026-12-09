@@ -65,8 +65,8 @@ class Tienda {
 
   String get textoEstrellas =>
       (estrellasPromedio != null && estrellasTotal > 0)
-          ? '⭐ ${estrellasPromedio!.toStringAsFixed(1)} ($estrellasTotal)'
-          : '⭐ Nueva';
+          ? '${estrellasPromedio!.toStringAsFixed(1)} ($estrellasTotal)'
+          : 'Nueva';
 
   factory Tienda.fromJson(Map<String, dynamic> json) {
     var rawProds = json['productos'] as List<dynamic>? ?? [];

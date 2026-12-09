@@ -677,17 +677,24 @@ class _CarruselOfertas extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: PKColors.primario,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Text(
-                  '🔥 OFERTAS',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.bold,
-                    color: PKColors.sobrePrimario,
-                    letterSpacing: 0.5,
-                    fontFamily: 'DMSans',
-                  ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.local_fire_department_rounded, size: 13, color: PKColors.sobrePrimario),
+                    SizedBox(width: 4),
+                    Text(
+                      'OFERTAS',
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: PKColors.sobrePrimario,
+                        letterSpacing: 0.5,
+                        fontFamily: 'DMSans',
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -809,11 +816,19 @@ class _CarruselOfertas extends StatelessWidget {
                                 ],
                               ),
                               if (p.tiendaNombre != null)
-                                Text(
-                                  '🏪 ${p.tiendaNombre}',
-                                  style: const TextStyle(fontSize: 10, color: PKColors.secundario, fontFamily: 'DMSans'),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                Row(
+                                  children: [
+                                    const Icon(Icons.storefront_outlined, size: 11, color: PKColors.secundario),
+                                    const SizedBox(width: 3),
+                                    Expanded(
+                                      child: Text(
+                                        '${p.tiendaNombre}',
+                                        style: const TextStyle(fontSize: 10, color: PKColors.secundario, fontFamily: 'DMSans'),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                             ],
                           ),
@@ -1044,7 +1059,13 @@ class _TiendaScreenState extends State<TiendaScreen> {
                               const PKInsigniaMatriculado(),
                             if (t.puntoEntrega != null) ...[
                               const SizedBox(height: PKSpacing.xs),
-                              Text('📍 ${t.puntoEntrega!.nombre}', style: PKTextStyles.etiqueta),
+                              Row(
+                                children: [
+                                  const Icon(Icons.place_outlined, size: 14, color: PKColors.primario),
+                                  const SizedBox(width: 4),
+                                  Expanded(child: Text(t.puntoEntrega!.nombre, style: PKTextStyles.etiqueta)),
+                                ],
+                              ),
                             ],
                           ],
                         ),
@@ -1350,9 +1371,16 @@ class _ProductoScreenState extends State<ProductoScreen> {
                     ),
                   ),
                 ] else
-                  const Text(
-                    '✨ Nueva',
-                    style: TextStyle(fontSize: 12, color: PKColors.secundario, fontFamily: 'DMSans'),
+                  const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.auto_awesome_rounded, size: 13, color: PKColors.secundario),
+                      SizedBox(width: 4),
+                      Text(
+                        'Nueva',
+                        style: TextStyle(fontSize: 12, color: PKColors.secundario, fontFamily: 'DMSans'),
+                      ),
+                    ],
                   ),
               ],
             ),

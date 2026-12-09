@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 /// ──────────────────────────────────────────────────────────────────────────
 class PKRadii {
   PKRadii._();
-  static const double tarjeta    = 16;
-  static const double boton      = 12;
-  static const double campo      = 12;
+  static const double tarjeta    = 20;
+  static const double boton      = 14;
+  static const double campo      = 14;
   static const double chip       = 999;
-  static const double imagen     = 12;
-  static const double modal      = 16;
+  static const double imagen     = 14;
+  static const double modal      = 24;
 
   static BorderRadius get tarjetaAll => BorderRadius.circular(tarjeta);
   static BorderRadius get botonAll   => BorderRadius.circular(boton);
@@ -28,8 +28,15 @@ class PKShadows {
   static const List<BoxShadow> tarjeta = [
     BoxShadow(
       color: Color(0x0D19291D), // verde oscuro 5%
-      offset: Offset(0, 2),
-      blurRadius: 12,
+      offset: Offset(0, 4),
+      blurRadius: 16,
+      spreadRadius: -2,
+    ),
+    BoxShadow(
+      color: Color(0x0819291D), // profundidad sutil
+      offset: Offset(0, 12),
+      blurRadius: 28,
+      spreadRadius: -6,
     ),
   ];
 }

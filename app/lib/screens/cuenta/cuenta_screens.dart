@@ -80,26 +80,47 @@ class CuentaScreen extends StatelessWidget {
                         Text(u.correo, style: PKTextStyles.etiqueta),
                         if (u.carrera != null) ...[
                           const SizedBox(height: 2),
-                          Text('🎓 ${u.carrera}', style: PKTextStyles.etiqueta),
+                          Row(
+                            children: [
+                              const Icon(Icons.school_outlined, size: 14, color: PKColors.secundario),
+                              const SizedBox(width: 4),
+                              Flexible(child: Text('${u.carrera}', style: PKTextStyles.etiqueta, overflow: TextOverflow.ellipsis)),
+                            ],
+                          ),
                         ],
                         const SizedBox(height: PKSpacing.xs),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: PKColors.fondo,
-                            borderRadius: BorderRadius.circular(6),
+                            borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: PKColors.borde),
                           ),
-                          child: Text(
-                            (u.estrellasPromedio != null && u.estrellasTotal > 0)
-                                ? '⭐ ${u.estrellasPromedio!.toStringAsFixed(1)} (${u.estrellasTotal} calificaciones)'
-                                : '⭐ Todavía no tienes calificaciones',
-                            style: PKTextStyles.etiqueta.copyWith(
-                              color: (u.estrellasPromedio != null && u.estrellasTotal > 0)
-                                  ? PKColors.alerta
-                                  : PKColors.secundario,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.star_rounded,
+                                size: 14,
+                                color: (u.estrellasPromedio != null && u.estrellasTotal > 0)
+                                    ? PKColors.amarilloDorado
+                                    : PKColors.secundario,
+                              ),
+                              const SizedBox(width: 4),
+                              Flexible(
+                                child: Text(
+                                  (u.estrellasPromedio != null && u.estrellasTotal > 0)
+                                      ? '${u.estrellasPromedio!.toStringAsFixed(1)} (${u.estrellasTotal} calificaciones)'
+                                      : 'Todavía no tienes calificaciones',
+                                  style: PKTextStyles.etiqueta.copyWith(
+                                    color: (u.estrellasPromedio != null && u.estrellasTotal > 0)
+                                        ? PKColors.alerta
+                                        : PKColors.secundario,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],

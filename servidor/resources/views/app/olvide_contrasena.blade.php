@@ -4,12 +4,12 @@
 
 @section('content')
 
-    <div style="max-width: 460px; margin: 2rem auto;">
-        <div class="card" style="padding: 2.25rem 2rem; border-radius: 16px;">
-            <div style="text-align: center; margin-bottom: 1.5rem;">
-                <img src="/images/nutria_curiosa.png" alt="Mascota PuntoKampus" width="88" height="110" style="object-fit:contain; margin: 0 auto 0.35rem; display:block;">
-                <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 0;">Recuperar Contraseña</h1>
-                <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.35rem 0 0;">
+    <div style="max-width: 440px; margin: 1.5rem auto;">
+        <div class="card" style="padding: 2rem 1.75rem; border-radius: 24px; box-shadow: var(--shadow-lg);">
+            <div style="text-align: center; margin-bottom: 1.35rem;">
+                <img src="/images/nutria_curiosa.png" alt="Mascota PuntoKampus" width="82" height="102" style="object-fit:contain; margin: 0 auto 0.35rem; display:block;">
+                <h1 style="font-size: 1.4rem; font-weight: 800; color: var(--primary); margin: 0;">Recuperar Contraseña</h1>
+                <p style="font-size: 0.86rem; color: var(--text-muted); margin: 0.3rem 0 0;">
                     Ingresa tu correo institucional para enviarte un código de restablecimiento.
                 </p>
             </div>
@@ -37,8 +37,9 @@
                     </span>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width:100%; font-size: 1rem; min-height:46px; border-radius:10px; font-weight:700;">
-                    Enviar código de recuperación ✉️
+                <button type="submit" class="btn btn-primary" style="width:100%; font-size: 0.96rem; min-height:46px; border-radius:14px; font-weight:700;">
+                    <x-pk-icon name="mail" size="18" />
+                    Enviar código de recuperación
                 </button>
             </form>
 

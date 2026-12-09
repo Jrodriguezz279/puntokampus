@@ -118,19 +118,26 @@ class StoreCard extends StatelessWidget {
                           if (!tienda.puedeRecibirPedidos) ...[
                             const SizedBox(width: PKSpacing.sm),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                               decoration: BoxDecoration(
                                 color: PKColors.avisoFondo,
-                                borderRadius: BorderRadius.circular(6),
+                                borderRadius: BorderRadius.circular(8),
                               ),
-                              child: const Text(
-                                '⏸ Pausada',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: PKColors.avisoTextoOscuro,
-                                  fontFamily: 'DMSans',
-                                ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.pause_rounded, size: 12, color: PKColors.avisoTextoOscuro),
+                                  SizedBox(width: 3),
+                                  Text(
+                                    'Pausada',
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      color: PKColors.avisoTextoOscuro,
+                                      fontFamily: 'DMSans',
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
@@ -243,15 +250,22 @@ class StoreCard extends StatelessWidget {
     }
     return const Padding(
       padding: EdgeInsets.only(right: 6),
-      child: Text(
-        '✨ Nueva',
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: PKColors.secundario,
-          fontStyle: FontStyle.italic,
-          fontFamily: 'DMSans',
-        ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.auto_awesome_rounded, size: 12, color: PKColors.secundario),
+          SizedBox(width: 3),
+          Text(
+            'Nueva',
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+              color: PKColors.secundario,
+              fontStyle: FontStyle.italic,
+              fontFamily: 'DMSans',
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -608,16 +622,24 @@ class ProductGridCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (producto.tiendaNombre != null && producto.tiendaNombre!.isNotEmpty)
-                            Text(
-                              '🏪 ${producto.tiendaNombre}',
-                              style: const TextStyle(
-                                fontSize: 10,
-                                color: PKColors.secundario,
-                                fontWeight: FontWeight.w500,
-                                fontFamily: 'DMSans',
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            Row(
+                              children: [
+                                const Icon(Icons.storefront_outlined, size: 11, color: PKColors.secundario),
+                                const SizedBox(width: 3),
+                                Expanded(
+                                  child: Text(
+                                    '${producto.tiendaNombre}',
+                                    style: const TextStyle(
+                                      fontSize: 10,
+                                      color: PKColors.secundario,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: 'DMSans',
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
                             ),
                           const SizedBox(height: 2),
                           Text(

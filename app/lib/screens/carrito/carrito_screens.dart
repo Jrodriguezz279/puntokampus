@@ -421,7 +421,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       return DropdownButtonFormField<int>(
                         value: vitrina.puntosEntrega.any((p) => p.id == selectedPuntoId) ? selectedPuntoId : null,
                         items: vitrina.puntosEntrega
-                            .map((p) => DropdownMenuItem<int>(value: p.id, child: Text('📍 ${p.nombre}', style: PKTextStyles.cuerpo)))
+                            .map((p) => DropdownMenuItem<int>(
+                                  value: p.id,
+                                  child: Row(
+                                    children: [
+                                      const Icon(Icons.place_outlined, size: 16, color: PKColors.primario),
+                                      const SizedBox(width: 6),
+                                      Flexible(child: Text(p.nombre, style: PKTextStyles.cuerpo, overflow: TextOverflow.ellipsis)),
+                                    ],
+                                  ),
+                                ))
                             .toList(),
                         onChanged: (val) => setState(() => _puntoSeleccionadoId = val),
                       );
@@ -507,11 +516,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   const SizedBox(height: PKSpacing.base),
                   Row(
                     children: [
-                      _buildMetodoPago('efectivo', '💵 Efectivo'),
+                      _buildMetodoPago('efectivo', 'Efectivo', Icons.payments_outlined),
                       const SizedBox(width: PKSpacing.sm),
-                      _buildMetodoPago('transferencia', '🏦 Transfer.'),
+                      _buildMetodoPago('transferencia', 'Transfer.', Icons.account_balance_outlined),
                       const SizedBox(width: PKSpacing.sm),
-                      _buildMetodoPago('deuna', '📱 Deuna'),
+                      _buildMetodoPago('deuna', 'Deuna', Icons.qr_code_2_rounded),
                     ],
                   ),
                 ],
@@ -543,13 +552,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildMetodoPago(String valor, String etiqueta) {
+  Widget _buildMetodoPago(String valor, String etiqueta, IconData icono) {
     final isSelected = _formaPago == valor;
     return Expanded(
       child: GestureDetector(
         onTap: () => setState(() => _formaPago = valor),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: PKSpacing.md),
+          padding: const EdgeInsets.symmetric(vertical: PKSpacing.md, horizontal: 4),
           decoration: BoxDecoration(
             color: isSelected ? PKColors.primarioSuave : PKColors.tarjeta,
             borderRadius: PKRadii.botonAll,
@@ -558,14 +567,28 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               width: isSelected ? 2 : 1,
             ),
           ),
-          child: Center(
-            child: Text(
-              etiqueta,
-              style: PKTextStyles.etiqueta.copyWith(
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                color: isSelected ? PKColors.primarioSuaveTexto : PKColors.titulo,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icono,
+                size: 16,
+                color: isSelected ? PKColors.primarioSuaveTexto : PKColors.secundario,
               ),
-            ),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  etiqueta,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: PKTextStyles.etiqueta.copyWith(
+                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                    color: isSelected ? PKColors.primarioSuaveTexto : PKColors.titulo,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),

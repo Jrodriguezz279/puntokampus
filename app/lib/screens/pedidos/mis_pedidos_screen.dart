@@ -316,18 +316,18 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
                                   ),
                                   if (p.creadoEn != null && p.creadoEn!.isNotEmpty) ...[
                                     const SizedBox(height: 2),
-                                    Text('🗓️ Realizado el: ${p.fechaHoraCreacionFormateada}', style: PKTextStyles.etiqueta),
+                                    PKInfoLinea(icono: Icons.calendar_today_outlined, texto: 'Realizado el: ${p.fechaHoraCreacionFormateada}'),
                                   ],
                                   if (p.horaEntrega != null && p.horaEntrega!.isNotEmpty) ...[
                                     const SizedBox(height: 2),
-                                    Text('⏰ Entrega: ${p.fechaHoraEntregaFormateada}', style: PKTextStyles.etiqueta),
+                                    PKInfoLinea(icono: Icons.schedule_outlined, texto: 'Entrega: ${p.fechaHoraEntregaFormateada}'),
                                   ],
                                   if (p.puntoEntrega != null) ...[
                                     const SizedBox(height: 2),
-                                    Text('📍 Entrega: ${p.puntoEntrega}', style: PKTextStyles.etiqueta),
+                                    PKInfoLinea(icono: Icons.place_outlined, texto: 'Entrega: ${p.puntoEntrega}'),
                                   ],
                                   const SizedBox(height: 2),
-                                  Text('💳 Pago: ${p.formaPago}', style: PKTextStyles.etiqueta),
+                                  PKInfoLinea(icono: Icons.payments_outlined, texto: 'Pago: ${p.formaPago}'),
                                   if (p.formaPago.toLowerCase() == 'deuna') ...[
                                     const SizedBox(height: PKSpacing.xs),
                                     Container(
@@ -379,13 +379,17 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
                                   if (p.esEntregado) ...[
                                     const SizedBox(height: PKSpacing.xs),
                                     if (p.calificacionDada != null)
-                                      Text(
-                                        '⭐ Calificaste con ${p.calificacionDada} estrellas',
+                                      PKInfoLinea(
+                                        icono: Icons.star_rounded,
+                                        iconColor: PKColors.amarilloDorado,
+                                        texto: 'Calificaste con ${p.calificacionDada} estrellas',
                                         style: PKTextStyles.etiqueta.copyWith(color: PKColors.amarilloDorado, fontWeight: FontWeight.w700),
                                       ),
                                     if (p.calificacionRecibida != null)
-                                      Text(
-                                        '⭐ Calificación recibida: ${p.calificacionRecibida} estrellas',
+                                      PKInfoLinea(
+                                        icono: Icons.star_rounded,
+                                        iconColor: PKColors.primario,
+                                        texto: 'Calificación recibida: ${p.calificacionRecibida} estrellas',
                                         style: PKTextStyles.etiqueta.copyWith(color: PKColors.primario, fontWeight: FontWeight.w600),
                                       ),
                                     if (p.puedeCalificar) ...[

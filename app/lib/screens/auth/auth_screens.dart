@@ -973,7 +973,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: PKSpacing.sm),
-              Text('¡Casi listo! 👋', style: PKTextStyles.tituloPantalla),
+              Text('¡Casi listo!', style: PKTextStyles.tituloPantalla),
               const SizedBox(height: PKSpacing.sm),
               Text(
                 'Indícanos tus datos para identificarte al comprar y coordinar entregas.',

@@ -207,9 +207,9 @@ class _MiTiendaScreenState extends State<MiTiendaScreen> {
                     ),
                     const SizedBox(height: PKSpacing.sm),
                     if (t.puntoEntrega != null)
-                      Text('📍 Entrega: ${t.puntoEntrega!.nombre}', style: PKTextStyles.etiqueta),
+                      PKInfoLinea(icono: Icons.place_outlined, texto: 'Entrega: ${t.puntoEntrega!.nombre}'),
                     if (t.horario != null)
-                      Text('⏰ Horario: ${t.horario}', style: PKTextStyles.etiqueta),
+                      PKInfoLinea(icono: Icons.schedule_outlined, texto: 'Horario: ${t.horario}'),
                   ],
                 ),
               ),
@@ -766,7 +766,16 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
                       value: vitrina.puntosEntrega.any((p) => p.id == selectedPuntoId) ? selectedPuntoId : null,
                       hint: const Text('Selecciona un punto de entrega'),
                       items: vitrina.puntosEntrega
-                          .map((p) => DropdownMenuItem<int>(value: p.id, child: Text('📍 ${p.nombre}', style: PKTextStyles.cuerpo)))
+                          .map((p) => DropdownMenuItem<int>(
+                                value: p.id,
+                                child: Row(
+                                  children: [
+                                    const Icon(Icons.place_outlined, size: 16, color: PKColors.primario),
+                                    const SizedBox(width: 6),
+                                    Flexible(child: Text(p.nombre, style: PKTextStyles.cuerpo, overflow: TextOverflow.ellipsis)),
+                                  ],
+                                ),
+                              ))
                           .toList(),
                       onChanged: (val) => setState(() => _puntoId = val),
                     ),
@@ -1368,7 +1377,14 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             ),
-            child: const Text('✓ Confirmar entrega', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.check_circle_outline_rounded, size: 18),
+                SizedBox(width: 6),
+                Text('Confirmar entrega', style: TextStyle(fontWeight: FontWeight.bold)),
+              ],
+            ),
           ),
         ],
       ),
@@ -1601,29 +1617,33 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                               Text('Comprador: ${p.nombreComprador ?? "Estudiante"}', style: PKTextStyles.etiqueta),
                               if (p.creadoEn != null && p.creadoEn!.isNotEmpty) ...[
                                 const SizedBox(height: 2),
-                                Text('🗓️ Realizado el: ${p.fechaHoraCreacionFormateada}', style: PKTextStyles.etiqueta),
+                                PKInfoLinea(icono: Icons.calendar_today_outlined, texto: 'Realizado el: ${p.fechaHoraCreacionFormateada}'),
                               ],
                               if (p.horaEntrega != null && p.horaEntrega!.isNotEmpty) ...[
                                 const SizedBox(height: 2),
-                                Text('⏰ Entrega: ${p.fechaHoraEntregaFormateada}', style: PKTextStyles.etiqueta),
+                                PKInfoLinea(icono: Icons.schedule_outlined, texto: 'Entrega: ${p.fechaHoraEntregaFormateada}'),
                               ],
                               if (p.compradorEstrellas != null) ...[
                                 const SizedBox(height: 2),
-                                Text(
-                                  '⭐ Comprador: ${(p.compradorEstrellas!['promedio'] as num).toStringAsFixed(1)} (${p.compradorEstrellas!['total']} pedidos)',
+                                PKInfoLinea(
+                                  icono: Icons.star_rounded,
+                                  iconColor: PKColors.amarilloDorado,
+                                  texto: 'Comprador: ${(p.compradorEstrellas!['promedio'] as num).toStringAsFixed(1)} (${p.compradorEstrellas!['total']} pedidos)',
                                   style: PKTextStyles.etiqueta.copyWith(color: PKColors.amarilloDorado, fontWeight: FontWeight.w700),
                                 ),
                               ] else ...[
                                 const SizedBox(height: 2),
-                                Text(
-                                  '⭐ Comprador nuevo',
+                                PKInfoLinea(
+                                  icono: Icons.star_outline_rounded,
+                                  iconColor: PKColors.secundario,
+                                  texto: 'Comprador nuevo',
                                   style: PKTextStyles.etiqueta.copyWith(color: PKColors.secundario),
                                 ),
                               ],
                               Text('Total: \$${p.total.toStringAsFixed(2)} • Pago: ${p.formaPago}', style: PKTextStyles.cuerpo.copyWith(fontWeight: FontWeight.w600)),
                               if (p.puntoEntrega != null) ...[
                                 const SizedBox(height: 2),
-                                Text('📍 Entrega: ${p.puntoEntrega}', style: PKTextStyles.etiqueta),
+                                PKInfoLinea(icono: Icons.place_outlined, texto: 'Entrega: ${p.puntoEntrega}'),
                               ],
                               if (p.items.isNotEmpty) ...[
                                 const SizedBox(height: PKSpacing.xs),
@@ -1668,7 +1688,8 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                       children: [
                                         Row(
                                           children: [
-                                            const Text('📱 ', style: TextStyle(fontSize: 16)),
+                                            const Icon(Icons.qr_code_scanner_rounded, size: 17, color: PKColors.primario),
+                                            const SizedBox(width: 6),
                                             Text(
                                               'Confirmar entrega con QR o código',
                                               style: PKTextStyles.etiqueta.copyWith(
@@ -1749,7 +1770,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                                       ),
                                                     )
                                                   : const Text(
-                                                      '✓ Confirmar\nentrega',
+                                                      'Confirmar\nentrega',
                                                       textAlign: TextAlign.center,
                                                       style: TextStyle(fontWeight: FontWeight.bold),
                                                     ),
@@ -1785,13 +1806,17 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                               if (p.esEntregado) ...[
                               const SizedBox(height: PKSpacing.sm),
                               if (p.calificacionDada != null)
-                                Text(
-                                  '⭐ Calificaste al comprador con ${p.calificacionDada} estrellas',
+                                PKInfoLinea(
+                                  icono: Icons.star_rounded,
+                                  iconColor: PKColors.amarilloDorado,
+                                  texto: 'Calificaste al comprador con ${p.calificacionDada} estrellas',
                                   style: PKTextStyles.etiqueta.copyWith(color: PKColors.amarilloDorado, fontWeight: FontWeight.w700),
                                 ),
                               if (p.calificacionRecibida != null)
-                                Text(
-                                  '⭐ Calificación recibida: ${p.calificacionRecibida} estrellas',
+                                PKInfoLinea(
+                                  icono: Icons.star_rounded,
+                                  iconColor: PKColors.primario,
+                                  texto: 'Calificación recibida: ${p.calificacionRecibida} estrellas',
                                   style: PKTextStyles.etiqueta.copyWith(color: PKColors.primario, fontWeight: FontWeight.w600),
                                 ),
                               if (p.puedeCalificar) ...[

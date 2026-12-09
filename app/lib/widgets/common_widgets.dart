@@ -32,7 +32,7 @@ class EmptyStateWidget extends StatelessWidget {
 
   const EmptyStateWidget({
     super.key,
-    this.icon = '📦',
+    this.icon = '',
     required this.message,
     this.buttonText,
     this.onButtonPressed,

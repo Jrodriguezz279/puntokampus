@@ -50,16 +50,18 @@
             --text-muted: var(--texto-secundario);
             --border: var(--borde);
 
-            /* Radii */
-            --radius: 16px;
+            /* Bordes redondeados con vida */
+            --radius: 20px;
+            --radius-lg: 24px;
             --radius-md: 12px;
-            --radius-sm: 8px;
+            --radius-sm: 10px;
             --radius-pill: 9999px;
 
-            /* Elevation */
-            --shadow-level-1: 0 2px 8px -2px rgba(25, 41, 29, 0.06), 0 4px 16px -4px rgba(25, 41, 29, 0.04);
-            --shadow-level-2: 0 6px 16px -2px rgba(25, 41, 29, 0.10), 0 10px 24px -4px rgba(25, 41, 29, 0.05);
-            --shadow-level-3: 0 16px 36px -6px rgba(25, 41, 29, 0.14), 0 8px 16px -4px rgba(25, 41, 29, 0.06);
+            /* Elevación y sombras modernas */
+            --shadow-level-1: 0 2px 10px -2px rgba(25, 41, 29, 0.06), 0 6px 20px -4px rgba(25, 41, 29, 0.05);
+            --shadow-level-2: 0 10px 28px -6px rgba(22, 85, 54, 0.14), 0 4px 12px -2px rgba(25, 41, 29, 0.06);
+            --shadow-level-3: 0 20px 44px -8px rgba(25, 41, 29, 0.18), 0 8px 20px -4px rgba(25, 41, 29, 0.08);
+            --shadow-cta: 0 4px 14px -2px rgba(22, 85, 54, 0.34);
 
             --shadow: var(--shadow-level-1);
             --shadow-md: var(--shadow-level-2);
@@ -69,103 +71,113 @@
 
         body {
             font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
+            background: var(--crema);
+            color: var(--texto-principal);
+            line-height: 1.45;
             -webkit-tap-highlight-color: transparent;
+            padding-bottom: 84px;
+        }
+
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--verde-principal);
+            outline-offset: 2px;
         }
 
         /* =========================================================
-           TOP BAR — mobile default, transforms to full nav on desktop
+           APP SHELL — Mobile header + Desktop Left Sidebar
            ========================================================= */
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            min-height: 100dvh;
+        }
+
+        .sidebar {
+            display: none;
+        }
+
         .top-bar {
             position: sticky;
             top: 0;
             z-index: 40;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 0.75rem 1.25rem;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(25, 41, 29, 0.07);
+            padding: 0.65rem 1rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: var(--shadow);
+            box-shadow: 0 2px 12px -4px rgba(25, 41, 29, 0.07);
         }
 
         .top-brand {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.55rem;
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1.12rem;
             color: var(--texto-principal);
             text-decoration: none;
             white-space: nowrap;
+            letter-spacing: -0.02em;
         }
 
         .top-brand span.campus { color: var(--verde-principal); }
 
-        /* Desktop nav links — hidden on mobile */
-        .desktop-nav {
-            display: none;
-        }
-
-        .desktop-nav a {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--icono-inactivo);
-            text-decoration: none;
-            padding: 0.4rem 0.75rem;
-            border-radius: var(--radius-sm);
-            transition: color 0.15s, background 0.15s;
-        }
-
-        .desktop-nav a:hover,
-        .desktop-nav a.active {
-            color: var(--verde-principal);
-            background: var(--verde-pastel);
-        }
-
         .user-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
             font-size: 0.8rem;
             background: var(--verde-pastel);
             color: var(--verde-principal);
-            padding: 0.3rem 0.75rem;
-            border-radius: 20px;
-            font-weight: 600;
+            padding: 0.38rem 0.8rem;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
             text-decoration: none;
-            font-family: inherit;
             white-space: nowrap;
-            transition: background 0.15s;
+            transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+            box-shadow: 0 2px 6px rgba(22, 85, 54, 0.1);
         }
 
-        .user-pill:hover { background: var(--beige); }
+        .user-pill:hover { background: var(--beige); transform: translateY(-1px); }
 
-        /* =========================================================
-           MAIN CONTAINER
-           ========================================================= */
+        .app-workspace {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .workspace-topbar {
+            display: none;
+        }
+
         .main-container {
+            width: 100%;
             max-width: 100%;
             margin: 0 auto;
-            padding: 1rem;
+            padding: 0.85rem 1rem 1.5rem;
         }
 
         /* =========================================================
-           BOTTOM NAV — mobile only
+           FLOATING BOTTOM NAV — mobile only
            ========================================================= */
         .bottom-nav {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            bottom: 0.65rem;
+            left: 0.75rem;
+            right: 0.75rem;
             z-index: 50;
-            background: var(--surface);
-            border-top: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(25, 41, 29, 0.08);
+            border-radius: 20px;
             display: flex;
-            height: 64px;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+            height: 62px;
+            padding: 0 0.35rem;
+            box-shadow: 0 10px 28px -6px rgba(25, 41, 29, 0.18), 0 2px 8px rgba(25, 41, 29, 0.06);
         }
-
-        body { padding-bottom: 75px; }
 
         .nav-item {
             flex: 1;
@@ -175,110 +187,149 @@
             justify-content: center;
             text-decoration: none;
             color: var(--icono-inactivo);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 600;
             gap: 0.2rem;
-            transition: color 0.15s;
-            font-family: inherit;
+            border-radius: 14px;
+            margin: 5px 2px;
+            transition: color 0.15s, background 0.15s;
         }
 
-        .nav-item.active { color: var(--verde-principal); }
-        .nav-item .icon { font-size: 1.25rem; }
+        .nav-item.active {
+            color: var(--verde-principal);
+            background: var(--verde-pastel);
+            font-weight: 700;
+        }
 
         /* =========================================================
-           SHARED COMPONENTS
+           SHARED COMPONENTS — Compact, soft borders & elevation
            ========================================================= */
         .card {
-            background: var(--surface);
+            background: var(--blanco);
             border-radius: var(--radius);
-            padding: 1.25rem;
-            margin-bottom: 1rem;
-            border: 1px solid var(--border);
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 0.9rem;
+            border: 1px solid rgba(25, 41, 29, 0.07);
             box-shadow: var(--shadow);
+            transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            height: 48px;
-            padding: 0 20px;
+            height: 40px;
+            padding: 0 1rem;
             border-radius: var(--radius-md);
-            font-size: 15px;
+            font-size: 0.88rem;
             font-weight: 600;
-            line-height: 20px;
-            letter-spacing: 0.005em;
+            line-height: 1.2;
             cursor: pointer;
             text-decoration: none;
-            border: none;
-            gap: 0.5rem;
-            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            gap: 0.45rem;
+            transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
             font-family: inherit;
         }
 
         .btn-primary {
-            background: var(--verde-principal);
+            background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-secundario) 100%);
             color: var(--blanco);
             width: 100%;
+            box-shadow: var(--shadow-cta);
         }
 
-        .btn-primary:hover { background: var(--verde-secundario); }
-        .btn-primary:active { transform: translateY(1px); background: var(--verde-oscuro); }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px -2px rgba(22, 85, 54, 0.42);
+        }
+        .btn-primary:active { transform: translateY(0); }
 
         .btn-accent {
             background: var(--verde-secundario);
             color: var(--blanco);
+            box-shadow: var(--shadow-cta);
         }
-        .btn-accent:hover { background: var(--verde-oscuro); }
+        .btn-accent:hover { background: var(--verde-oscuro); transform: translateY(-1px); }
 
         .btn-secondary {
-            background: var(--surface);
-            color: var(--text);
-            border: 1px solid var(--border);
+            background: var(--blanco);
+            color: var(--texto-principal);
+            border: 1px solid var(--borde);
+            box-shadow: 0 1px 4px rgba(25, 41, 29, 0.05);
         }
 
         .btn-secondary:hover {
-            background: var(--bg);
-            border-color: var(--text-muted);
+            background: var(--verde-pastel);
+            border-color: rgba(22, 85, 54, 0.25);
+            color: var(--verde-principal);
         }
 
         .badge {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
             font-size: 0.72rem;
             font-weight: 700;
-            padding: 0.2rem 0.55rem;
-            border-radius: 6px;
+            padding: 0.22rem 0.6rem;
+            border-radius: var(--radius-pill);
             font-family: inherit;
         }
 
         .badge-matriculado { background: var(--verde-pastel); color: var(--verde-principal); }
-        .badge-saco10 { background: var(--durazno-pastel); color: #8A3E08; border: 1px solid rgba(241, 170, 31, 0.5); }
+        .badge-saco10 { background: var(--durazno-pastel); color: #8A3E08; border: 1px solid rgba(241, 170, 31, 0.45); }
         .badge-pendiente { background: var(--durazno-pastel); color: #8A3E08; }
         .badge-entregado { background: var(--verde-pastel); color: var(--verde-principal); }
         .badge-cancelado { background: #FDECEC; color: var(--notificacion); }
 
         .alert-flash {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
             background: var(--verde-pastel);
-            border-left: 4px solid var(--verde-principal);
+            border: 1px solid rgba(22, 85, 54, 0.2);
             color: var(--verde-oscuro);
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-            font-weight: 500;
+            padding: 0.7rem 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.9rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
         }
 
         .alert-error {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
             background: #FDECEC;
-            border-left: 4px solid var(--notificacion);
+            border: 1px solid rgba(216, 22, 20, 0.25);
             color: #8B1110;
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
+            padding: 0.7rem 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 0.9rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: var(--shadow);
         }
 
-        /* Pantalla de carga con mascota (Splash web) */
+        .form-control {
+            width: 100%;
+            padding: 0.58rem 0.85rem;
+            border: 1.5px solid var(--borde);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: var(--blanco);
+            color: var(--texto-principal);
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .form-control:focus {
+            border-color: var(--verde-principal);
+            box-shadow: 0 0 0 3px rgba(22, 85, 54, 0.14);
+            outline: none;
+        }
+
+        /* Pantalla de carga con mascota */
         .pk-web-loader {
             position: fixed;
             inset: 0;
@@ -306,8 +357,8 @@
         }
 
         @media (forced-colors: active) {
-            .btn, .card, .badge, .nav-item.active, .desktop-nav a.active {
-                border: 1px solid CanvasText;
+            .btn, .card, .badge, .nav-item.active, .sidebar-link[aria-current="page"] {
+                border: 1.5px solid CanvasText;
             }
         }
 
@@ -316,50 +367,178 @@
            ========================================================= */
         @media (min-width: 768px) {
             .main-container {
-                max-width: 900px;
-                padding: 1.5rem 2rem;
+                max-width: 960px;
+                padding: 1rem 1.5rem 2rem;
             }
         }
 
         /* =========================================================
-           DESKTOP — ≥ 1024px
+           DESKTOP SIDEBAR SHELL — ≥ 1024px
            ========================================================= */
         @media (min-width: 1024px) {
-            /* Show horizontal desktop nav, hide bottom nav */
-            .bottom-nav { display: none; }
             body { padding-bottom: 0; }
 
-            /* Header layout */
-            .top-bar {
-                padding: 0 2rem;
-                height: 60px;
-                gap: 1.5rem;
+            .top-bar, .bottom-nav { display: none; }
+
+            .app-shell {
+                display: grid;
+                grid-template-columns: 248px minmax(0, 1fr);
+                min-height: 100dvh;
             }
 
-            .top-brand { font-size: 1.3rem; }
+            .sidebar {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                height: 100dvh;
+                padding: 1.1rem 0.9rem;
+                background: rgba(255, 255, 255, 0.94);
+                backdrop-filter: blur(14px);
+                border-right: 1px solid rgba(25, 41, 29, 0.08);
+                box-shadow: 4px 0 24px -8px rgba(25, 41, 29, 0.07);
+                z-index: 30;
+            }
 
-            .desktop-nav {
+            .sidebar-brand {
                 display: flex;
                 align-items: center;
-                gap: 0.25rem;
-                flex: 1;
+                gap: 0.6rem;
+                padding: 0.35rem 0.4rem 0.95rem;
+                border-bottom: 1px solid rgba(25, 41, 29, 0.07);
+                margin-bottom: 0.85rem;
+                text-decoration: none;
+            }
+
+            .sidebar-brand-text {
+                display: flex;
+                flex-direction: column;
+                line-height: 1.15;
+            }
+
+            .sidebar-brand-title {
+                font-size: 1.1rem;
+                font-weight: 800;
+                color: var(--texto-principal);
+                letter-spacing: -0.02em;
+            }
+
+            .sidebar-brand-title span { color: var(--verde-principal); }
+
+            .sidebar-brand-sub {
+                font-size: 0.68rem;
+                font-weight: 700;
+                color: var(--verde-secundario);
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+
+            .sidebar-section-label {
+                font-size: 0.68rem;
+                font-weight: 700;
+                color: var(--icono-inactivo);
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                padding: 0 0.7rem 0.4rem;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                flex-direction: column;
+                gap: 0.28rem;
+            }
+
+            .sidebar-link {
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+                padding: 0.62rem 0.85rem;
+                border-radius: 14px;
+                font-size: 0.88rem;
+                font-weight: 600;
+                color: var(--texto-secundario);
+                text-decoration: none;
+                transition: all 0.16s ease;
+                border: 1px solid transparent;
+            }
+
+            .sidebar-link:hover {
+                background: var(--verde-pastel);
+                color: var(--verde-principal);
+                transform: translateX(2px);
+            }
+
+            .sidebar-link[aria-current="page"] {
+                background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-secundario) 100%);
+                color: var(--blanco);
+                font-weight: 700;
+                box-shadow: 0 6px 16px -4px rgba(22, 85, 54, 0.34);
+            }
+
+            .sidebar-footer {
+                padding-top: 0.85rem;
+                border-top: 1px solid rgba(25, 41, 29, 0.07);
+            }
+
+            .sidebar-user-card {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                padding: 0.6rem 0.7rem;
+                border-radius: 16px;
+                background: var(--crema);
+                border: 1px solid var(--borde);
+                text-decoration: none;
+                color: inherit;
+                transition: all 0.15s ease;
+            }
+
+            .sidebar-user-card:hover {
+                border-color: rgba(22, 85, 54, 0.3);
+                box-shadow: var(--shadow);
+            }
+
+            .sidebar-avatar {
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                background: var(--verde-pastel);
+                color: var(--verde-principal);
+                display: flex;
+                align-items: center;
                 justify-content: center;
+                font-weight: 800;
+                font-size: 0.9rem;
+                flex-shrink: 0;
             }
 
-            .desktop-nav a {
-                font-size: 0.92rem;
-                padding: 0.45rem 0.9rem;
+            .workspace-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.75rem 1.75rem 0.25rem;
+                max-width: 1200px;
+                width: 100%;
+                margin: 0 auto;
             }
 
-            .user-pill {
-                font-size: 0.85rem;
-                padding: 0.35rem 0.9rem;
+            .workspace-breadcrumb {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                font-size: 0.78rem;
+                font-weight: 700;
+                color: var(--texto-secundario);
+                background: rgba(255, 255, 255, 0.75);
+                padding: 0.32rem 0.75rem;
+                border-radius: var(--radius-pill);
+                border: 1px solid rgba(25, 41, 29, 0.07);
             }
 
-            /* Main container */
             .main-container {
                 max-width: 1200px;
-                padding: 2rem 2.5rem;
+                padding: 0.75rem 1.75rem 2.25rem;
             }
         }
     </style>
@@ -385,100 +564,196 @@
                         setTimeout(function() {
                             el.classList.add('fade-out');
                             setTimeout(function() { el.classList.remove('visible'); }, 360);
-                        }, 450);
+                        }, 420);
                     });
                 }
             } catch (e) {}
         })();
     </script>
 
-    <!-- Barra Superior / Header -->
-    <header class="top-bar">
-        <a href="/app" class="top-brand">
-            <img src="/images/logo_pk.png" alt="Logo PuntoKampus" width="32" height="32" style="object-fit:contain;">
-            <span>Punto<span class="campus">Kampus</span></span>
-        </a>
+    @php
+        $esVitrina = request()->is('app') || (request()->is('app/tienda*') && !request()->is('app/mi-tienda*'));
+        $esPedidos = request()->is('app/mis-pedidos*');
+        $esMiTienda = request()->is('app/mi-tienda*');
+        $esCuenta = request()->is('app/cuenta*');
+        $esLogin = request()->is('app/login*') || request()->is('app/registro*');
+    @endphp
 
-        <!-- Desktop Navigation Links -->
-        <nav class="desktop-nav">
-            <a href="/app" class="{{ request()->is('app') || (request()->is('app/tienda*') && !request()->is('app/mi-tienda*')) ? 'active' : '' }}">
-                🛍️ Vitrina
-            </a>
-            @auth
-                <a href="/app/mis-pedidos" class="{{ request()->is('app/mis-pedidos*') ? 'active' : '' }}">
-                    📦 Mis Pedidos
+    <div class="app-shell">
+        <!-- Sidebar Fijo en Escritorio (≥ 1024px) -->
+        <aside class="sidebar" aria-label="Navegación principal">
+            <div>
+                <a href="/app" class="sidebar-brand">
+                    <img src="/images/logo_pk.png" alt="Logo PuntoKampus" width="36" height="36" style="object-fit:contain;">
+                    <div class="sidebar-brand-text">
+                        <span class="sidebar-brand-title">Punto<span>Kampus</span></span>
+                        <span class="sidebar-brand-sub">Campus UTB</span>
+                    </div>
                 </a>
-                <a href="/app/mi-tienda" class="{{ request()->is('app/mi-tienda*') ? 'active' : '' }}">
-                    🏪 Mi Tienda
-                </a>
-            @else
-                <a href="/app/login">📦 Mis Pedidos</a>
-                <a href="/app/login">🏪 Mi Tienda</a>
-            @endauth
-        </nav>
 
-        <!-- User Pill -->
-        @auth
-            <a href="/app/cuenta" class="user-pill">
-                👤 {{ Str::limit(Auth::user()->nombres ?: Auth::user()->correo, 18) }}
-            </a>
-        @else
-            <a href="/app/login" class="user-pill" style="background:var(--accent); color:white;">
-                Entrar
-            </a>
-        @endauth
-    </header>
-
-    <!-- Contenido Principal -->
-    <main class="main-container">
-        @if (session('mensaje'))
-            <div class="alert-flash">{{ session('mensaje') }}</div>
-        @endif
-
-        @if ($errors->any())
-            <div class="alert-error">
-                {{ $errors->first() }}
+                <div class="sidebar-section-label">Explorar</div>
+                <nav class="sidebar-nav">
+                    <a href="/app" class="sidebar-link" @if($esVitrina) aria-current="page" @endif>
+                        <x-pk-icon name="store" size="18" />
+                        <span>Vitrina</span>
+                    </a>
+                    @auth
+                        <a href="/app/mis-pedidos" class="sidebar-link" @if($esPedidos) aria-current="page" @endif>
+                            <x-pk-icon name="receipt" size="18" />
+                            <span>Mis pedidos</span>
+                        </a>
+                        <a href="/app/mi-tienda" class="sidebar-link" @if($esMiTienda) aria-current="page" @endif>
+                            <x-pk-icon name="bag" size="18" />
+                            <span>Mi tienda</span>
+                        </a>
+                        <a href="/app/cuenta" class="sidebar-link" @if($esCuenta) aria-current="page" @endif>
+                            <x-pk-icon name="user" size="18" />
+                            <span>Mi cuenta</span>
+                        </a>
+                    @else
+                        <a href="/app/login" class="sidebar-link">
+                            <x-pk-icon name="receipt" size="18" />
+                            <span>Mis pedidos</span>
+                        </a>
+                        <a href="/app/login" class="sidebar-link">
+                            <x-pk-icon name="bag" size="18" />
+                            <span>Mi tienda</span>
+                        </a>
+                    @endauth
+                </nav>
             </div>
-        @endif
 
-        @yield('content')
-    </main>
+            <div class="sidebar-footer">
+                @auth
+                    <a href="/app/cuenta" class="sidebar-user-card">
+                        <div class="sidebar-avatar">
+                            {{ mb_strtoupper(mb_substr(Auth::user()->nombres ?: Auth::user()->correo, 0, 1)) }}
+                        </div>
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-size:0.82rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                {{ Auth::user()->nombres ?: 'Estudiante UTB' }}
+                            </div>
+                            <div style="font-size:0.7rem; color:var(--texto-secundario); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                {{ Auth::user()->correo }}
+                            </div>
+                        </div>
+                        <x-pk-icon name="chevron-right" size="15" style="color:var(--icono-inactivo);" />
+                    </a>
+                @else
+                    <div style="background:var(--verde-pastel); border-radius:16px; padding:0.85rem; border:1px solid rgba(22,85,54,0.12);">
+                        <div style="font-size:0.8rem; font-weight:700; color:var(--texto-principal); margin-bottom:0.2rem;">
+                            Comunidad UTB
+                        </div>
+                        <p style="font-size:0.72rem; color:var(--texto-secundario); margin-bottom:0.65rem; line-height:1.35;">
+                            Entra con tu correo institucional para comprar o abrir tu tienda.
+                        </p>
+                        <a href="/app/login" class="btn btn-primary" style="height:36px; font-size:0.82rem;">
+                            <x-pk-icon name="user" size="15" />
+                            <span>Iniciar sesión</span>
+                        </a>
+                    </div>
+                @endauth
+            </div>
+        </aside>
 
-    <!-- Barra Inferior — solo visible en móvil (oculta ≥1024px via CSS) -->
-    <nav class="bottom-nav">
-        <a href="/app" class="nav-item {{ request()->is('app') || (request()->is('app/tienda*') && !request()->is('app/mi-tienda*')) ? 'active' : '' }}">
-            <span class="icon">🛍️</span>
+        <!-- Área Principal Derecha -->
+        <div class="app-workspace">
+            <!-- Barra Móvil (< 1024px) -->
+            <header class="top-bar">
+                <a href="/app" class="top-brand">
+                    <img src="/images/logo_pk.png" alt="Logo PuntoKampus" width="30" height="30" style="object-fit:contain;">
+                    <span>Punto<span class="campus">Kampus</span></span>
+                </a>
+
+                @auth
+                    <a href="/app/cuenta" class="user-pill">
+                        <x-pk-icon name="user" size="14" />
+                        <span>{{ Str::limit(Auth::user()->nombres ?: Auth::user()->correo, 16) }}</span>
+                    </a>
+                @else
+                    <a href="/app/login" class="btn btn-primary" style="width:auto; height:34px; padding:0 0.85rem; font-size:0.8rem;">
+                        <x-pk-icon name="user" size="14" />
+                        <span>Entrar</span>
+                    </a>
+                @endauth
+            </header>
+
+            <!-- Barra contextual compacta en Desktop -->
+            <div class="workspace-topbar">
+                <div class="workspace-breadcrumb">
+                    <x-pk-icon name="graduation" size="15" style="color:var(--verde-principal);" />
+                    <span>Universidad Técnica de Babahoyo • Marketplace Estudiantil</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    @auth
+                        <a href="/app/mi-tienda" class="btn btn-secondary" style="height:34px; font-size:0.8rem; padding:0 0.8rem;">
+                            <x-pk-icon name="bag" size="15" />
+                            <span>Panel Vendedor</span>
+                        </a>
+                    @else
+                        <a href="/app/registro" class="btn btn-secondary" style="height:34px; font-size:0.8rem; padding:0 0.8rem;">
+                            <span>Crear cuenta UTB</span>
+                        </a>
+                    @endauth
+                </div>
+            </div>
+
+            <!-- Contenido Principal -->
+            <main class="main-container">
+                @if (session('mensaje'))
+                    <div class="alert-flash">
+                        <x-pk-icon name="check-circle" size="18" style="color:var(--verde-principal);" />
+                        <span>{{ session('mensaje') }}</span>
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="alert-error">
+                        <x-pk-icon name="alert" size="18" style="color:var(--notificacion);" />
+                        <span>{{ $errors->first() }}</span>
+                    </div>
+                @endif
+
+                @yield('content')
+            </main>
+        </div>
+    </div>
+
+    <!-- Barra Inferior Flotante — solo visible en móvil (<1024px) -->
+    <nav class="bottom-nav" aria-label="Navegación móvil">
+        <a href="/app" class="nav-item {{ $esVitrina ? 'active' : '' }}" @if($esVitrina) aria-current="page" @endif>
+            <x-pk-icon name="store" size="20" />
             <span>Vitrina</span>
         </a>
 
         @auth
-            <a href="/app/mis-pedidos" class="nav-item {{ request()->is('app/mis-pedidos*') ? 'active' : '' }}">
-                <span class="icon">📦</span>
-                <span>Mis pedidos</span>
+            <a href="/app/mis-pedidos" class="nav-item {{ $esPedidos ? 'active' : '' }}" @if($esPedidos) aria-current="page" @endif>
+                <x-pk-icon name="receipt" size="20" />
+                <span>Pedidos</span>
             </a>
 
-            <a href="/app/mi-tienda" class="nav-item {{ request()->is('app/mi-tienda*') ? 'active' : '' }}">
-                <span class="icon">🏪</span>
+            <a href="/app/mi-tienda" class="nav-item {{ $esMiTienda ? 'active' : '' }}" @if($esMiTienda) aria-current="page" @endif>
+                <x-pk-icon name="bag" size="20" />
                 <span>Mi tienda</span>
             </a>
 
-            <a href="/app/cuenta" class="nav-item {{ request()->is('app/cuenta*') ? 'active' : '' }}">
-                <span class="icon">👤</span>
+            <a href="/app/cuenta" class="nav-item {{ $esCuenta ? 'active' : '' }}" @if($esCuenta) aria-current="page" @endif>
+                <x-pk-icon name="user" size="20" />
                 <span>Cuenta</span>
             </a>
         @else
             <a href="/app/login" class="nav-item">
-                <span class="icon">📦</span>
-                <span>Mis pedidos</span>
+                <x-pk-icon name="receipt" size="20" />
+                <span>Pedidos</span>
             </a>
 
             <a href="/app/login" class="nav-item">
-                <span class="icon">🏪</span>
+                <x-pk-icon name="bag" size="20" />
                 <span>Mi tienda</span>
             </a>
 
-            <a href="/app/login" class="nav-item {{ request()->is('app/login*') ? 'active' : '' }}">
-                <span class="icon">👤</span>
+            <a href="/app/login" class="nav-item {{ $esLogin ? 'active' : '' }}" @if($esLogin) aria-current="page" @endif>
+                <x-pk-icon name="user" size="20" />
                 <span>Entrar</span>
             </a>
         @endauth

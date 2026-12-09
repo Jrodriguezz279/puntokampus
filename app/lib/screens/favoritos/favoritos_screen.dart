@@ -121,7 +121,7 @@ class _FavoritosScreenState extends State<FavoritosScreen>
               ? _EmptyFavs(
                   icono: Icons.storefront_outlined,
                   titulo: 'Sin tiendas favoritas',
-                  subtitulo: 'Toca el ❤️ en cualquier tienda para guardarla aquí.',
+                  subtitulo: 'Toca el corazón en cualquier tienda para guardarla aquí.',
                   onExplorar: () => _irAVitrina(context),
                 )
               : ListView.builder(
@@ -158,7 +158,7 @@ class _FavoritosScreenState extends State<FavoritosScreen>
               ? _EmptyFavs(
                   icono: Icons.inventory_2_outlined,
                   titulo: 'Sin productos favoritos',
-                  subtitulo: 'Toca el ❤️ en cualquier producto para guardarlo aquí.',
+                  subtitulo: 'Toca el corazón en cualquier producto para guardarlo aquí.',
                   onExplorar: () => _irAVitrina(context),
                 )
               : GridView.builder(

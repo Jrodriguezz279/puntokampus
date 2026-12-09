@@ -18,10 +18,10 @@
        ============================================= */
     .store-hero {
         background: white;
-        border-radius: var(--radius);
+        border-radius: 22px;
         overflow: hidden;
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow);
+        border: 1px solid rgba(25, 41, 29, 0.08);
+        box-shadow: var(--shadow-lg);
     }
 
     .store-cover {
@@ -117,13 +117,17 @@
 
     .product-card {
         background: white;
-        border-radius: var(--radius);
-        border: 1px solid var(--border);
+        border-radius: 20px;
+        border: 1px solid rgba(25, 41, 29, 0.08);
         box-shadow: var(--shadow);
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        transition: transform 0.15s, box-shadow 0.15s;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
     }
 
     .product-card:hover {
@@ -277,7 +281,7 @@
          Rendered first in HTML but pushed right via flex order
          ====================================================== --}}
     <aside class="store-sidebar">
-        <div class="store-hero">
+        <div class="store-hero" style="border-radius:var(--radius-lg); box-shadow:var(--shadow);">
             <div class="store-cover"
                  style="{{ $tienda->portada_url ? 'background-image:url('.$tienda->portada_url.')' : '' }}">
             </div>
@@ -285,92 +289,119 @@
                 <div class="store-hero-avatar">
                     @if ($tienda->logo_url)
                         <img src="{{ $tienda->logo_url }}" alt="{{ $tienda->nombre }}"
-                             onerror="this.onerror=null;this.parentElement.innerHTML='{{ mb_substr($tienda->nombre, 0, 1) }}';">
+                             onerror="this.onerror=null;this.parentElement.innerText='{{ mb_substr($tienda->nombre, 0, 1) }}';">
                     @else
                         {{ mb_substr($tienda->nombre, 0, 1) }}
                     @endif
                 </div>
 
                 <div class="store-hero-title">
-                    <h1 style="font-size: 1.3rem; font-weight: 800;">{{ $tienda->nombre }}</h1>
+                    <h1 style="font-size: 1.25rem; font-weight: 800;">{{ $tienda->nombre }}</h1>
                     @if ($tienda->plan === 'premium')
-                        <span class="badge badge-saco10">⭐ Sacó 10</span>
+                        <span class="badge badge-saco10">
+                            <x-pk-icon name="star" size="12" filled="true" />
+                            <span>Sacó 10</span>
+                        </span>
                     @else
                         <span class="badge badge-matriculado">Matriculado</span>
                     @endif
                 </div>
 
-                <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.4rem; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:0.45rem; margin-top:0.4rem; flex-wrap:wrap;">
                     @if ($tienda->estrellasPromedio())
-                        <div style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--durazno-pastel); border:1px solid rgba(241,170,31,0.5); padding:3px 9px; border-radius:8px;">
-                            <span style="color:var(--amarillo-dorado); font-size:1rem; line-height:1;">★</span>
-                            <strong style="font-size:0.95rem; font-weight:800; color:var(--texto-principal);">{{ number_format($tienda->estrellasPromedio(), 1) }}</strong>
-                            <span style="color:var(--texto-secundario); font-size:0.8rem; font-weight:600;">({{ $tienda->estrellasTotal() }} {{ $tienda->estrellasTotal() === 1 ? 'reseña' : 'reseñas' }})</span>
+                        <div style="display:inline-flex; align-items:center; gap:0.3rem; background:var(--durazno-pastel); border:1px solid rgba(241,170,31,0.45); padding:2px 8px; border-radius:9999px;">
+                            <x-pk-icon name="star" size="13" filled="true" style="color:var(--amarillo-dorado);" />
+                            <strong style="font-size:0.88rem; font-weight:800; color:var(--texto-principal);">{{ number_format($tienda->estrellasPromedio(), 1) }}</strong>
+                            <span style="color:var(--texto-secundario); font-size:0.75rem; font-weight:600;">({{ $tienda->estrellasTotal() }})</span>
                         </div>
                     @else
-                        <span style="color:var(--text-muted); font-size:0.82rem; font-style:italic;">⭐ Nueva • Sin calificaciones aún</span>
+                        <span class="badge" style="background:var(--crema); color:var(--texto-secundario);">
+                            <x-pk-icon name="sparkles" size="12" />
+                            <span>Nueva • Sin calificaciones</span>
+                        </span>
                     @endif
 
                     @if ($tienda->estaAbiertoAhora())
-                        <span style="display:inline-flex; align-items:center; gap:0.25rem; font-size:12px; font-weight:700; color:var(--verde-principal); background:var(--verde-pastel); padding:3px 9px; border-radius:9999px; border:1px solid rgba(22,85,54,0.2);">
-                            🟢 Abierto ahora
+                        <span class="badge" style="color:var(--verde-principal); background:var(--verde-pastel);">
+                            Abierto ahora
                         </span>
                     @elseif ($tienda->recibiendo_pedidos)
-                        <span style="display:inline-flex; align-items:center; gap:0.25rem; font-size:12px; font-weight:600; color:var(--notificacion); background:#FDECEC; padding:3px 9px; border-radius:9999px;">
-                            🔴 Cerrado ahora
+                        <span class="badge badge-cancelado">
+                            Cerrado ahora
                         </span>
                     @endif
                 </div>
 
-                <p style="font-size: 0.9rem; color: var(--text); margin-top: 0.4rem;">
+                <p style="font-size: 0.85rem; color: var(--texto-secundario); margin-top: 0.45rem;">
                     {{ $tienda->descripcion ?: 'Tienda oficial de estudiante UTB.' }}
                 </p>
 
                 @if (!$tienda->recibiendo_pedidos)
-                    <div style="background:var(--durazno-pastel); border:1.5px solid var(--alerta); color:#8A3E08; padding:0.75rem 0.9rem; border-radius:10px; margin:0.6rem 0; font-size:0.85rem; display:flex; align-items:center; gap:0.75rem;">
-                        <img src="/images/nutria_dormida.png" alt="Tienda pausada" width="56" height="44" style="object-fit:contain; flex-shrink:0;">
+                    <div style="background:var(--durazno-pastel); border:1px solid rgba(213,103,22,0.35); color:#8A3E08; padding:0.65rem 0.85rem; border-radius:14px; margin:0.6rem 0; font-size:0.82rem; display:flex; align-items:center; gap:0.7rem;">
+                        <img src="/images/nutria_dormida.png" alt="Tienda pausada" width="52" height="41" style="object-fit:contain; flex-shrink:0;">
                         <div>
-                            <strong>⏸️ Tienda pausada</strong><br>
+                            <strong>Tienda pausada</strong><br>
                             No está recibiendo pedidos en este momento. {{ $tienda->siguienteAperturaTexto() }}
                         </div>
                     </div>
                 @endif
 
                 <div class="meta-tags">
-                    <span class="meta-tag">📍 {{ $tienda->puntoEntrega->nombre ?? 'Campus' }}</span>
+                    <span class="meta-tag" style="display:inline-flex; align-items:center; gap:0.25rem;">
+                        <x-pk-icon name="map-pin" size="13" style="color:var(--verde-principal);" />
+                        <span>{{ $tienda->puntoEntrega->nombre ?? 'Campus' }}</span>
+                    </span>
                     @if ($tienda->dias_atencion)
-                        <span class="meta-tag">📅 {{ $tienda->diasAtencionLegible() }}</span>
+                        <span class="meta-tag" style="display:inline-flex; align-items:center; gap:0.25rem;">
+                            <x-pk-icon name="calendar" size="13" />
+                            <span>{{ $tienda->diasAtencionLegible() }}</span>
+                        </span>
                     @endif
                     @if ($tienda->hora_apertura && $tienda->hora_cierre)
-                        <span class="meta-tag">⏰ {{ $tienda->hora_apertura }} - {{ $tienda->hora_cierre }}</span>
+                        <span class="meta-tag" style="display:inline-flex; align-items:center; gap:0.25rem;">
+                            <x-pk-icon name="clock" size="13" />
+                            <span>{{ $tienda->hora_apertura }} - {{ $tienda->hora_cierre }}</span>
+                        </span>
                     @elseif ($tienda->horario)
-                        <span class="meta-tag">⏰ {{ $tienda->horario }}</span>
+                        <span class="meta-tag" style="display:inline-flex; align-items:center; gap:0.25rem;">
+                            <x-pk-icon name="clock" size="13" />
+                            <span>{{ $tienda->horario }}</span>
+                        </span>
                     @endif
-                    <span class="meta-tag">🏷️ {{ $tienda->categoria1->nombre }}</span>
+                    <span class="meta-tag" style="display:inline-flex; align-items:center; gap:0.25rem;">
+                        <x-pk-icon name="tag" size="13" />
+                        <span>{{ $tienda->categoria1->nombre }}</span>
+                    </span>
                     @if ($tienda->categoria2)
-                        <span class="meta-tag">🏷️ {{ $tienda->categoria2->nombre }}</span>
+                        <span class="meta-tag" style="display:inline-flex; align-items:center; gap:0.25rem;">
+                            <x-pk-icon name="tag" size="13" />
+                            <span>{{ $tienda->categoria2->nombre }}</span>
+                        </span>
                     @endif
                 </div>
 
                 <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.4rem;">
                     @if ($tienda->usuario->whatsapp)
                         <a href="https://wa.me/{{ $tienda->usuario->whatsapp }}" target="_blank"
-                           class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.4rem 0.8rem; min-height:36px;">
-                            💬 Contactar por WhatsApp
+                           class="btn btn-secondary" style="font-size: 0.82rem; padding: 0 0.85rem; height:36px;">
+                            <x-pk-icon name="chat" size="15" />
+                            <span>WhatsApp</span>
                         </a>
                     @endif
                     @auth
                         @if (Auth::id() !== $tienda->usuario_id)
                             <button type="button" onclick="abrirReporte()"
                                     class="btn btn-secondary"
-                                    style="font-size: 0.85rem; padding: 0.4rem 0.8rem; min-height:36px; color: var(--notificacion);">
-                                🚩 Reportar tienda
+                                    style="font-size: 0.82rem; padding: 0 0.85rem; height:36px; color: var(--notificacion);">
+                                <x-pk-icon name="flag" size="15" />
+                                <span>Reportar</span>
                             </button>
                         @endif
                     @else
                         <a href="/app/login" class="btn btn-secondary"
-                           style="font-size: 0.85rem; padding: 0.4rem 0.8rem; min-height:36px; color: var(--text-muted);">
-                            🚩 Reportar tienda
+                           style="font-size: 0.82rem; padding: 0 0.85rem; height:36px; color: var(--texto-secundario);">
+                            <x-pk-icon name="flag" size="15" />
+                            <span>Reportar</span>
                         </a>
                     @endauth
                 </div>
@@ -399,13 +430,13 @@
                         <div class="product-photo">
                             @if ($producto->fotos->isNotEmpty() && $producto->fotos->first()->url)
                                 <img src="{{ $producto->fotos->first()->url }}" alt="{{ $producto->nombre }}"
-                                     onerror="this.onerror=null;this.parentElement.innerHTML='🍪';">
+                                     onerror="this.onerror=null;this.parentElement.innerHTML='Sin foto';">
                             @else
-                                🍪
+                                <x-pk-icon name="package" size="36" />
                             @endif
                             @if ($producto->tiene_descuento)
-                                <span class="badge" style="background:var(--alerta); color:white; font-size:0.75rem; font-weight:700; position:absolute; top:10px; left:10px; padding:3px 7px; border-radius:6px;">
-                                    🔥 {{ $producto->descuento_porcentaje ?: $producto->porcentaje_descuento }}% OFF
+                                <span class="badge" style="background:var(--alerta); color:white; font-size:0.72rem; font-weight:700; position:absolute; top:10px; left:10px;">
+                                    -{{ $producto->descuento_porcentaje ?: $producto->porcentaje_descuento }}% OFF
                                 </span>
                                 <span class="product-price-badge" style="background:var(--alerta);">
                                     ${{ number_format($producto->precio_efectivo, 2) }}
@@ -417,12 +448,12 @@
                         <div class="product-details">
                             <div>
                                 <h3 class="product-name">{{ $producto->nombre }}</h3>
-                                <p class="product-desc">{{ $producto->descripcion ?: 'Producto fresco y preparado para la comunidad de la UTB.' }}</p>
+                                <p class="product-desc">{{ $producto->descripcion ?: 'Producto preparado para la comunidad de la UTB.' }}</p>
                             </div>
                             <div class="product-footer">
                                 <div>
                                     @if ($producto->tiene_descuento)
-                                        <s style="font-size:0.85rem; color:var(--text-muted); display:block;">${{ number_format($producto->precio, 2) }}</s>
+                                        <s style="font-size:0.82rem; color:var(--texto-secundario); display:block;">${{ number_format($producto->precio, 2) }}</s>
                                         <span class="product-price" style="color:var(--alerta);">${{ number_format($producto->precio_efectivo, 2) }}</span>
                                     @else
                                         <span class="product-price">${{ number_format($producto->precio, 2) }}</span>
@@ -432,16 +463,18 @@
                                     @if (!$tienda->recibiendo_pedidos)
                                         <button type="button"
                                                 class="btn btn-secondary"
-                                                style="min-height:36px; padding:0.35rem 0.8rem; font-size:0.82rem; opacity:0.6; cursor:not-allowed;"
+                                                style="height:34px; padding:0 0.75rem; font-size:0.78rem; opacity:0.6; cursor:not-allowed;"
                                                 title="La tienda no está recibiendo pedidos" disabled>
-                                            Pausada ⏸️
+                                            <x-pk-icon name="pause" size="13" />
+                                            <span>Pausada</span>
                                         </button>
                                     @else
                                         <button type="button"
                                                 class="btn btn-primary"
-                                                style="min-height:36px; padding:0.35rem 1rem; font-size:0.88rem; width:auto;"
+                                                style="height:34px; padding:0 0.9rem; font-size:0.82rem; width:auto;"
                                                 onclick="abrirPedido({{ $producto->id }}, '{{ addslashes($producto->nombre) }}', {{ $producto->precio_efectivo }}, {{ $producto->tiene_descuento ? 'true' : 'false' }}, {{ $producto->precio }})">
-                                            Pedir 🛍️
+                                            <x-pk-icon name="cart" size="14" />
+                                            <span>Pedir</span>
                                         </button>
                                     @endif
                                 @else
@@ -525,7 +558,8 @@
             </div>
 
             <button type="submit" class="btn btn-primary">
-                Confirmar Pedido y Abrir WhatsApp 📲
+                <x-pk-icon name="chat" size="16" />
+                <span>Confirmar Pedido y Abrir WhatsApp</span>
             </button>
         </form>
     </div>
@@ -535,9 +569,14 @@
 <div id="modalReporte" class="modal-overlay" onclick="if(event.target===this) cerrarReporte()">
     <div class="modal-sheet" style="max-width: 500px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-            <h3 style="font-size:1.15rem; font-weight:700; color:var(--notificacion); margin:0;">🚩 Reportar tienda</h3>
+            <h3 style="font-size:1.1rem; font-weight:700; color:var(--notificacion); margin:0; display:inline-flex; align-items:center; gap:0.4rem;">
+                <x-pk-icon name="flag" size="17" />
+                <span>Reportar tienda</span>
+            </h3>
             <button type="button" onclick="cerrarReporte()"
-                    style="background:none; border:none; font-size:1.5rem; cursor:pointer;">✕</button>
+                    style="background:none; border:none; cursor:pointer; color:var(--icono-inactivo); display:flex;" aria-label="Cerrar">
+                <x-pk-icon name="x" size="20" />
+            </button>
         </div>
 
         <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
