@@ -168,6 +168,23 @@ class Pedido extends Model
     }
 
     /**
+     * Vence automáticamente pedidos pendientes cuya hora de entrega superó las 24 horas.
+     */
+    public static function vencerPendientesExpirados(): int
+    {
+        $limite = now()->subHours(24);
+
+        return static::where('estado', 'pendiente')
+            ->whereNotNull('hora_entrega')
+            ->where('hora_entrega', '<', $limite)
+            ->update([
+                'estado'             => 'vencido',
+                'cancelado_por'      => 'sistema',
+                'estado_cambiado_en' => now(),
+            ]);
+    }
+
+    /**
      * Construye la URL de WhatsApp del vendedor para este pedido con los detalles completos.
      */
     public function whatsappUrl(): string

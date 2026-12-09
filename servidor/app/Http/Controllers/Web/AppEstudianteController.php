@@ -114,6 +114,10 @@ class AppEstudianteController extends Controller
         }
 
         $productos = $productosQuery->orderBy('creado_en', 'desc')->paginate(24, ['*'], 'p_page');
+        $config = Configuracion::first();
+        $instagramUrl = $config?->instagram_url ?: 'https://instagram.com/puntokampus';
+        $tiktokUrl = $config?->tiktok_url ?: 'https://tiktok.com/@puntokampus';
+        $facebookUrl = $config?->facebook_url ?: 'https://facebook.com/puntokampus';
 
         return view('app.vitrina', compact(
             'tiendas',
@@ -122,8 +126,68 @@ class AppEstudianteController extends Controller
             'busqueda',
             'carruselTiendas',
             'carruselOfertas',
-            'productos'
+            'productos',
+            'instagramUrl',
+            'tiktokUrl',
+            'facebookUrl'
         ));
+    }
+
+    /**
+     * Favoritos (Tiendas y Productos guardados localmente en navegador)
+     */
+    public function favoritos(): View
+    {
+        $tiendas = Tienda::where('estado', 'activa')
+            ->with(['categoria1', 'categoria2', 'puntoEntrega', 'usuario', 'productos'])
+            ->orderByRaw("CASE WHEN plan = 'premium' THEN 0 ELSE 1 END")
+            ->orderBy('creado_en', 'desc')
+            ->get();
+
+        $productos = Producto::whereNull('eliminado_en')
+            ->where('disponible', true)
+            ->whereHas('tienda', fn($q) => $q->where('estado', 'activa'))
+            ->with(['tienda.puntoEntrega', 'fotos'])
+            ->orderBy('creado_en', 'desc')
+            ->get();
+
+        return view('app.favoritos', compact('tiendas', 'productos'));
+    }
+
+    /**
+     * Carrito de compras y confirmación de pedido
+     */
+    public function carrito(): View
+    {
+        $puntosEntrega = PuntoEntrega::where('activa', true)->orderBy('orden')->get();
+
+        $productosCatalogo = Producto::whereNull('eliminado_en')
+            ->where('disponible', true)
+            ->whereHas('tienda', fn($q) => $q->where('estado', 'activa'))
+            ->with(['tienda.puntoEntrega', 'tienda.usuario', 'fotos'])
+            ->get()
+            ->mapWithKeys(function ($p) {
+                return [
+                    $p->id => [
+                        'id' => $p->id,
+                        'nombre' => $p->nombre,
+                        'precio' => (float) $p->precio,
+                        'precio_efectivo' => (float) $p->precio_efectivo,
+                        'tiene_descuento' => (bool) $p->tiene_descuento,
+                        'imagen_url' => $p->fotos->first()?->url,
+                        'tienda_id' => $p->tienda_id,
+                        'tienda_nombre' => $p->tienda?->nombre,
+                        'tienda_slug' => $p->tienda?->slug,
+                        'tienda_recibiendo_pedidos' => (bool) ($p->tienda?->recibiendo_pedidos ?? false),
+                        'tienda_punto_entrega_id' => $p->tienda?->punto_entrega_id,
+                        'tienda_hora_apertura' => $p->tienda?->hora_apertura,
+                        'tienda_hora_cierre' => $p->tienda?->hora_cierre,
+                        'tienda_deuna_qr_url' => $p->tienda?->deuna_qr_url,
+                    ],
+                ];
+            });
+
+        return view('app.carrito', compact('puntosEntrega', 'productosCatalogo'));
     }
 
     /**
@@ -461,6 +525,7 @@ class AppEstudianteController extends Controller
      */
     public function miTienda(Request $request): View
     {
+        Pedido::vencerPendientesExpirados();
         $usuario = Auth::user();
         $tienda = Tienda::where('usuario_id', $usuario->id)->with(['categoria1', 'categoria2', 'puntoEntrega'])->first();
 
@@ -766,20 +831,33 @@ class AppEstudianteController extends Controller
     {
         $usuario = Auth::user();
 
+        if (!$request->filled('items') && $request->filled('producto_id')) {
+            $request->merge([
+                'items' => [
+                    [
+                        'producto_id' => $request->input('producto_id'),
+                        'cantidad'    => $request->input('cantidad', 1),
+                    ],
+                ],
+            ]);
+        }
+
         $minima = now('America/Guayaquil')->addMinutes(25)->toDateTimeString();
         $maxima = now('America/Guayaquil')->addDays(7)->toDateTimeString();
 
         $datos = $request->validate([
-            'tienda_id'        => ['required', 'exists:tiendas,id'],
-            'producto_id'      => ['required', 'exists:productos,id'],
-            'cantidad'         => ['required', 'integer', 'min:1', 'max:20'],
-            'punto_entrega_id' => ['required', 'exists:puntos_entrega,id'],
-            'forma_pago'       => ['required', 'in:efectivo,transferencia,deuna'],
-            'hora_entrega'     => ['required', 'date', "after:{$minima}", "before:{$maxima}"],
-            'nota'             => ['nullable', 'string', 'max:200'],
+            'tienda_id'            => ['required', 'exists:tiendas,id'],
+            'items'                => ['required', 'array', 'min:1'],
+            'items.*.producto_id'  => ['required', 'integer', 'exists:productos,id'],
+            'items.*.cantidad'     => ['required', 'integer', 'min:1', 'max:20'],
+            'punto_entrega_id'     => ['required', 'exists:puntos_entrega,id'],
+            'forma_pago'           => ['required', 'in:efectivo,transferencia,deuna'],
+            'hora_entrega'         => ['required', 'date', "after:{$minima}", "before:{$maxima}"],
+            'nota'                 => ['nullable', 'string', 'max:200'],
         ], [
-            'hora_entrega.after'  => 'La hora de entrega debe ser de al menos 30 minutos en el futuro.',
-            'hora_entrega.before' => 'La hora de entrega no puede superar los 7 días en el futuro.',
+            'items.required'       => 'Tu carrito está vacío.',
+            'hora_entrega.after'   => 'La hora de entrega debe ser de al menos 30 minutos en el futuro.',
+            'hora_entrega.before'  => 'La hora de entrega no puede superar los 7 días en el futuro.',
         ]);
 
         $tienda = Tienda::findOrFail($datos['tienda_id']);
@@ -801,7 +879,7 @@ class AppEstudianteController extends Controller
 
         // Tramo 2: Validar franja horaria de entrega si está configurada
         if (!empty($tienda->hora_apertura) && !empty($tienda->hora_cierre)) {
-            $horaEntregaStr = Carbon::parse($datos['hora_entrega'])->format('H:i');
+            $horaEntregaStr = Carbon::parse($datos['hora_entrega'])->timezone('America/Guayaquil')->format('H:i');
             if ($horaEntregaStr < $tienda->hora_apertura || $horaEntregaStr > $tienda->hora_cierre) {
                 return back()->withErrors([
                     'hora_entrega' => "El horario de atención es de {$tienda->hora_apertura} a {$tienda->hora_cierre}" .
@@ -811,23 +889,45 @@ class AppEstudianteController extends Controller
             }
         }
 
-        $producto = Producto::where('id', $datos['producto_id'])
+        // Agrupar cantidades repetidas del mismo producto y validar disponibilidad + tienda única (R11)
+        $cantidadesPorProducto = [];
+        foreach ($datos['items'] as $itemInput) {
+            $pid = (int) $itemInput['producto_id'];
+            $cant = (int) $itemInput['cantidad'];
+            $cantidadesPorProducto[$pid] = min(20, ($cantidadesPorProducto[$pid] ?? 0) + $cant);
+        }
+
+        $productos = Producto::whereIn('id', array_keys($cantidadesPorProducto))
             ->where('tienda_id', $tienda->id)
             ->whereNull('eliminado_en')
             ->where('disponible', true)
-            ->firstOrFail();
+            ->get();
 
-        // Tramo 2: Descuentos para Premium / Productos con descuento activo
-        $precioUnitario = $producto->precio_efectivo;
-        $subtotal = round($precioUnitario * $datos['cantidad'], 2);
-        $total = $subtotal;
+        if ($productos->count() !== count($cantidadesPorProducto)) {
+            return back()->withErrors(['pedido' => 'Uno o más productos seleccionados ya no están disponibles en esta tienda.']);
+        }
 
-        // Generar código único PK-XXXXXX
+        $total = 0;
+        $itemsParaGuardar = [];
+        foreach ($cantidadesPorProducto as $pid => $cant) {
+            $prod = $productos->firstWhere('id', $pid);
+            $precioUnitario = (float) $prod->precio_efectivo;
+            $subtotal = round($precioUnitario * $cant, 2);
+            $total += $subtotal;
+            $itemsParaGuardar[] = [
+                'producto_id'     => $prod->id,
+                'nombre_producto' => $prod->nombre,
+                'precio_unitario' => $precioUnitario,
+                'cantidad'        => $cant,
+                'subtotal'        => $subtotal,
+            ];
+        }
+
+        // Generar código único PK-XXXXXX y código entrega R17
         $codigo = 'PK-' . strtoupper(Str::random(6));
-        // R17: Generar código numérico de 4 dígitos para entrega
         $codigoEntrega = str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
 
-        $pedido = DB::transaction(function () use ($usuario, $tienda, $datos, $total, $codigo, $producto, $subtotal, $precioUnitario, $codigoEntrega) {
+        $pedido = DB::transaction(function () use ($usuario, $tienda, $datos, $total, $codigo, $itemsParaGuardar, $codigoEntrega) {
             $nuevoPedido = Pedido::create([
                 'codigo'           => $codigo,
                 'comprador_id'     => $usuario->id,
@@ -843,28 +943,20 @@ class AppEstudianteController extends Controller
                 'codigo_bloqueado' => false,
             ]);
 
-            PedidoItem::create([
-                'pedido_id'       => $nuevoPedido->id,
-                'producto_id'     => $producto->id,
-                'nombre_producto' => $producto->nombre,
-                'precio_unitario' => $precioUnitario,
-                'cantidad'        => $datos['cantidad'],
-                'subtotal'        => $subtotal,
-            ]);
+            foreach ($itemsParaGuardar as $itemData) {
+                PedidoItem::create(array_merge(['pedido_id' => $nuevoPedido->id], $itemData));
+            }
 
             return $nuevoPedido;
         });
 
-        // Generar URL de WhatsApp oficial del PRD
-        $punto = PuntoEntrega::find($datos['punto_entrega_id']);
-        $horaFormato = date('H:i', strtotime($datos['hora_entrega']));
-        $textoWhatsApp = "Hola {$tienda->nombre}, hice el pedido {$pedido->codigo} en PuntoKampus:\n"
-            . "- {$datos['cantidad']}x {$producto->nombre} (\${$subtotal})\n"
-            . "Total: \${$total}. Entrega: {$punto->nombre}, {$horaFormato}. Pago: " . ucfirst($datos['forma_pago']) . ".";
+        $urlWhatsApp = $pedido->whatsappUrl();
 
-        $urlWhatsApp = "https://wa.me/{$tienda->usuario->whatsapp}?text=" . urlencode($textoWhatsApp);
-
-        session(['url_whatsapp_pedido' => $urlWhatsApp, 'ultimo_pedido_codigo' => $pedido->codigo]);
+        session([
+            'url_whatsapp_pedido' => $urlWhatsApp,
+            'ultimo_pedido_codigo' => $pedido->codigo,
+            'clear_cart' => true,
+        ]);
 
         return redirect('/app/mis-pedidos')->with('pedido_creado', true);
     }
@@ -874,6 +966,7 @@ class AppEstudianteController extends Controller
      */
     public function misPedidos(): View
     {
+        Pedido::vencerPendientesExpirados();
         $usuario = Auth::user();
         $pedidos = Pedido::where('comprador_id', $usuario->id)
             ->with(['tienda', 'puntoEntrega', 'items'])
@@ -900,6 +993,7 @@ class AppEstudianteController extends Controller
      */
     public function confirmarEntrega(Request $request, string $codigo): RedirectResponse
     {
+        Pedido::vencerPendientesExpirados();
         $usuario = Auth::user();
         $tienda = Tienda::where('usuario_id', $usuario->id)->firstOrFail();
         $pedido = Pedido::where('codigo', $codigo)->where('tienda_id', $tienda->id)->firstOrFail();
@@ -990,6 +1084,7 @@ class AppEstudianteController extends Controller
      */
     public function confirmarEntregaWeb(Request $request, string $codigo): RedirectResponse
     {
+        Pedido::vencerPendientesExpirados();
         $pedido = Pedido::where('codigo', $codigo)->firstOrFail();
         $usuario = Auth::user();
 
@@ -1147,9 +1242,14 @@ class AppEstudianteController extends Controller
      */
     public function marcarEntregado(string $codigo): RedirectResponse
     {
+        Pedido::vencerPendientesExpirados();
         $usuario = Auth::user();
         $tienda = Tienda::where('usuario_id', $usuario->id)->firstOrFail();
         $pedido = Pedido::where('codigo', $codigo)->where('tienda_id', $tienda->id)->firstOrFail();
+
+        if ($pedido->estado !== 'pendiente') {
+            return back()->withErrors(['general' => "No se puede marcar como entregado un pedido en estado '{$pedido->estado}'."]);
+        }
 
         $pedido->update([
             'estado'             => 'entregado',
@@ -1164,9 +1264,14 @@ class AppEstudianteController extends Controller
      */
     public function marcarCancelado(string $codigo): RedirectResponse
     {
+        Pedido::vencerPendientesExpirados();
         $usuario = Auth::user();
         $tienda = Tienda::where('usuario_id', $usuario->id)->firstOrFail();
         $pedido = Pedido::where('codigo', $codigo)->where('tienda_id', $tienda->id)->firstOrFail();
+
+        if ($pedido->estado !== 'pendiente') {
+            return back()->withErrors(['general' => "No se puede cancelar un pedido en estado '{$pedido->estado}'."]);
+        }
 
         $pedido->update([
             'estado'             => 'cancelado',

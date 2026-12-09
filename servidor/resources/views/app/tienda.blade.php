@@ -295,16 +295,23 @@
                     @endif
                 </div>
 
-                <div class="store-hero-title">
-                    <h1 style="font-size: 1.25rem; font-weight: 800;">{{ $tienda->nombre }}</h1>
-                    @if ($tienda->plan === 'premium')
-                        <span class="badge badge-saco10">
-                            <x-pk-icon name="star" size="12" filled="true" />
-                            <span>Sacó 10</span>
-                        </span>
-                    @else
-                        <span class="badge badge-matriculado">Matriculado</span>
-                    @endif
+                <div class="store-hero-title" style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+                    <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; min-width:0;">
+                        <h1 style="font-size: 1.25rem; font-weight: 800; margin:0;">{{ $tienda->nombre }}</h1>
+                        @if ($tienda->plan === 'premium')
+                            <span class="badge badge-saco10">
+                                <x-pk-icon name="star" size="12" filled="true" />
+                                <span>Sacó 10</span>
+                            </span>
+                        @else
+                            <span class="badge badge-matriculado">Matriculado</span>
+                        @endif
+                    </div>
+                    <button type="button" class="pk-fav-btn" data-fav-store="{{ $tienda->id }}"
+                            onclick="PKStore.toggleFavStore({{ $tienda->id }})"
+                            aria-label="Guardar tienda {{ $tienda->nombre }} en favoritos" title="Favorito">
+                        <x-pk-icon name="heart" size="16" />
+                    </button>
                 </div>
 
                 <div style="display:flex; align-items:center; gap:0.45rem; margin-top:0.4rem; flex-wrap:wrap;">
@@ -434,6 +441,12 @@
                             @else
                                 <x-pk-icon name="package" size="36" />
                             @endif
+                            <button type="button" class="pk-fav-btn" data-fav-product="{{ $producto->id }}"
+                                    style="position:absolute; top:10px; right:10px; z-index:2;"
+                                    onclick="PKStore.toggleFavProduct({{ $producto->id }})"
+                                    aria-label="Guardar producto {{ $producto->nombre }} en favoritos" title="Favorito">
+                                <x-pk-icon name="heart" size="15" />
+                            </button>
                             @if ($producto->tiene_descuento)
                                 <span class="badge" style="background:var(--alerta); color:white; font-size:0.72rem; font-weight:700; position:absolute; top:10px; left:10px;">
                                     -{{ $producto->descuento_porcentaje ?: $producto->porcentaje_descuento }}% OFF
@@ -459,30 +472,53 @@
                                         <span class="product-price">${{ number_format($producto->precio, 2) }}</span>
                                     @endif
                                 </div>
-                                @auth
-                                    @if (!$tienda->recibiendo_pedidos)
+                                @if (!$tienda->recibiendo_pedidos)
+                                    <button type="button"
+                                            class="btn btn-secondary"
+                                            style="height:34px; padding:0 0.75rem; font-size:0.78rem; opacity:0.6; cursor:not-allowed;"
+                                            title="La tienda no está recibiendo pedidos" disabled>
+                                        <x-pk-icon name="pause" size="13" />
+                                        <span>Pausada</span>
+                                    </button>
+                                @else
+                                    <div style="display:flex; align-items:center; gap:0.35rem;">
+                                        @php
+                                            $tiendaCartItem = [
+                                                'id' => $producto->id,
+                                                'nombre' => $producto->nombre,
+                                                'precio' => (float) $producto->precio_efectivo,
+                                                'imagen_url' => $producto->fotos->first()?->url,
+                                                'tienda_id' => $tienda->id,
+                                                'tienda_nombre' => $tienda->nombre,
+                                                'tienda_slug' => $tienda->slug,
+                                                'cantidad' => 1,
+                                            ];
+                                        @endphp
                                         <button type="button"
                                                 class="btn btn-secondary"
-                                                style="height:34px; padding:0 0.75rem; font-size:0.78rem; opacity:0.6; cursor:not-allowed;"
-                                                title="La tienda no está recibiendo pedidos" disabled>
-                                            <x-pk-icon name="pause" size="13" />
-                                            <span>Pausada</span>
+                                                style="height:34px; padding:0 0.65rem; font-size:0.78rem; width:auto;"
+                                                title="Agregar al carrito"
+                                                data-cart-item="{{ json_encode($tiendaCartItem) }}"
+                                                onclick="PKStore.addFromEl(this)">
+                                            <x-pk-icon name="plus" size="14" />
+                                            <span>Carrito</span>
                                         </button>
-                                    @else
-                                        <button type="button"
-                                                class="btn btn-primary"
-                                                style="height:34px; padding:0 0.9rem; font-size:0.82rem; width:auto;"
-                                                onclick="abrirPedido({{ $producto->id }}, '{{ addslashes($producto->nombre) }}', {{ $producto->precio_efectivo }}, {{ $producto->tiene_descuento ? 'true' : 'false' }}, {{ $producto->precio }})">
-                                            <x-pk-icon name="cart" size="14" />
-                                            <span>Pedir</span>
-                                        </button>
-                                    @endif
-                                @else
-                                    <a href="/app/login" class="btn btn-secondary"
-                                       style="min-height:36px; padding:0.35rem 0.85rem; font-size:0.82rem; width:auto;">
-                                        Entrar para pedir
-                                    </a>
-                                @endauth
+                                        @auth
+                                            <button type="button"
+                                                    class="btn btn-primary"
+                                                    style="height:34px; padding:0 0.85rem; font-size:0.8rem; width:auto;"
+                                                    onclick="abrirPedido({{ $producto->id }}, '{{ addslashes($producto->nombre) }}', {{ $producto->precio_efectivo }}, {{ $producto->tiene_descuento ? 'true' : 'false' }}, {{ $producto->precio }})">
+                                                <x-pk-icon name="cart" size="14" />
+                                                <span>Pedir</span>
+                                            </button>
+                                        @else
+                                            <a href="/app/carrito" class="btn btn-primary"
+                                               style="height:34px; padding:0 0.8rem; font-size:0.8rem; width:auto;">
+                                                <span>Ir al carrito</span>
+                                            </a>
+                                        @endauth
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -499,7 +535,9 @@
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
             <h3 id="modalProductoNombre" style="font-size:1.15rem; font-weight:700;">Hacer Pedido</h3>
             <button type="button" onclick="cerrarPedido()"
-                    style="background:none; border:none; font-size:1.5rem; cursor:pointer;">✕</button>
+                    style="background:none; border:none; cursor:pointer; color:var(--icono-inactivo); display:flex;" aria-label="Cerrar">
+                <x-pk-icon name="x" size="20" />
+            </button>
         </div>
 
         <form method="POST" action="/app/pedidos">

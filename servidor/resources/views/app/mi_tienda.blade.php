@@ -448,9 +448,41 @@
             @endif
         </div>
 
-        <div class="orders-grid">
+        @php
+            $tTodos = $pedidos->count();
+            $tPend = $pedidos->where('estado', 'pendiente')->count();
+            $tEnt = $pedidos->where('estado', 'entregado')->count();
+            $tVen = $pedidos->where('estado', 'vencido')->count();
+            $tCanc = $pedidos->where('estado', 'cancelado')->count();
+        @endphp
+
+        <div class="pk-filter-bar" role="tablist" aria-label="Filtrar pedidos recibidos por estado">
+            <button type="button" class="pk-filter-chip active" onclick="filtrarPedidosTienda('todos', this)">
+                <span>Todos</span> <span class="pk-chip-count">{{ $tTodos }}</span>
+            </button>
+            <button type="button" class="pk-filter-chip" onclick="filtrarPedidosTienda('pendiente', this)">
+                <span>Pendientes</span> <span class="pk-chip-count">{{ $tPend }}</span>
+            </button>
+            <button type="button" class="pk-filter-chip" onclick="filtrarPedidosTienda('entregado', this)">
+                <span>Entregados</span> <span class="pk-chip-count">{{ $tEnt }}</span>
+            </button>
+            <button type="button" class="pk-filter-chip" onclick="filtrarPedidosTienda('vencido', this)">
+                <span>Vencidos</span> <span class="pk-chip-count">{{ $tVen }}</span>
+            </button>
+            <button type="button" class="pk-filter-chip" onclick="filtrarPedidosTienda('cancelado', this)">
+                <span>Cancelados</span> <span class="pk-chip-count">{{ $tCanc }}</span>
+            </button>
+        </div>
+
+        <div id="tiendaPedidosFiltroVacio" class="card" style="display:none; text-align:center; padding:2rem 1.25rem; color:var(--texto-secundario);">
+            <img src="/images/nutria_curiosa.png" alt="Sin resultados" width="76" height="94" style="object-fit:contain; margin: 0 auto 0.4rem; display:block;">
+            <h3 style="font-size:1rem; color:var(--texto-principal); margin:0;">No hay pedidos recibidos en este estado</h3>
+            <p style="font-size:0.82rem; margin:0.3rem 0 0;">Cambia de filtro arriba para revisar otros pedidos.</p>
+        </div>
+
+        <div class="orders-grid" id="tiendaPedidosGrid">
             @forelse ($pedidos as $pedido)
-                <div class="order-card" style="{{ $pedido->estado === 'pendiente' ? 'border-left: 4px solid var(--verde-principal);' : '' }}">
+                <div class="order-card" data-estado="{{ $pedido->estado }}" style="{{ $pedido->estado === 'pendiente' ? 'border-left: 4px solid var(--verde-principal);' : '' }}">
                     <div class="order-header">
                         <div>
                             <strong style="color:var(--primary); font-size:0.98rem;">#{{ $pedido->codigo }}</strong>
@@ -1079,5 +1111,23 @@
             cambiarPestana(hash);
         }
     });
+
+    function filtrarPedidosTienda(estado, btn) {
+        document.querySelectorAll('#pane-pedidos .pk-filter-chip').forEach(el => el.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        const cards = document.querySelectorAll('#tiendaPedidosGrid .order-card');
+        let visibles = 0;
+        cards.forEach(card => {
+            const match = estado === 'todos' || card.dataset.estado === estado;
+            card.style.display = match ? '' : 'none';
+            if (match) visibles++;
+        });
+
+        const emptyEl = document.getElementById('tiendaPedidosFiltroVacio');
+        if (emptyEl) {
+            emptyEl.style.display = (cards.length > 0 && visibles === 0) ? 'block' : 'none';
+        }
+    }
 </script>
 @endsection

@@ -201,6 +201,118 @@
             font-weight: 700;
         }
 
+        .nav-item { position: relative; }
+
+        .pk-nav-badge {
+            display: none;
+            position: absolute;
+            top: 4px;
+            right: 12px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 9999px;
+            background: var(--notificacion);
+            color: var(--blanco);
+            font-size: 0.64rem;
+            font-weight: 800;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .pk-nav-badge.visible { display: inline-flex; }
+
+        .sidebar-count-pill {
+            margin-left: auto;
+            display: none;
+            min-width: 22px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 9999px;
+            background: var(--verde-pastel);
+            color: var(--verde-principal);
+            font-size: 0.72rem;
+            font-weight: 800;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-count-pill.visible { display: inline-flex; }
+        .sidebar-link[aria-current="page"] .sidebar-count-pill {
+            background: rgba(255,255,255,0.22);
+            color: var(--blanco);
+        }
+
+        .pk-fav-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            border: 1px solid rgba(25, 41, 29, 0.1);
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--icono-inactivo);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+            box-shadow: 0 2px 8px rgba(25, 41, 29, 0.1);
+            padding: 0;
+            flex-shrink: 0;
+        }
+        .pk-fav-btn:hover { transform: scale(1.08); color: var(--notificacion); }
+        .pk-fav-btn.is-fav {
+            color: var(--notificacion);
+            border-color: rgba(216, 22, 20, 0.25);
+            background: #FFF5F5;
+        }
+        .pk-fav-btn.is-fav svg { fill: var(--notificacion); }
+
+        .pk-filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.9rem;
+        }
+        .pk-filter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            height: 34px;
+            padding: 0 0.85rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--borde);
+            background: var(--blanco);
+            color: var(--texto-secundario);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            box-shadow: 0 1px 4px rgba(25, 41, 29, 0.04);
+        }
+        .pk-filter-chip:hover {
+            border-color: rgba(22, 85, 54, 0.3);
+            color: var(--verde-principal);
+        }
+        .pk-filter-chip.active {
+            background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-secundario) 100%);
+            color: var(--blanco);
+            border-color: transparent;
+            box-shadow: 0 4px 12px -3px rgba(22, 85, 54, 0.35);
+        }
+        .pk-filter-chip .pk-chip-count {
+            font-size: 0.72rem;
+            padding: 0.08rem 0.42rem;
+            border-radius: 9999px;
+            background: var(--crema);
+            color: var(--texto-principal);
+            font-weight: 700;
+        }
+        .pk-filter-chip.active .pk-chip-count {
+            background: rgba(255, 255, 255, 0.22);
+            color: var(--blanco);
+        }
+
         /* =========================================================
            SHARED COMPONENTS — Compact, soft borders & elevation
            ========================================================= */
@@ -573,6 +685,8 @@
 
     @php
         $esVitrina = request()->is('app') || (request()->is('app/tienda*') && !request()->is('app/mi-tienda*'));
+        $esFavoritos = request()->is('app/favoritos*');
+        $esCarrito = request()->is('app/carrito*');
         $esPedidos = request()->is('app/mis-pedidos*');
         $esMiTienda = request()->is('app/mi-tienda*');
         $esCuenta = request()->is('app/cuenta*');
@@ -596,6 +710,16 @@
                     <a href="/app" class="sidebar-link" @if($esVitrina) aria-current="page" @endif>
                         <x-pk-icon name="store" size="18" />
                         <span>Vitrina</span>
+                    </a>
+                    <a href="/app/favoritos" class="sidebar-link" @if($esFavoritos) aria-current="page" @endif>
+                        <x-pk-icon name="heart" size="18" />
+                        <span>Favoritos</span>
+                        <span id="sidebar-fav-count" class="sidebar-count-pill">0</span>
+                    </a>
+                    <a href="/app/carrito" class="sidebar-link" @if($esCarrito) aria-current="page" @endif>
+                        <x-pk-icon name="cart" size="18" />
+                        <span>Carrito</span>
+                        <span id="sidebar-cart-count" class="sidebar-count-pill">0</span>
                     </a>
                     @auth
                         <a href="/app/mis-pedidos" class="sidebar-link" @if($esPedidos) aria-current="page" @endif>
@@ -685,6 +809,11 @@
                     <span>Universidad Técnica de Babahoyo • Marketplace Estudiantil</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <a href="/app/carrito" class="btn btn-secondary" style="height:34px; font-size:0.8rem; padding:0 0.8rem;">
+                        <x-pk-icon name="cart" size="15" />
+                        <span>Carrito</span>
+                        <span id="topbar-cart-count" style="display:none; background:var(--verde-principal); color:var(--blanco); border-radius:9999px; padding:0 6px; font-size:0.7rem; font-weight:800; line-height:18px; min-width:18px; text-align:center;">0</span>
+                    </a>
                     @auth
                         <a href="/app/mi-tienda" class="btn btn-secondary" style="height:34px; font-size:0.8rem; padding:0 0.8rem;">
                             <x-pk-icon name="bag" size="15" />
@@ -726,6 +855,18 @@
             <span>Vitrina</span>
         </a>
 
+        <a href="/app/favoritos" class="nav-item {{ $esFavoritos ? 'active' : '' }}" @if($esFavoritos) aria-current="page" @endif>
+            <x-pk-icon name="heart" size="20" />
+            <span>Favoritos</span>
+            <span id="bottom-fav-count" class="pk-nav-badge">0</span>
+        </a>
+
+        <a href="/app/carrito" class="nav-item {{ $esCarrito ? 'active' : '' }}" @if($esCarrito) aria-current="page" @endif>
+            <x-pk-icon name="cart" size="20" />
+            <span>Carrito</span>
+            <span id="bottom-cart-count" class="pk-nav-badge">0</span>
+        </a>
+
         @auth
             <a href="/app/mis-pedidos" class="nav-item {{ $esPedidos ? 'active' : '' }}" @if($esPedidos) aria-current="page" @endif>
                 <x-pk-icon name="receipt" size="20" />
@@ -736,20 +877,10 @@
                 <x-pk-icon name="bag" size="20" />
                 <span>Mi tienda</span>
             </a>
-
-            <a href="/app/cuenta" class="nav-item {{ $esCuenta ? 'active' : '' }}" @if($esCuenta) aria-current="page" @endif>
-                <x-pk-icon name="user" size="20" />
-                <span>Cuenta</span>
-            </a>
         @else
             <a href="/app/login" class="nav-item">
                 <x-pk-icon name="receipt" size="20" />
                 <span>Pedidos</span>
-            </a>
-
-            <a href="/app/login" class="nav-item">
-                <x-pk-icon name="bag" size="20" />
-                <span>Mi tienda</span>
             </a>
 
             <a href="/app/login" class="nav-item {{ $esLogin ? 'active' : '' }}" @if($esLogin) aria-current="page" @endif>
@@ -758,6 +889,233 @@
             </a>
         @endauth
     </nav>
+
+    <!-- Toast de notificaciones de carrito / favoritos -->
+    <div id="pkToast" role="status" aria-live="polite" style="display:none; position:fixed; bottom:82px; right:1.25rem; z-index:260; background:var(--verde-oscuro); color:var(--blanco); padding:0.75rem 1.05rem; border-radius:16px; box-shadow:0 12px 30px rgba(25,41,29,0.28); align-items:center; gap:0.75rem; font-size:0.84rem; font-weight:600; max-width:360px;">
+        <span id="pkToastMsg"></span>
+        <a id="pkToastLink" href="/app/carrito" style="display:none; color:var(--amarillo-brillante); text-decoration:none; font-weight:800; white-space:nowrap;">Ver carrito</a>
+    </div>
+
+    <!-- Modal confirmación cambio de tienda en carrito (R11) -->
+    <div id="pkSwitchCartModal" style="display:none; position:fixed; inset:0; background:rgba(25,41,29,0.55); z-index:300; align-items:center; justify-content:center; padding:1rem; backdrop-filter:blur(4px);">
+        <div style="background:var(--blanco); width:100%; max-width:390px; border-radius:24px; padding:1.4rem; box-shadow:var(--shadow-lg);">
+            <h3 style="font-size:1.05rem; font-weight:800; margin:0 0 0.45rem; color:var(--texto-principal); display:flex; align-items:center; gap:0.45rem;">
+                <x-pk-icon name="cart" size="18" style="color:var(--alerta);" />
+                <span>¿Cambiar de tienda en el carrito?</span>
+            </h3>
+            <p id="pkSwitchCartText" style="font-size:0.86rem; color:var(--texto-secundario); margin:0 0 1.1rem; line-height:1.45;"></p>
+            <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary" style="height:38px; padding:0 1rem;" onclick="PKStore._resolveSwitchModal(false)">Mantener actual</button>
+                <button type="button" class="btn btn-primary" style="width:auto; height:38px; padding:0 1rem;" onclick="PKStore._resolveSwitchModal(true)">Vaciar y agregar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const KEY_CART = 'pk_cart_v1';
+            const KEY_FAV_STORES = 'pk_fav_stores_v1';
+            const KEY_FAV_PRODUCTS = 'pk_fav_products_v1';
+            let toastTimer = null;
+            let switchCallback = null;
+
+            function readJson(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function writeJson(key, val) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(val));
+                } catch (e) {}
+            }
+
+            window.PKStore = {
+                getFavStores() { return readJson(KEY_FAV_STORES, []).map(Number); },
+                getFavProducts() { return readJson(KEY_FAV_PRODUCTS, []).map(Number); },
+                isFavStore(id) { return this.getFavStores().includes(Number(id)); },
+                isFavProduct(id) { return this.getFavProducts().includes(Number(id)); },
+
+                toggleFavStore(id) {
+                    id = Number(id);
+                    let list = this.getFavStores();
+                    const added = !list.includes(id);
+                    list = added ? [...list, id] : list.filter(x => x !== id);
+                    writeJson(KEY_FAV_STORES, list);
+                    this.syncBadges();
+                    this.showToast(added ? 'Tienda guardada en Favoritos' : 'Tienda quitada de Favoritos', '/app/favoritos', 'Ver favoritos');
+                    window.dispatchEvent(new CustomEvent('pk:favorites-changed'));
+                    return added;
+                },
+
+                toggleFavProduct(id) {
+                    id = Number(id);
+                    let list = this.getFavProducts();
+                    const added = !list.includes(id);
+                    list = added ? [...list, id] : list.filter(x => x !== id);
+                    writeJson(KEY_FAV_PRODUCTS, list);
+                    this.syncBadges();
+                    this.showToast(added ? 'Producto guardado en Favoritos' : 'Producto quitado de Favoritos', '/app/favoritos', 'Ver favoritos');
+                    window.dispatchEvent(new CustomEvent('pk:favorites-changed'));
+                    return added;
+                },
+
+                getCart() {
+                    const cart = readJson(KEY_CART, { tienda_id: null, tienda_nombre: '', tienda_slug: '', items: [] });
+                    if (!Array.isArray(cart.items)) cart.items = [];
+                    return cart;
+                },
+
+                saveCart(cart) {
+                    writeJson(KEY_CART, cart);
+                    this.syncBadges();
+                    window.dispatchEvent(new CustomEvent('pk:cart-changed'));
+                },
+
+                clearCart() {
+                    this.saveCart({ tienda_id: null, tienda_nombre: '', tienda_slug: '', items: [] });
+                },
+
+                addFromEl(el) {
+                    try {
+                        const raw = el.getAttribute('data-cart-item');
+                        if (!raw) return;
+                        this.addToCart(JSON.parse(raw));
+                    } catch (e) {}
+                },
+
+                addToCart(item) {
+                    const cart = this.getCart();
+                    const tiendaId = Number(item.tienda_id);
+                    if (cart.tienda_id && Number(cart.tienda_id) !== tiendaId && cart.items.length > 0) {
+                        document.getElementById('pkSwitchCartText').textContent =
+                            'Tu carrito tiene productos de "' + cart.tienda_nombre + '". ¿Deseas vaciarlo y agregar "' + item.nombre + '" de "' + item.tienda_nombre + '"?';
+                        document.getElementById('pkSwitchCartModal').style.display = 'flex';
+                        switchCallback = (confirmed) => {
+                            if (confirmed) {
+                                this._commitAdd({ tienda_id: tiendaId, tienda_nombre: item.tienda_nombre, tienda_slug: item.tienda_slug, items: [] }, item);
+                            }
+                        };
+                        return;
+                    }
+                    this._commitAdd(cart, item);
+                },
+
+                _resolveSwitchModal(confirmed) {
+                    document.getElementById('pkSwitchCartModal').style.display = 'none';
+                    const cb = switchCallback;
+                    switchCallback = null;
+                    if (cb) cb(confirmed);
+                },
+
+                _commitAdd(cart, item) {
+                    cart.tienda_id = Number(item.tienda_id);
+                    cart.tienda_nombre = item.tienda_nombre || '';
+                    cart.tienda_slug = item.tienda_slug || '';
+                    const prodId = Number(item.id);
+                    const qtyToAdd = Math.max(1, Math.min(20, Number(item.cantidad || 1)));
+                    const existing = cart.items.find(x => Number(x.id) === prodId);
+                    if (existing) {
+                        existing.cantidad = Math.min(20, Number(existing.cantidad) + qtyToAdd);
+                        existing.precio = Number(item.precio);
+                    } else {
+                        cart.items.push({
+                            id: prodId,
+                            nombre: item.nombre,
+                            precio: Number(item.precio),
+                            imagen_url: item.imagen_url || '',
+                            cantidad: qtyToAdd,
+                        });
+                    }
+                    this.saveCart(cart);
+                    this.showToast('Agregado: ' + item.nombre, '/app/carrito', 'Ver carrito');
+                },
+
+                updateCartQty(prodId, delta) {
+                    const cart = this.getCart();
+                    const item = cart.items.find(x => Number(x.id) === Number(prodId));
+                    if (!item) return;
+                    item.cantidad = Number(item.cantidad) + delta;
+                    if (item.cantidad <= 0) {
+                        cart.items = cart.items.filter(x => Number(x.id) !== Number(prodId));
+                    } else if (item.cantidad > 20) {
+                        item.cantidad = 20;
+                    }
+                    if (cart.items.length === 0) {
+                        this.clearCart();
+                        return;
+                    }
+                    this.saveCart(cart);
+                },
+
+                removeCartItem(prodId) {
+                    const cart = this.getCart();
+                    cart.items = cart.items.filter(x => Number(x.id) !== Number(prodId));
+                    if (cart.items.length === 0) {
+                        this.clearCart();
+                        return;
+                    }
+                    this.saveCart(cart);
+                },
+
+                showToast(msg, href, linkText) {
+                    const el = document.getElementById('pkToast');
+                    const msgEl = document.getElementById('pkToastMsg');
+                    const linkEl = document.getElementById('pkToastLink');
+                    if (!el || !msgEl) return;
+                    msgEl.textContent = msg;
+                    if (href && linkEl) {
+                        linkEl.href = href;
+                        linkEl.textContent = linkText || 'Ver';
+                        linkEl.style.display = 'inline';
+                    } else if (linkEl) {
+                        linkEl.style.display = 'none';
+                    }
+                    el.style.display = 'flex';
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+                },
+
+                syncBadges() {
+                    const favTotal = this.getFavStores().length + this.getFavProducts().length;
+                    const cartTotal = this.getCart().items.reduce((s, i) => s + Number(i.cantidad || 1), 0);
+
+                    const toggleCount = (id, count) => {
+                        const el = document.getElementById(id);
+                        if (!el) return;
+                        el.textContent = count;
+                        el.classList.toggle('visible', count > 0);
+                        if (id === 'topbar-cart-count') {
+                            el.style.display = count > 0 ? 'inline-block' : 'none';
+                        }
+                    };
+
+                    toggleCount('sidebar-fav-count', favTotal);
+                    toggleCount('bottom-fav-count', favTotal);
+                    toggleCount('sidebar-cart-count', cartTotal);
+                    toggleCount('bottom-cart-count', cartTotal);
+                    toggleCount('topbar-cart-count', cartTotal);
+
+                    document.querySelectorAll('[data-fav-store]').forEach(btn => {
+                        btn.classList.toggle('is-fav', this.isFavStore(btn.dataset.favStore));
+                    });
+                    document.querySelectorAll('[data-fav-product]').forEach(btn => {
+                        btn.classList.toggle('is-fav', this.isFavProduct(btn.dataset.favProduct));
+                    });
+                }
+            };
+
+            @if(session('clear_cart'))
+                try { PKStore.clearCart(); } catch (e) {}
+            @endif
+
+            document.addEventListener('DOMContentLoaded', () => PKStore.syncBadges());
+        })();
+    </script>
 
     @yield('scripts')
 </body>

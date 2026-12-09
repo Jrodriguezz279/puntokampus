@@ -11,6 +11,7 @@ class MisPedidosController extends Controller
 {
     public function index(Request $request)
     {
+        Pedido::vencerPendientesExpirados();
         $comprador = $request->user();
 
         $query = Pedido::with(['tienda.usuario', 'puntoEntrega', 'items'])
@@ -28,6 +29,7 @@ class MisPedidosController extends Controller
 
     public function show(Request $request, string $codigo)
     {
+        Pedido::vencerPendientesExpirados();
         $comprador = $request->user();
 
         $pedido = Pedido::with(['tienda.usuario', 'puntoEntrega', 'items'])
@@ -46,6 +48,7 @@ class MisPedidosController extends Controller
 
     public function cancelar(Request $request, string $codigo)
     {
+        Pedido::vencerPendientesExpirados();
         $comprador = $request->user();
 
         $pedido = Pedido::with(['tienda.usuario', 'puntoEntrega', 'items'])

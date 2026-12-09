@@ -23,6 +23,8 @@ Route::prefix('app')->group(function () {
     // Rutas públicas (con o sin sesión)
     Route::get('/', [AppEstudianteController::class, 'vitrina']);
     Route::get('/tienda/{slug}', [AppEstudianteController::class, 'verTienda']);
+    Route::get('/favoritos', [AppEstudianteController::class, 'favoritos']);
+    Route::get('/carrito', [AppEstudianteController::class, 'carrito']);
 
     // Autenticación con Contraseña y Códigos UTB
     Route::get('/login', [AppEstudianteController::class, 'loginView'])->name('login');

@@ -12,6 +12,7 @@ class TiendaPedidosController extends Controller
 {
     public function index(Request $request)
     {
+        Pedido::vencerPendientesExpirados();
         $tienda = $request->user()->tienda;
 
         if (!$tienda) {
@@ -48,6 +49,7 @@ class TiendaPedidosController extends Controller
      */
     public function confirmarEntrega(Request $request, string $codigo)
     {
+        Pedido::vencerPendientesExpirados();
         $tienda = $request->user()->tienda;
 
         if (!$tienda) {
@@ -121,6 +123,7 @@ class TiendaPedidosController extends Controller
      */
     public function entregar(Request $request, string $codigo)
     {
+        Pedido::vencerPendientesExpirados();
         $tienda = $request->user()->tienda;
 
         if (!$tienda) {
@@ -159,6 +162,7 @@ class TiendaPedidosController extends Controller
 
     public function cancelar(Request $request, string $codigo)
     {
+        Pedido::vencerPendientesExpirados();
         $tienda = $request->user()->tienda;
 
         if (!$tienda) {

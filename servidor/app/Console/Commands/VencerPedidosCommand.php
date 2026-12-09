@@ -26,15 +26,7 @@ class VencerPedidosCommand extends Command
      */
     public function handle(): int
     {
-        $limite = now()->subHours(24);
-
-        $afectados = Pedido::where('estado', 'pendiente')
-            ->where('hora_entrega', '<', $limite)
-            ->update([
-                'estado'             => 'vencido',
-                'cancelado_por'      => 'sistema',
-                'estado_cambiado_en' => now(),
-            ]);
+        $afectados = Pedido::vencerPendientesExpirados();
 
         $this->info("Pedidos vencidos procesados: {$afectados}");
 

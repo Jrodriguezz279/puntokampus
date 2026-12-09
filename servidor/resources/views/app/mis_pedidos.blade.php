@@ -73,10 +73,18 @@
         </div>
     @endif
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem; flex-wrap:wrap; gap:0.5rem;">
+    @php
+        $cntTodos = $pedidos->count();
+        $cntPend = $pedidos->where('estado', 'pendiente')->count();
+        $cntEnt = $pedidos->where('estado', 'entregado')->count();
+        $cntVen = $pedidos->where('estado', 'vencido')->count();
+        $cntCanc = $pedidos->where('estado', 'cancelado')->count();
+    @endphp
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
         <h1 style="font-size: 1.15rem; font-weight: 800; margin:0; display:inline-flex; align-items:center; gap:0.45rem;">
             <x-pk-icon name="receipt" size="20" style="color:var(--verde-principal);" />
-            <span>Mis pedidos ({{ $pedidos->count() }})</span>
+            <span>Mis pedidos ({{ $cntTodos }})</span>
         </h1>
         <a href="/app" class="btn btn-secondary" style="height:34px; padding:0 0.8rem; font-size:0.8rem;">
             <x-pk-icon name="store" size="15" />
@@ -84,9 +92,33 @@
         </a>
     </div>
 
-    <div class="orders-grid">
+    <div class="pk-filter-bar" role="tablist" aria-label="Filtrar mis pedidos por estado">
+        <button type="button" class="pk-filter-chip active" data-filter="todos" onclick="filtrarMisPedidos('todos', this)">
+            <span>Todos</span> <span class="pk-chip-count">{{ $cntTodos }}</span>
+        </button>
+        <button type="button" class="pk-filter-chip" data-filter="pendiente" onclick="filtrarMisPedidos('pendiente', this)">
+            <span>Pendientes</span> <span class="pk-chip-count">{{ $cntPend }}</span>
+        </button>
+        <button type="button" class="pk-filter-chip" data-filter="entregado" onclick="filtrarMisPedidos('entregado', this)">
+            <span>Entregados</span> <span class="pk-chip-count">{{ $cntEnt }}</span>
+        </button>
+        <button type="button" class="pk-filter-chip" data-filter="vencido" onclick="filtrarMisPedidos('vencido', this)">
+            <span>Vencidos</span> <span class="pk-chip-count">{{ $cntVen }}</span>
+        </button>
+        <button type="button" class="pk-filter-chip" data-filter="cancelado" onclick="filtrarMisPedidos('cancelado', this)">
+            <span>Cancelados</span> <span class="pk-chip-count">{{ $cntCanc }}</span>
+        </button>
+    </div>
+
+    <div id="misPedidosFiltroVacio" class="card" style="display:none; text-align:center; padding:2rem 1.25rem; color:var(--texto-secundario);">
+        <img src="/images/nutria_curiosa.png" alt="Sin resultados" width="76" height="94" style="object-fit:contain; margin: 0 auto 0.4rem; display:block;">
+        <h3 style="font-size:1rem; color:var(--texto-principal); margin:0;">No hay pedidos con este estado</h3>
+        <p style="font-size:0.82rem; margin:0.3rem 0 0;">Prueba seleccionando otra pestaña de estado arriba.</p>
+    </div>
+
+    <div class="orders-grid" id="misPedidosGrid">
     @forelse ($pedidos as $pedido)
-        <div class="order-card">
+        <div class="order-card" data-estado="{{ $pedido->estado }}">
             <div class="order-header">
                 <div>
                     <strong style="color:var(--verde-principal); font-size:0.98rem;">#{{ $pedido->codigo }}</strong>
@@ -270,6 +302,24 @@
     function cerrarModalQr() {
         document.getElementById('modalQrPedido').style.display = 'none';
         document.getElementById('imgQrModal').src = '';
+    }
+
+    function filtrarMisPedidos(estado, btn) {
+        document.querySelectorAll('.pk-filter-chip').forEach(el => el.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        const cards = document.querySelectorAll('#misPedidosGrid .order-card');
+        let visibles = 0;
+        cards.forEach(card => {
+            const match = estado === 'todos' || card.dataset.estado === estado;
+            card.style.display = match ? '' : 'none';
+            if (match) visibles++;
+        });
+
+        const emptyEl = document.getElementById('misPedidosFiltroVacio');
+        if (emptyEl) {
+            emptyEl.style.display = (cards.length > 0 && visibles === 0) ? 'block' : 'none';
+        }
     }
 </script>
 @endsection

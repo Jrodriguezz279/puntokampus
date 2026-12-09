@@ -51,7 +51,43 @@
     .pk-hero-search {
         flex: 1;
         min-width: 240px;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
     }
+
+    .pk-socials-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .pk-socials-links {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+    }
+
+    .pk-social-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.32rem;
+        height: 30px;
+        padding: 0 0.68rem;
+        border-radius: 9999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pk-social-pill:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(25, 41, 29, 0.1); }
+    .pk-social-ig { background: #FDF2F8; color: #C13584; border-color: #FBCFE8; }
+    .pk-social-tt { background: #F3F4F6; color: #111827; border-color: #D1D5DB; }
+    .pk-social-fb { background: #EFF6FF; color: #1877F2; border-color: #BFDBFE; }
 
     .pk-search-box {
         position: relative;
@@ -440,22 +476,41 @@
             </div>
         </div>
 
-        <form method="GET" action="/app" class="pk-hero-search">
-            <div class="pk-search-box">
-                <span class="pk-search-icon"><x-pk-icon name="search" size="17" /></span>
-                <input type="text" name="q" value="{{ $busqueda }}"
-                       placeholder="Buscar tiendas, postres, tutorías..."
-                       class="pk-search-input" autocomplete="off">
-                @if ($categoriaId)
-                    <input type="hidden" name="categoria" value="{{ $categoriaId }}">
-                @endif
-                @if ($busqueda)
-                    <a href="/app{{ $categoriaId ? '?categoria='.$categoriaId : '' }}" class="pk-search-clear" title="Limpiar búsqueda">
-                        <x-pk-icon name="x" size="16" />
+        <div class="pk-hero-search">
+            <form method="GET" action="/app" style="margin:0;">
+                <div class="pk-search-box">
+                    <span class="pk-search-icon"><x-pk-icon name="search" size="17" /></span>
+                    <input type="text" name="q" value="{{ $busqueda }}"
+                           placeholder="Buscar tiendas, postres, tutorías..."
+                           class="pk-search-input" autocomplete="off">
+                    @if ($categoriaId)
+                        <input type="hidden" name="categoria" value="{{ $categoriaId }}">
+                    @endif
+                    @if ($busqueda)
+                        <a href="/app{{ $categoriaId ? '?categoria='.$categoriaId : '' }}" class="pk-search-clear" title="Limpiar búsqueda">
+                            <x-pk-icon name="x" size="16" />
+                        </a>
+                    @endif
+                </div>
+            </form>
+            <div class="pk-socials-row">
+                <span style="font-size:0.74rem; font-weight:700; color:var(--texto-secundario);">Síguenos en redes:</span>
+                <div class="pk-socials-links">
+                    <a href="{{ $instagramUrl ?? 'https://instagram.com/puntokampus' }}" target="_blank" rel="noopener" class="pk-social-pill pk-social-ig" aria-label="Instagram de PuntoKampus">
+                        <x-pk-icon name="instagram" size="14" />
+                        <span>Instagram</span>
                     </a>
-                @endif
+                    <a href="{{ $tiktokUrl ?? 'https://tiktok.com/@puntokampus' }}" target="_blank" rel="noopener" class="pk-social-pill pk-social-tt" aria-label="TikTok de PuntoKampus">
+                        <x-pk-icon name="tiktok" size="14" />
+                        <span>TikTok</span>
+                    </a>
+                    <a href="{{ $facebookUrl ?? 'https://facebook.com/puntokampus' }}" target="_blank" rel="noopener" class="pk-social-pill pk-social-fb" aria-label="Facebook de PuntoKampus">
+                        <x-pk-icon name="facebook" size="14" />
+                        <span>Facebook</span>
+                    </a>
+                </div>
             </div>
-        </form>
+        </div>
     </section>
 
     <!-- 2. Categorías pastel + Selector Tiendas / Productos -->
@@ -640,9 +695,16 @@
                                     </div>
                                 </div>
                             </div>
-                            <span class="pk-pill {{ $tienda->estaAbiertoAhora() ? 'pk-pill-open' : 'pk-pill-closed' }}">
-                                {{ $tienda->estaAbiertoAhora() ? 'Abierto' : ($tienda->recibiendo_pedidos ? 'Cerrado' : 'Pausada') }}
-                            </span>
+                            <div style="display:flex; align-items:center; gap:0.35rem; flex-shrink:0;">
+                                <span class="pk-pill {{ $tienda->estaAbiertoAhora() ? 'pk-pill-open' : 'pk-pill-closed' }}">
+                                    {{ $tienda->estaAbiertoAhora() ? 'Abierto' : ($tienda->recibiendo_pedidos ? 'Cerrado' : 'Pausada') }}
+                                </span>
+                                <button type="button" class="pk-fav-btn" data-fav-store="{{ $tienda->id }}"
+                                        onclick="PKStore.toggleFavStore({{ $tienda->id }})"
+                                        aria-label="Guardar tienda {{ $tienda->nombre }} en favoritos" title="Favorito">
+                                    <x-pk-icon name="heart" size="15" />
+                                </button>
+                            </div>
                         </div>
 
                         <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-top:0.55rem;">
@@ -735,14 +797,21 @@
                             <x-pk-icon name="package" size="34" />
                         @endif
                         <div class="pk-badge-top">
-                            @if ($prod->tiene_descuento)
-                                <span class="pk-pill pk-pill-offer">
-                                    -{{ $prod->descuento_porcentaje ?: $prod->porcentaje_descuento }}%
+                            <div style="display:flex; gap:0.3rem; flex-wrap:wrap; align-items:center;">
+                                @if ($prod->tiene_descuento)
+                                    <span class="pk-pill pk-pill-offer">
+                                        -{{ $prod->descuento_porcentaje ?: $prod->porcentaje_descuento }}%
+                                    </span>
+                                @endif
+                                <span class="pk-pill {{ $prod->disponible ? 'pk-pill-open' : 'pk-pill-closed' }}">
+                                    {{ $prod->disponible ? 'Disponible' : 'Agotado' }}
                                 </span>
-                            @endif
-                            <span class="pk-pill {{ $prod->disponible ? 'pk-pill-open' : 'pk-pill-closed' }}">
-                                {{ $prod->disponible ? 'Disponible' : 'Agotado' }}
-                            </span>
+                            </div>
+                            <button type="button" class="pk-fav-btn" data-fav-product="{{ $prod->id }}"
+                                    onclick="PKStore.toggleFavProduct({{ $prod->id }})"
+                                    aria-label="Guardar producto {{ $prod->nombre }} en favoritos" title="Favorito">
+                                <x-pk-icon name="heart" size="15" />
+                            </button>
                         </div>
                     </div>
 
@@ -770,10 +839,31 @@
                             </div>
                         </div>
 
-                        <a href="/app/tienda/{{ $prod->tienda->slug }}" class="btn btn-primary" style="height:34px; font-size:0.8rem; border-radius:10px;">
-                            <x-pk-icon name="cart" size="15" />
-                            <span>Pedir</span>
-                        </a>
+                        <div style="display:flex; gap:0.4rem;">
+                            @if ($prod->disponible && $prod->tienda->recibiendo_pedidos)
+                                @php
+                                    $vitrinaCartItem = [
+                                        'id' => $prod->id,
+                                        'nombre' => $prod->nombre,
+                                        'precio' => (float) $prod->precio_efectivo,
+                                        'imagen_url' => $prod->fotos->first()?->url,
+                                        'tienda_id' => $prod->tienda_id,
+                                        'tienda_nombre' => $prod->tienda->nombre,
+                                        'tienda_slug' => $prod->tienda->slug,
+                                        'cantidad' => 1,
+                                    ];
+                                @endphp
+                                <button type="button" class="btn btn-primary" style="flex:1; height:34px; font-size:0.78rem; border-radius:10px; padding:0 0.6rem;"
+                                        data-cart-item="{{ json_encode($vitrinaCartItem) }}"
+                                        onclick="PKStore.addFromEl(this)">
+                                    <x-pk-icon name="cart" size="14" />
+                                    <span>Agregar</span>
+                                </button>
+                            @endif
+                            <a href="/app/tienda/{{ $prod->tienda->slug }}" class="btn btn-secondary" style="height:34px; font-size:0.78rem; border-radius:10px; padding:0 0.7rem;" title="Ver en tienda">
+                                <x-pk-icon name="store" size="14" />
+                            </a>
+                        </div>
                     </div>
                 </article>
             @empty
