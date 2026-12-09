@@ -52,7 +52,7 @@ class PKTheme {
         foregroundColor: PKColors.titulo,
         elevation: 0,
         scrolledUnderElevation: 1,
-        shadowColor: const Color(0x14171717),
+        shadowColor: const Color(0x1419291D),
         centerTitle: false,
         titleTextStyle: const TextStyle(
           fontFamily: 'DMSans',
@@ -214,24 +214,24 @@ class PKTheme {
         indicatorColor: PKColors.primarioSuave,
         iconTheme: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return const IconThemeData(color: PKColors.primarioSuaveTexto, size: 24);
+            return const IconThemeData(color: PKColors.primario, size: 24);
           }
-          return const IconThemeData(color: PKColors.secundario, size: 24);
+          return const IconThemeData(color: PKColors.iconoInactivo, size: 24);
         }),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
             return const TextStyle(
               fontFamily: 'DMSans',
               fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: PKColors.primarioSuaveTexto,
+              fontWeight: FontWeight.w700,
+              color: PKColors.primario,
             );
           }
           return const TextStyle(
             fontFamily: 'DMSans',
             fontSize: 12,
             fontWeight: FontWeight.w500,
-            color: PKColors.secundario,
+            color: PKColors.iconoInactivo,
           );
         }),
         elevation: 0,

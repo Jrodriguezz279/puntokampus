@@ -80,7 +80,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: const BoxDecoration(
-                      color: PKColors.primario,
+                      color: PKColors.notificacion,
                       shape: BoxShape.circle,
                     ),
                     constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
@@ -114,106 +114,101 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
-            // Cabecera Hero moderna inspirada en Stitch
+            // Cabecera Hero con mascota saludando y accesos sociales
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(PKSpacing.base, PKSpacing.base, PKSpacing.base, PKSpacing.xs),
+                padding: const EdgeInsets.fromLTRB(PKSpacing.base, PKSpacing.md, PKSpacing.base, PKSpacing.xs),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: PKColors.primarioSuave,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: const Color(0xFFFED7AA)),
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(Icons.local_mall_outlined, size: 12, color: PKColors.primario),
-                              SizedBox(width: 4),
-                              Text(
-                                'MERCADO ESTUDIANTIL UTB',
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w800,
-                                  color: PKColors.primario,
-                                  letterSpacing: 0.5,
-                                  fontFamily: 'DMSans',
-                                ),
-                              ),
-                            ],
-                          ),
+                    // Barra de búsqueda arriba (estilo mockup)
+                    TextField(
+                      controller: _searchController,
+                      style: PKTextStyles.cuerpo,
+                      decoration: InputDecoration(
+                        hintText: 'Buscar tiendas o productos...',
+                        prefixIcon: const Icon(Icons.search_rounded, color: PKColors.iconoInactivo),
+                        suffixIcon: _searchController.text.isNotEmpty
+                            ? IconButton(
+                                icon: const Icon(Icons.close, size: 18, color: PKColors.secundario),
+                                onPressed: () {
+                                  _searchController.clear();
+                                  setState(() {});
+                                  vitrina.buscar('');
+                                },
+                              )
+                            : null,
+                        filled: true,
+                        fillColor: PKColors.tarjeta,
+                        contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: PKSpacing.base),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: const BorderSide(color: PKColors.borde),
                         ),
-                        // Accesos directos a redes sociales oficiales
-                        _buildSocialShortcuts(vitrina),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    const Text(
-                      'Vitrina del Campus',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        color: PKColors.titulo,
-                        letterSpacing: -0.5,
-                        fontFamily: 'DMSans',
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: const BorderSide(color: PKColors.primario, width: 1.5),
+                        ),
                       ),
+                      onChanged: (val) => setState(() {}),
+                      onSubmitted: (val) => vitrina.buscar(val),
                     ),
-                    const SizedBox(height: 2),
-                    const Text(
-                      'Descubre lo que se crea en tu campus por y para estudiantes.',
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: PKColors.secundario,
-                        fontFamily: 'DMSans',
+                    const SizedBox(height: PKSpacing.md),
+
+                    // Banner ¡Hola! con Nutria saludando y redes sociales
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.fromLTRB(PKSpacing.md, PKSpacing.sm, PKSpacing.base, PKSpacing.md),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          colors: [PKColors.verdePastel, Color(0xFFEDF3E5)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: PKColors.borde),
+                      ),
+                      child: Row(
+                        children: [
+                          const PKMascota(estado: MascotaEstado.saludo, size: 92),
+                          const SizedBox(width: PKSpacing.sm),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    const Text(
+                                      '¡Hola!',
+                                      style: TextStyle(
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w800,
+                                        color: PKColors.titulo,
+                                        letterSpacing: -0.5,
+                                        fontFamily: 'DMSans',
+                                      ),
+                                    ),
+                                    _buildSocialShortcuts(vitrina),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                const Text(
+                                  'Explora los emprendimientos de tus compañeros en la UTB.',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: PKColors.secundario,
+                                    height: 1.35,
+                                    fontFamily: 'DMSans',
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
-                ),
-              ),
-            ),
-
-            // Barra de búsqueda con botón para limpiar
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base, vertical: PKSpacing.sm),
-                child: TextField(
-                  controller: _searchController,
-                  style: PKTextStyles.cuerpo,
-                  decoration: InputDecoration(
-                    hintText: 'Buscar comida, postres, impresiones...',
-                    prefixIcon: const Icon(Icons.search, color: PKColors.secundario),
-                    suffixIcon: _searchController.text.isNotEmpty
-                        ? IconButton(
-                            icon: const Icon(Icons.close, size: 18, color: PKColors.secundario),
-                            onPressed: () {
-                              _searchController.clear();
-                              setState(() {});
-                              vitrina.buscar('');
-                            },
-                          )
-                        : null,
-                    filled: true,
-                    fillColor: PKColors.tarjeta,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: PKSpacing.base),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: PKColors.borde),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: PKColors.primario, width: 1.5),
-                    ),
-                  ),
-                  onChanged: (val) {
-                    setState(() {});
-                  },
-                  onSubmitted: (val) => vitrina.buscar(val),
                 ),
               ),
             ),
@@ -224,7 +219,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                 margin: const EdgeInsets.symmetric(horizontal: PKSpacing.base, vertical: PKSpacing.xs),
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1EAE4),
+                  color: PKColors.neutroFondo,
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: PKColors.borde),
                 ),
@@ -247,7 +242,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                               Icon(
                                 Icons.storefront_outlined,
                                 size: 16,
-                                color: _activeTab == VitrinaTab.tiendas ? PKColors.primario : PKColors.secundario,
+                                color: _activeTab == VitrinaTab.tiendas ? PKColors.primario : PKColors.iconoInactivo,
                               ),
                               const SizedBox(width: 6),
                               Text(
@@ -263,7 +258,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                                 decoration: BoxDecoration(
-                                  color: _activeTab == VitrinaTab.tiendas ? PKColors.primarioSuave : const Color(0xFFE5DDD6),
+                                  color: _activeTab == VitrinaTab.tiendas ? PKColors.verdePastel : PKColors.borde,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Text(
@@ -298,7 +293,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                               Icon(
                                 Icons.inventory_2_outlined,
                                 size: 16,
-                                color: _activeTab == VitrinaTab.productos ? PKColors.primario : PKColors.secundario,
+                                color: _activeTab == VitrinaTab.productos ? PKColors.primario : PKColors.iconoInactivo,
                               ),
                               const SizedBox(width: 6),
                               Text(
@@ -314,7 +309,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
                                 decoration: BoxDecoration(
-                                  color: _activeTab == VitrinaTab.productos ? PKColors.primarioSuave : const Color(0xFFE5DDD6),
+                                  color: _activeTab == VitrinaTab.productos ? PKColors.verdePastel : PKColors.borde,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Text(
@@ -339,33 +334,60 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
 
             const SliverToBoxAdapter(child: SizedBox(height: PKSpacing.xs)),
 
-            // Fila de Categorías deslizables
+            // Fila de Categorías deslizables con tonos pastel
             SliverToBoxAdapter(
               child: SizedBox(
-                height: 40,
+                height: 44,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base),
                   itemCount: vitrina.categorias.length + 1,
                   itemBuilder: (context, index) {
+                    const pasteles = [
+                      PKColors.verdePastel,
+                      PKColors.duraznoPastel,
+                      PKColors.azulPastel,
+                      PKColors.lilaPastel,
+                    ];
                     if (index == 0) {
                       final isSelected = vitrina.categoriaSeleccionadaId == null;
                       return Padding(
                         padding: const EdgeInsets.only(right: PKSpacing.sm),
                         child: ChoiceChip(
-                          label: const Text('Todas'),
+                          label: Text(
+                            'Todas',
+                            style: TextStyle(
+                              color: isSelected ? PKColors.sobrePrimario : PKColors.titulo,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: 'DMSans',
+                            ),
+                          ),
                           selected: isSelected,
+                          selectedColor: PKColors.primario,
+                          backgroundColor: PKColors.tarjeta,
+                          side: BorderSide(color: isSelected ? PKColors.primario : PKColors.borde),
                           onSelected: (_) => vitrina.filtrarPorCategoria(null),
                         ),
                       );
                     }
                     final cat = vitrina.categorias[index - 1];
                     final isSelected = vitrina.categoriaSeleccionadaId == cat.id;
+                    final pastelBg = pasteles[(index - 1) % pasteles.length];
                     return Padding(
                       padding: const EdgeInsets.only(right: PKSpacing.sm),
                       child: ChoiceChip(
-                        label: Text(cat.nombre),
+                        label: Text(
+                          cat.nombre,
+                          style: TextStyle(
+                            color: isSelected ? PKColors.sobrePrimario : PKColors.titulo,
+                            fontWeight: FontWeight.w600,
+                            fontFamily: 'DMSans',
+                          ),
+                        ),
                         selected: isSelected,
+                        selectedColor: PKColors.primario,
+                        backgroundColor: pastelBg,
+                        side: BorderSide(color: isSelected ? PKColors.primario : PKColors.borde),
                         onSelected: (_) => vitrina.filtrarPorCategoria(isSelected ? null : cat.id),
                       ),
                     );
@@ -404,34 +426,13 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
 
             // Contenido dinámico según la pestaña activa (Tiendas o Productos)
             if (vitrina.cargando)
-              _activeTab == VitrinaTab.tiendas
-                  ? SliverPadding(
-                      padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base),
-                      sliver: SliverList(
-                        delegate: SliverChildBuilderDelegate(
-                          (_, __) => const Padding(
-                            padding: EdgeInsets.only(bottom: PKSpacing.md),
-                            child: PKEsqueleto(height: 90),
-                          ),
-                          childCount: 4,
-                        ),
-                      ),
-                    )
-                  : SliverPadding(
-                      padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base),
-                      sliver: SliverGrid(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.68,
-                        ),
-                        delegate: SliverChildBuilderDelegate(
-                          (_, __) => const PKEsqueleto(height: 200),
-                          childCount: 6,
-                        ),
-                      ),
-                    )
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: const Padding(
+                  padding: EdgeInsets.all(PKSpacing.xl),
+                  child: PKCargandoMascota(mensaje: 'Buscando emprendimientos en el campus...'),
+                ),
+              )
             else if (vitrina.error != null)
               SliverFillRemaining(
                 hasScrollBody: false,
@@ -451,7 +452,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.storefront_outlined, size: 48, color: PKColors.secundario),
+                              const PKMascota(estado: MascotaEstado.curiosa, size: 96),
                               const SizedBox(height: PKSpacing.md),
                               const Text(
                                 'No encontramos tiendas',
@@ -509,7 +510,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(Icons.inventory_2_outlined, size: 48, color: PKColors.secundario),
+                              const PKMascota(estado: MascotaEstado.curiosa, size: 96),
                               const SizedBox(height: PKSpacing.md),
                               const Text(
                                 'No encontramos productos',
@@ -673,17 +674,17 @@ class _CarruselOfertas extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFCC4E01),
-                  borderRadius: BorderRadius.circular(6),
+                  color: PKColors.primario,
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Text(
                   '🔥 OFERTAS',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: PKColors.sobrePrimario,
                     letterSpacing: 0.5,
                     fontFamily: 'DMSans',
                   ),
@@ -714,7 +715,7 @@ class _CarruselOfertas extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: PKColors.tarjeta,
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: const Color(0xFFFED7AA), width: 1.5),
+                      border: Border.all(color: PKColors.borde, width: 1.5),
                       boxShadow: PKShadows.tarjeta,
                     ),
                     clipBehavior: Clip.antiAlias,
@@ -746,7 +747,7 @@ class _CarruselOfertas extends StatelessWidget {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFCC4E01),
+                                  color: PKColors.alerta,
                                   borderRadius: BorderRadius.circular(5),
                                 ),
                                 child: Text(
@@ -754,7 +755,7 @@ class _CarruselOfertas extends StatelessWidget {
                                   style: const TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w800,
-                                    color: Colors.white,
+                                    color: PKColors.sobrePrimario,
                                     fontFamily: 'DMSans',
                                   ),
                                 ),
@@ -879,17 +880,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
       return Scaffold(
         backgroundColor: PKColors.fondo,
         appBar: AppBar(title: const Text('Cargando tienda...')),
-        body: const Padding(
-          padding: EdgeInsets.all(PKSpacing.base),
-          child: Column(
-            children: [
-              PKEsqueleto(height: 120),
-              SizedBox(height: PKSpacing.base),
-              PKEsqueleto(height: 80),
-              PKEsqueleto(height: 80),
-            ],
-          ),
-        ),
+        body: const PKCargandoMascota(mensaje: 'Cargando catálogo de la tienda...'),
       );
     }
 
@@ -1005,7 +996,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
                                     return Icon(
                                       filled ? Icons.star_rounded : Icons.star_outline_rounded,
                                       size: 16,
-                                      color: const Color(0xFFF59E0B),
+                                      color: PKColors.amarilloDorado,
                                     );
                                   }),
                                   const SizedBox(width: 6),
@@ -1014,7 +1005,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
                                     style: const TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w800,
-                                      color: Color(0xFF92400E),
+                                      color: PKColors.titulo,
                                       fontFamily: 'DMSans',
                                     ),
                                   ),
@@ -1023,7 +1014,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
                                     '(${t.estrellasTotal} reseñas)',
                                     style: const TextStyle(
                                       fontSize: 12,
-                                      color: Color(0xFF9CA3AF),
+                                      color: PKColors.secundario,
                                       fontFamily: 'DMSans',
                                     ),
                                   ),
@@ -1032,13 +1023,13 @@ class _TiendaScreenState extends State<TiendaScreen> {
                             else
                               const Row(
                                 children: [
-                                  Icon(Icons.star_outline_rounded, size: 15, color: Color(0xFF9CA3AF)),
+                                  Icon(Icons.star_outline_rounded, size: 15, color: PKColors.iconoInactivo),
                                   SizedBox(width: 4),
                                   Text(
                                     'Nueva • Sin calificaciones',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: Color(0xFF9CA3AF),
+                                      color: PKColors.secundario,
                                       fontStyle: FontStyle.italic,
                                       fontFamily: 'DMSans',
                                     ),
@@ -1064,22 +1055,72 @@ class _TiendaScreenState extends State<TiendaScreen> {
                     const SizedBox(height: PKSpacing.md),
                     Text(t.descripcion!, style: PKTextStyles.cuerpo),
                   ],
-                  if (t.horario != null) ...[
-                    const SizedBox(height: PKSpacing.xs),
-                    Text('⏰ Horario: ${t.horario}', style: PKTextStyles.etiqueta),
+                  if (t.puntoEntrega != null || t.horario != null) ...[
+                    const SizedBox(height: PKSpacing.md),
+                    Row(
+                      children: [
+                        if (t.puntoEntrega != null)
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.all(PKSpacing.sm),
+                              decoration: BoxDecoration(
+                                color: PKColors.verdePastel,
+                                borderRadius: PKRadii.botonAll,
+                              ),
+                              child: Column(
+                                children: [
+                                  const Icon(Icons.location_on_outlined, size: 18, color: PKColors.primario),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    t.puntoEntrega!.nombre,
+                                    textAlign: TextAlign.center,
+                                    style: PKTextStyles.etiqueta.copyWith(color: PKColors.titulo, fontWeight: FontWeight.w600),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        if (t.puntoEntrega != null && t.horario != null) const SizedBox(width: PKSpacing.sm),
+                        if (t.horario != null)
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.all(PKSpacing.sm),
+                              decoration: BoxDecoration(
+                                color: PKColors.verdePastel,
+                                borderRadius: PKRadii.botonAll,
+                              ),
+                              child: Column(
+                                children: [
+                                  const Icon(Icons.schedule_outlined, size: 18, color: PKColors.primario),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    t.horario!,
+                                    textAlign: TextAlign.center,
+                                    style: PKTextStyles.etiqueta.copyWith(color: PKColors.titulo, fontWeight: FontWeight.w600),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ],
                   if (!t.puedeRecibirPedidos) ...[
                     const SizedBox(height: PKSpacing.sm),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFEDED),
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: const Color(0xFFFFCDD2)),
+                        color: PKColors.avisoFondo,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: PKColors.alerta.withOpacity(0.4)),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.info_outline, color: Color(0xFFBA1A1A), size: 18),
+                          const PKMascota(estado: MascotaEstado.dormida, size: 46),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -1088,7 +1129,7 @@ class _TiendaScreenState extends State<TiendaScreen> {
                                   : 'Fuera de horario de atención. Abre ${t.siguienteApertura ?? "próximamente"}.',
                               style: const TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFFBA1A1A),
+                                color: PKColors.avisoTextoOscuro,
                                 fontWeight: FontWeight.w600,
                                 fontFamily: 'DMSans',
                               ),
@@ -1297,21 +1338,21 @@ class _ProductoScreenState extends State<ProductoScreen> {
                 Text(widget.tienda.nombre, style: PKTextStyles.etiqueta),
                 const SizedBox(width: 10),
                 if (widget.tienda.estrellasPromedio != null && widget.tienda.estrellasTotal > 0) ...[
-                  const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF59E0B)),
+                  const Icon(Icons.star_rounded, size: 14, color: PKColors.amarilloDorado),
                   const SizedBox(width: 2),
                   Text(
                     '${widget.tienda.estrellasPromedio!.toStringAsFixed(1)} (${widget.tienda.estrellasTotal})',
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF92400E),
+                      color: PKColors.titulo,
                       fontFamily: 'DMSans',
                     ),
                   ),
                 ] else
                   const Text(
                     '✨ Nueva',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF9CA3AF), fontFamily: 'DMSans'),
+                    style: TextStyle(fontSize: 12, color: PKColors.secundario, fontFamily: 'DMSans'),
                   ),
               ],
             ),
@@ -1332,7 +1373,7 @@ class _ProductoScreenState extends State<ProductoScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFCC4E01),
+                      color: PKColors.alerta,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -1340,7 +1381,7 @@ class _ProductoScreenState extends State<ProductoScreen> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: PKColors.sobrePrimario,
                         fontFamily: 'DMSans',
                       ),
                     ),

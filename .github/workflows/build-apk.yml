@@ -40,6 +40,10 @@ jobs:
           flutter create --org ec.edu.utb --project-name puntokampus --platforms=android .
           cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           cp /tmp/build.gradle android/app/build.gradle
+          if [ -d android_res ]; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            cp -r android_res/* android/app/src/main/res/
+          fi
           echo "android.lint.abortOnError=false" >> android/gradle.properties
 
       - name: 📦 Instalar dependencias de Flutter

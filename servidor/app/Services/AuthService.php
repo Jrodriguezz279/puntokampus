@@ -25,7 +25,7 @@ class AuthService
     /**
      * Solicita y envía un código de 6 dígitos con throttling (R1, R2, R5).
      */
-    public function solicitarCodigo(string $correo, string $proposito = 'acceso'): void
+    public function solicitarCodigo(string $correo, string $proposito = 'acceso'): string
     {
         $correo = strtolower(trim($correo));
 
@@ -76,6 +76,8 @@ class AuthService
         ]);
 
         Mail::to($correo)->send(new CodigoAccesoMailable($codigoPlano));
+
+        return $codigoPlano;
     }
 
     /**

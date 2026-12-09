@@ -18,9 +18,9 @@
             @endif
             @if ($usuario->estrellasPromedioComprador())
                 <div style="margin-top:0.6rem;">
-                    <span style="display:inline-flex; align-items:center; gap:0.25rem; font-size:12px; font-weight:700; color:#b45309; background:#fef3c7; padding:3px 9px; border-radius:9999px;">
+                    <span style="display:inline-flex; align-items:center; gap:0.25rem; font-size:12px; font-weight:700; color:#8A3E08; background:var(--durazno-pastel); padding:3px 9px; border-radius:9999px;">
                         ⭐ {{ number_format($usuario->estrellasPromedioComprador(), 1) }}
-                        <span style="font-weight:500; color:#92400e;">({{ $usuario->estrellasTotalComprador() }} calificaciones como comprador)</span>
+                        <span style="font-weight:500; color:var(--texto-secundario);">({{ $usuario->estrellasTotalComprador() }} calificaciones como comprador)</span>
                     </span>
                 </div>
             @endif
@@ -31,14 +31,14 @@
                 <span style="font-weight:500;">🛡️ Política de Privacidad</span>
                 <span style="color:var(--text-muted);">›</span>
             </a>
-            <a href="/borrar-cuenta" style="display:flex; justify-content:space-between; align-items:center; padding:1.1rem 1.25rem; text-decoration:none; color:#dc2626; border-bottom:1px solid var(--border); transition: background 0.15s;" onmouseover="this.style.background='#fef2f2'" onmouseout="this.style.background='transparent'">
+            <a href="/borrar-cuenta" style="display:flex; justify-content:space-between; align-items:center; padding:1.1rem 1.25rem; text-decoration:none; color:var(--notificacion); border-bottom:1px solid var(--border); transition: background 0.15s;" onmouseover="this.style.background='#FDECEC'" onmouseout="this.style.background='transparent'">
                 <span style="font-weight:500;">🗑️ Eliminar mi cuenta</span>
                 <span style="color:var(--text-muted);">›</span>
             </a>
         </div>
 
         <!-- Cambiar de Usuario Rápido (para evaluadores) -->
-        <div class="card" style="background:#f0ebff; border-color:#d8b4fe; margin-bottom: 1.25rem;">
+        <div class="card" style="background:var(--lila-pastel); border-color:var(--borde); margin-bottom: 1.25rem;">
             <strong style="color:var(--primary); font-size:0.88rem; display:block; margin-bottom:0.4rem;">
                 ⚡ Probar otro rol con 1 clic:
             </strong>
@@ -54,7 +54,7 @@
 
         <form method="POST" action="/app/cuenta/salir">
             @csrf
-            <button type="submit" class="btn btn-secondary" style="width:100%; color:#dc2626; border:1px solid var(--border); min-height:44px;">
+            <button type="submit" class="btn btn-secondary" style="width:100%; color:var(--notificacion); border:1px solid var(--border); min-height:44px;">
                 Cerrar Sesión 🚪
             </button>
         </form>

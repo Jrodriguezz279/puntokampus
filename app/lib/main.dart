@@ -15,12 +15,17 @@ void main() async {
   final authProvider = AuthProvider();
   await authProvider.inicializar();
 
-  runApp(PuntoKampusApp(authProvider: authProvider));
+  runApp(PuntoKampusApp(authProvider: authProvider, mostrarSplash: true));
 }
 
 class PuntoKampusApp extends StatelessWidget {
   final AuthProvider? authProvider;
-  const PuntoKampusApp({super.key, this.authProvider});
+  final bool mostrarSplash;
+  const PuntoKampusApp({
+    super.key,
+    this.authProvider,
+    this.mostrarSplash = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +41,9 @@ class PuntoKampusApp extends StatelessWidget {
         title: 'PuntoKampus UTB',
         debugShowCheckedModeBanner: false,
         theme: PKTheme.light,
-        home: const MainNavigationScreen(),
+        home: mostrarSplash
+            ? const PKSplashScreen(nextScreen: MainNavigationScreen())
+            : const MainNavigationScreen(),
         routes: {
           '/galeria': (ctx) => const _GaleriaComponentes(),
         },

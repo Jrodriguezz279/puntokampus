@@ -96,7 +96,7 @@ class CuentaScreen extends StatelessWidget {
                                 : '⭐ Todavía no tienes calificaciones',
                             style: PKTextStyles.etiqueta.copyWith(
                               color: (u.estrellasPromedio != null && u.estrellasTotal > 0)
-                                  ? const Color(0xFFB45309)
+                                  ? PKColors.alerta
                                   : PKColors.secundario,
                               fontWeight: FontWeight.w600,
                             ),

@@ -153,7 +153,7 @@ class CarritoScreen extends StatelessWidget {
                                   Text(
                                     '\$${item.producto.precioEfectivo.toStringAsFixed(2)} c/u',
                                     style: PKTextStyles.etiqueta.copyWith(
-                                      color: item.producto.tieneDescuento ? const Color(0xFFCC4E01) : null,
+                                      color: item.producto.tieneDescuento ? PKColors.alerta : null,
                                       fontWeight: item.producto.tieneDescuento ? FontWeight.bold : null,
                                     ),
                                   ),

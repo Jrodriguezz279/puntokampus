@@ -6,6 +6,7 @@ import '../../models/producto.dart';
 import '../../providers/favoritos_provider.dart';
 import '../../providers/vitrina_provider.dart';
 import '../../widgets/item_cards.dart';
+import '../../widgets/pk_components.dart';
 import '../vitrina/vitrina_screens.dart';
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -58,7 +59,7 @@ class _FavoritosScreenState extends State<FavoritosScreen>
             margin: const EdgeInsets.symmetric(horizontal: PKSpacing.base, vertical: 6),
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: const Color(0xFFF1EAE4),
+              color: PKColors.neutroFondo,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: PKColors.borde),
             ),
@@ -252,17 +253,17 @@ class _FavButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
-          color: isFav ? const Color(0xFFFEE2E2) : PKColors.tarjeta,
+          color: isFav ? PKColors.duraznoPastel : PKColors.tarjeta,
           shape: BoxShape.circle,
           border: Border.all(
-            color: isFav ? const Color(0xFFFECACA) : PKColors.borde,
+            color: isFav ? PKColors.alerta.withOpacity(0.4) : PKColors.borde,
           ),
           boxShadow: PKShadows.tarjeta,
         ),
         child: Icon(
           isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           size: 16,
-          color: isFav ? const Color(0xFFE11D48) : PKColors.secundario,
+          color: isFav ? PKColors.alerta : PKColors.iconoInactivo,
         ),
       ),
     );
@@ -291,15 +292,7 @@ class _EmptyFavs extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: const BoxDecoration(
-                color: PKColors.primarioSuave,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icono, size: 36, color: PKColors.primario),
-            ),
+            const PKMascota(estado: MascotaEstado.curiosa, size: 100),
             const SizedBox(height: PKSpacing.base),
             Text(
               titulo,
@@ -357,7 +350,7 @@ class _FavTiendaButtonState extends State<FavTiendaButton> {
           isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           key: ValueKey(isFav),
           size: widget.size,
-          color: isFav ? const Color(0xFFE11D48) : PKColors.secundario,
+          color: isFav ? PKColors.alerta : PKColors.iconoInactivo,
         ),
       ),
     );
@@ -386,7 +379,7 @@ class _FavProductoButtonState extends State<FavProductoButton> {
           isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           key: ValueKey(isFav),
           size: widget.size,
-          color: isFav ? const Color(0xFFE11D48) : PKColors.secundario,
+          color: isFav ? PKColors.alerta : PKColors.iconoInactivo,
         ),
       ),
     );

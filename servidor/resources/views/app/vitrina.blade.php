@@ -9,32 +9,32 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
 <style>
     /* =========================================================
-       PUNTOKAMPUS UTB — STITCH WEB SHOWCASE (P05)
+       PUNTOKAMPUS UTB — DISEÑO VERDE BOSQUE & CREMA
        ========================================================= */
     :root {
-        --pk-primary: #9d3c00;
-        --pk-primary-dark: #7c2e00;
-        --pk-primary-container: #c2500f;
-        --pk-primary-fixed: #ffdbcd;
-        --pk-primary-light: #fff1e9;
-        --pk-secondary: #a23f00;
-        --pk-secondary-container: #fe762c;
-        --pk-secondary-fixed: #ffdbcc;
-        --pk-surface: #fff8f5;
-        --pk-surface-low: #fff1e9;
-        --pk-surface-container: #fdeadf;
-        --pk-surface-high: #f7e5d9;
-        --pk-surface-highest: #f1dfd4;
-        --pk-surface-lowest: #ffffff;
-        --pk-surface-dim: #e9d7cb;
-        --pk-on-surface: #231a13;
-        --pk-on-surface-variant: #584239;
-        --pk-outline: #8b7267;
-        --pk-outline-variant: #dfc0b4;
-        --pk-green-bg: #dcefd5;
-        --pk-green-text: #2e7d32;
-        --pk-gray-bg: #e4e4e4;
-        --pk-gray-text: #555555;
+        --pk-primary: var(--verde-principal, #165536);
+        --pk-primary-dark: var(--verde-oscuro, #19291D);
+        --pk-primary-container: var(--verde-secundario, #256C45);
+        --pk-primary-fixed: var(--verde-pastel, #E3EBD9);
+        --pk-primary-light: var(--verde-pastel, #E3EBD9);
+        --pk-secondary: var(--verde-secundario, #256C45);
+        --pk-secondary-container: var(--alerta, #D56716);
+        --pk-secondary-fixed: var(--durazno-pastel, #FCE2C5);
+        --pk-surface: var(--crema, #F8F4E9);
+        --pk-surface-low: var(--crema, #F8F4E9);
+        --pk-surface-container: #EFEAE0;
+        --pk-surface-high: var(--verde-pastel, #E3EBD9);
+        --pk-surface-highest: var(--beige, #E6DBB2);
+        --pk-surface-lowest: var(--blanco, #FFFFFF);
+        --pk-surface-dim: var(--gris-claro, #D9D9D9);
+        --pk-on-surface: var(--texto-principal, #19291D);
+        --pk-on-surface-variant: var(--texto-secundario, #5B6656);
+        --pk-outline: var(--icono-inactivo, #777777);
+        --pk-outline-variant: var(--borde, #E5E0D6);
+        --pk-green-bg: var(--verde-pastel, #E3EBD9);
+        --pk-green-text: var(--verde-principal, #165536);
+        --pk-gray-bg: #EFEAE0;
+        --pk-gray-text: var(--texto-secundario, #5B6656);
     }
 
     body {
@@ -53,12 +53,25 @@
         gap: 1.5rem;
     }
 
-    /* 1. Header / Hero Banner */
+    /* 1. Header / Hero Banner con Mascota */
     .stitch-hero-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        padding: 1.25rem 1.5rem;
+        background: linear-gradient(135deg, var(--verde-pastel, #E3EBD9) 0%, #EEF4E7 100%);
+        border: 1px solid var(--pk-outline-variant);
+        border-radius: 20px;
+        flex-wrap: wrap;
+    }
+
+    .stitch-hero-text {
+        flex: 1;
+        min-width: 240px;
         display: flex;
         flex-direction: column;
         gap: 0.35rem;
-        padding-top: 0.5rem;
     }
 
     .stitch-eyebrow {
@@ -115,7 +128,7 @@
 
     .stitch-search-box:focus-within {
         border-color: var(--pk-primary);
-        box-shadow: 0 0 0 3px rgba(157, 60, 0, 0.15);
+        box-shadow: 0 0 0 3px rgba(22, 85, 54, 0.16);
     }
 
     .stitch-search-icon {
@@ -197,16 +210,21 @@
         white-space: nowrap;
     }
 
+    .stitch-cat-chip.pastel-0 { background: var(--verde-pastel, #E3EBD9); color: var(--texto-principal, #19291D); }
+    .stitch-cat-chip.pastel-1 { background: var(--durazno-pastel, #FCE2C5); color: var(--texto-principal, #19291D); }
+    .stitch-cat-chip.pastel-2 { background: var(--azul-pastel, #DCE9F5); color: var(--texto-principal, #19291D); }
+    .stitch-cat-chip.pastel-3 { background: var(--lila-pastel, #EADFF2); color: var(--texto-principal, #19291D); }
+
     .stitch-cat-chip:hover {
-        background: var(--pk-surface-container);
+        filter: brightness(0.96);
         color: var(--pk-on-surface);
     }
 
     .stitch-cat-chip.active {
-        background: var(--pk-secondary-container);
-        border-color: var(--pk-secondary-container);
+        background: var(--pk-primary);
+        border-color: var(--pk-primary);
         color: #ffffff;
-        box-shadow: 0 2px 6px rgba(254, 118, 44, 0.25);
+        box-shadow: 0 2px 6px rgba(22, 85, 54, 0.25);
     }
 
     /* 4. Selector Segmentado: Tiendas vs Productos */
@@ -495,15 +513,15 @@
         gap: 4px;
         padding: 3px 8px;
         border-radius: 8px;
-        background: #fef3c7;
-        color: #b45309;
+        background: var(--durazno-pastel, #FCE2C5);
+        color: var(--texto-principal, #19291D);
         font-size: 12px;
         font-weight: 700;
     }
 
     .stitch-rating-badge .material-symbols-outlined {
         font-size: 16px;
-        color: #d97706;
+        color: var(--amarillo-dorado, #F1AA1F);
     }
 
     .stitch-badge-saco10 {
@@ -809,8 +827,8 @@
         min-height: 40px;
         margin-top: 0.4rem;
         border-radius: 10px;
-        background: var(--pk-primary-fixed);
-        color: var(--pk-primary-dark);
+        background: var(--pk-primary);
+        color: #ffffff;
         border: none;
         font-size: 13px;
         font-weight: 700;
@@ -824,7 +842,7 @@
     }
 
     .stitch-btn-order:hover {
-        background: var(--pk-secondary-container);
+        background: var(--pk-secondary);
         color: #ffffff;
     }
 
@@ -872,16 +890,19 @@
 @section('content')
 <div class="stitch-vitrina-container">
 
-    <!-- 1. ENCABEZADO DE LA VITRINA (HERO EDITORIAL) -->
+    <!-- 1. ENCABEZADO DE LA VITRINA (HERO CON MASCOTA) -->
     <header class="stitch-hero-banner">
-        <div class="stitch-eyebrow">
-            <span class="material-symbols-outlined">local_mall</span>
-            <span>Mercado Colaborativo Universitario • Campus UTB</span>
+        <img src="/images/nutria_saludo.png" alt="Mascota PuntoKampus saludando" width="108" height="134" style="object-fit:contain; flex-shrink:0;">
+        <div class="stitch-hero-text">
+            <div class="stitch-eyebrow">
+                <span class="material-symbols-outlined">local_mall</span>
+                <span>Mercado Colaborativo Universitario • Campus UTB</span>
+            </div>
+            <h1 class="stitch-headline">¡Hola! Vitrina del Campus</h1>
+            <p class="stitch-subhead">
+                Explora los emprendimientos de tus compañeros en la Universidad Técnica de Babahoyo. Compras directas y entregas presenciales.
+            </p>
         </div>
-        <h1 class="stitch-headline">Vitrina</h1>
-        <p class="stitch-subhead">
-            Descubre lo que se crea en tu campus. Compras directas, entregas presenciales y promociones exclusivas entre compañeros de la Universidad Técnica de Babahoyo.
-        </p>
     </header>
 
     <!-- 2. BUSCADOR INTEGRADO -->
@@ -909,9 +930,9 @@
             <span class="material-symbols-outlined" style="font-size: 16px;">grid_view</span>
             <span>Todas</span>
         </a>
-        @foreach ($categorias as $cat)
+        @foreach ($categorias as $idx => $cat)
             <a href="/app?categoria={{ $cat->id }}{{ $busqueda ? '&q='.$busqueda : '' }}"
-               class="stitch-cat-chip {{ $categoriaId == $cat->id ? 'active' : '' }}">
+               class="stitch-cat-chip pastel-{{ $idx % 4 }} {{ $categoriaId == $cat->id ? 'active' : '' }}">
                 <span>{{ $cat->nombre }}</span>
             </a>
         @endforeach
@@ -1066,7 +1087,7 @@
                                 <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--pk-on-surface-variant);">
                                     <span style="font-weight: 600;">{{ $cOferta->tienda->nombre }}</span>
                                     @if ($cOferta->tienda->estrellasPromedio())
-                                        <span style="color: #b45309; font-weight: 700;">★ {{ number_format($cOferta->tienda->estrellasPromedio(), 1) }}</span>
+                                        <span style="color: var(--alerta); font-weight: 700;">★ {{ number_format($cOferta->tienda->estrellasPromedio(), 1) }}</span>
                                     @endif
                                 </div>
 
@@ -1202,7 +1223,7 @@
                 </article>
             @empty
                 <div class="stitch-empty-card" style="grid-column: 1 / -1;">
-                    <div class="stitch-empty-icon">🏪</div>
+                    <img src="/images/nutria_curiosa.png" alt="Sin tiendas" width="104" height="130" style="object-fit:contain;">
                     <h3 class="stitch-empty-title">No encontramos tiendas con "{{ $busqueda }}"</h3>
                     <p class="stitch-empty-desc">
                         Intenta con otra palabra clave o selecciona otra categoría para explorar más emprendimientos universitarios activos.
@@ -1263,7 +1284,7 @@
                                     {{ $prod->tienda->nombre }}
                                 </span>
                                 @if ($prod->tienda->estrellasPromedio())
-                                    <span style="color: #b45309; font-weight: 700;">★ {{ number_format($prod->tienda->estrellasPromedio(), 1) }}</span>
+                                    <span style="color: var(--alerta); font-weight: 700;">★ {{ number_format($prod->tienda->estrellasPromedio(), 1) }}</span>
                                 @endif
                             </div>
 
@@ -1287,7 +1308,7 @@
                 </article>
             @empty
                 <div class="stitch-empty-card" style="grid-column: 1 / -1;">
-                    <div class="stitch-empty-icon">📦</div>
+                    <img src="/images/nutria_curiosa.png" alt="Sin productos" width="104" height="130" style="object-fit:contain;">
                     <h3 class="stitch-empty-title">Aún no hay productos en este criterio</h3>
                     <p class="stitch-empty-desc">
                         Los emprendedores actualizan sus vitrinas a diario. Prueba con otra categoría o palabra clave.

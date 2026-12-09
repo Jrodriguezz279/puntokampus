@@ -26,7 +26,7 @@
 
     .store-cover {
         height: 120px;
-        background: linear-gradient(135deg, var(--primary) 0%, #9b59b6 100%);
+        background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-secundario) 100%);
         background-size: cover;
         background-position: center;
     }
@@ -75,7 +75,8 @@
     }
 
     .meta-tag {
-        background: #f3f4f6;
+        background: var(--verde-pastel);
+        color: var(--texto-principal);
         padding: 0.25rem 0.6rem;
         border-radius: var(--radius-sm);
         font-size: 0.82rem;
@@ -199,7 +200,7 @@
     .product-price {
         font-size: 1.2rem;
         font-weight: 800;
-        color: #16a34a;
+        color: var(--verde-principal);
     }
 
     /* =============================================
@@ -301,21 +302,21 @@
 
                 <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.4rem; flex-wrap:wrap;">
                     @if ($tienda->estrellasPromedio())
-                        <div style="display:inline-flex; align-items:center; gap:0.35rem; background:#fef3c7; border:1px solid #fde68a; padding:3px 9px; border-radius:8px;">
-                            <span style="color:#f59e0b; font-size:1rem; line-height:1;">★</span>
-                            <strong style="font-size:0.95rem; font-weight:800; color:#92400e;">{{ number_format($tienda->estrellasPromedio(), 1) }}</strong>
-                            <span style="color:#92400e; font-size:0.8rem; font-weight:600;">({{ $tienda->estrellasTotal() }} {{ $tienda->estrellasTotal() === 1 ? 'reseña' : 'reseñas' }})</span>
+                        <div style="display:inline-flex; align-items:center; gap:0.35rem; background:var(--durazno-pastel); border:1px solid rgba(241,170,31,0.5); padding:3px 9px; border-radius:8px;">
+                            <span style="color:var(--amarillo-dorado); font-size:1rem; line-height:1;">★</span>
+                            <strong style="font-size:0.95rem; font-weight:800; color:var(--texto-principal);">{{ number_format($tienda->estrellasPromedio(), 1) }}</strong>
+                            <span style="color:var(--texto-secundario); font-size:0.8rem; font-weight:600;">({{ $tienda->estrellasTotal() }} {{ $tienda->estrellasTotal() === 1 ? 'reseña' : 'reseñas' }})</span>
                         </div>
                     @else
                         <span style="color:var(--text-muted); font-size:0.82rem; font-style:italic;">⭐ Nueva • Sin calificaciones aún</span>
                     @endif
 
                     @if ($tienda->estaAbiertoAhora())
-                        <span style="display:inline-flex; align-items:center; gap:0.25rem; font-size:12px; font-weight:700; color:#15803d; background:#dcfce7; padding:3px 9px; border-radius:9999px; border:1px solid #bbf7d0;">
+                        <span style="display:inline-flex; align-items:center; gap:0.25rem; font-size:12px; font-weight:700; color:var(--verde-principal); background:var(--verde-pastel); padding:3px 9px; border-radius:9999px; border:1px solid rgba(22,85,54,0.2);">
                             🟢 Abierto ahora
                         </span>
                     @elseif ($tienda->recibiendo_pedidos)
-                        <span style="display:inline-flex; align-items:center; gap:0.25rem; font-size:12px; font-weight:600; color:#dc2626; background:#fee2e2; padding:3px 9px; border-radius:9999px;">
+                        <span style="display:inline-flex; align-items:center; gap:0.25rem; font-size:12px; font-weight:600; color:var(--notificacion); background:#FDECEC; padding:3px 9px; border-radius:9999px;">
                             🔴 Cerrado ahora
                         </span>
                     @endif
@@ -326,9 +327,12 @@
                 </p>
 
                 @if (!$tienda->recibiendo_pedidos)
-                    <div style="background:#fef2f2; border:1.5px solid #fca5a5; color:#991b1b; padding:0.75rem 0.9rem; border-radius:8px; margin:0.6rem 0; font-size:0.85rem;">
-                        <strong>⏸️ Tienda pausada</strong><br>
-                        No está recibiendo pedidos en este momento. {{ $tienda->siguienteAperturaTexto() }}
+                    <div style="background:var(--durazno-pastel); border:1.5px solid var(--alerta); color:#8A3E08; padding:0.75rem 0.9rem; border-radius:10px; margin:0.6rem 0; font-size:0.85rem; display:flex; align-items:center; gap:0.75rem;">
+                        <img src="/images/nutria_dormida.png" alt="Tienda pausada" width="56" height="44" style="object-fit:contain; flex-shrink:0;">
+                        <div>
+                            <strong>⏸️ Tienda pausada</strong><br>
+                            No está recibiendo pedidos en este momento. {{ $tienda->siguienteAperturaTexto() }}
+                        </div>
                     </div>
                 @endif
 
@@ -359,7 +363,7 @@
                         @if (Auth::id() !== $tienda->usuario_id)
                             <button type="button" onclick="abrirReporte()"
                                     class="btn btn-secondary"
-                                    style="font-size: 0.85rem; padding: 0.4rem 0.8rem; min-height:36px; color: #dc2626;">
+                                    style="font-size: 0.85rem; padding: 0.4rem 0.8rem; min-height:36px; color: var(--notificacion);">
                                 🚩 Reportar tienda
                             </button>
                         @endif
@@ -384,7 +388,7 @@
 
         @if ($productos->isEmpty())
             <div class="card" style="text-align:center; color:var(--text-muted); padding:3rem 1.5rem;">
-                <div style="font-size:2.5rem; margin-bottom:0.5rem;">🍪</div>
+                <img src="/images/nutria_curiosa.png" alt="Sin productos" width="92" height="115" style="object-fit:contain; margin: 0 auto 0.5rem; display:block;">
                 <h3 style="color:var(--text);">Esta tienda aún no tiene productos disponibles</h3>
                 <p style="font-size:0.88rem; margin-top:0.3rem;">Vuelve pronto o contacta al vendedor por WhatsApp.</p>
             </div>
@@ -400,10 +404,10 @@
                                 🍪
                             @endif
                             @if ($producto->tiene_descuento)
-                                <span class="badge" style="background:#ba1a1a; color:white; font-size:0.75rem; font-weight:700; position:absolute; top:10px; left:10px; padding:3px 7px; border-radius:6px;">
+                                <span class="badge" style="background:var(--alerta); color:white; font-size:0.75rem; font-weight:700; position:absolute; top:10px; left:10px; padding:3px 7px; border-radius:6px;">
                                     🔥 {{ $producto->descuento_porcentaje ?: $producto->porcentaje_descuento }}% OFF
                                 </span>
-                                <span class="product-price-badge" style="background:rgba(186,26,26,0.9);">
+                                <span class="product-price-badge" style="background:var(--alerta);">
                                     ${{ number_format($producto->precio_efectivo, 2) }}
                                 </span>
                             @else
@@ -419,7 +423,7 @@
                                 <div>
                                     @if ($producto->tiene_descuento)
                                         <s style="font-size:0.85rem; color:var(--text-muted); display:block;">${{ number_format($producto->precio, 2) }}</s>
-                                        <span class="product-price" style="color:#ba1a1a;">${{ number_format($producto->precio_efectivo, 2) }}</span>
+                                        <span class="product-price" style="color:var(--alerta);">${{ number_format($producto->precio_efectivo, 2) }}</span>
                                     @else
                                         <span class="product-price">${{ number_format($producto->precio, 2) }}</span>
                                     @endif
@@ -517,7 +521,7 @@
             <div style="background:#f3f4f6; padding:0.85rem; border-radius:var(--radius-sm); margin-bottom:1.25rem;
                         display:flex; justify-content:space-between; align-items:center;">
                 <span style="font-weight:600;">Total a pagar:</span>
-                <span id="modalTotal" style="font-size:1.25rem; font-weight:800; color:#16a34a;">$0.00</span>
+                <span id="modalTotal" style="font-size:1.25rem; font-weight:800; color:var(--verde-principal);">$0.00</span>
             </div>
 
             <button type="submit" class="btn btn-primary">
@@ -531,7 +535,7 @@
 <div id="modalReporte" class="modal-overlay" onclick="if(event.target===this) cerrarReporte()">
     <div class="modal-sheet" style="max-width: 500px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-            <h3 style="font-size:1.15rem; font-weight:700; color:#dc2626; margin:0;">🚩 Reportar tienda</h3>
+            <h3 style="font-size:1.15rem; font-weight:700; color:var(--notificacion); margin:0;">🚩 Reportar tienda</h3>
             <button type="button" onclick="cerrarReporte()"
                     style="background:none; border:none; font-size:1.5rem; cursor:pointer;">✕</button>
         </div>
@@ -561,7 +565,7 @@
             </div>
 
             <button type="submit" class="btn btn-primary"
-                    style="background:#dc2626; border-color:#b91c1c; width:100%;">
+                    style="background:var(--notificacion); border-color:var(--notificacion); width:100%;">
                 Enviar Reporte a Moderación
             </button>
         </form>

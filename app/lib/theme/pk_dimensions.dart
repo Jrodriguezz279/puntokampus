@@ -27,7 +27,7 @@ class PKShadows {
   PKShadows._();
   static const List<BoxShadow> tarjeta = [
     BoxShadow(
-      color: Color(0x0F171717), // negro 6%
+      color: Color(0x0D19291D), // verde oscuro 5%
       offset: Offset(0, 2),
       blurRadius: 12,
     ),

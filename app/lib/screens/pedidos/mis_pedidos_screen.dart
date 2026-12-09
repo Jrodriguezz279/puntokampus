@@ -239,12 +239,7 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
               child: _cargando
                   ? const Padding(
                       padding: EdgeInsets.all(PKSpacing.base),
-                      child: Column(
-                        children: [
-                          PKEsqueleto(height: 100),
-                          PKEsqueleto(height: 100),
-                        ],
-                      ),
+                      child: PKCargandoMascota(mensaje: 'Cargando tus pedidos...'),
                     )
                   : _error != null
                       ? PKEstadoError(mensaje: _error!, onReintentar: _cargar)
@@ -288,13 +283,13 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFFEF3C7),
+                                        color: PKColors.avisoFondo,
                                         borderRadius: BorderRadius.circular(6),
-                                        border: Border.all(color: const Color(0xFFF59E0B)),
+                                        border: Border.all(color: PKColors.alerta),
                                       ),
                                       child: const Text(
                                         'Pasó la hora de entrega',
-                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF92400E), fontFamily: 'DMSans'),
+                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: PKColors.avisoTextoOscuro, fontFamily: 'DMSans'),
                                       ),
                                     ),
                                   ],
@@ -304,13 +299,13 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
                                       width: double.infinity,
                                       padding: const EdgeInsets.all(PKSpacing.sm),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFFEE2E2),
+                                        color: PKColors.errorFondo,
                                         borderRadius: BorderRadius.circular(6),
-                                        border: Border.all(color: const Color(0xFFEF4444)),
+                                        border: Border.all(color: PKColors.notificacion),
                                       ),
                                       child: const Text(
                                         'Este pedido venció porque no se confirmó la entrega.',
-                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF991B1B), fontFamily: 'DMSans'),
+                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: PKColors.notificacion, fontFamily: 'DMSans'),
                                       ),
                                     ),
                                   ],
@@ -339,7 +334,7 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
                                       width: double.infinity,
                                       padding: const EdgeInsets.all(PKSpacing.sm),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFF3F4F6),
+                                        color: PKColors.neutroFondo,
                                         borderRadius: PKRadii.botonAll,
                                         border: Border.all(color: PKColors.borde),
                                       ),
@@ -386,7 +381,7 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
                                     if (p.calificacionDada != null)
                                       Text(
                                         '⭐ Calificaste con ${p.calificacionDada} estrellas',
-                                        style: PKTextStyles.etiqueta.copyWith(color: const Color(0xFFB45309), fontWeight: FontWeight.w600),
+                                        style: PKTextStyles.etiqueta.copyWith(color: PKColors.amarilloDorado, fontWeight: FontWeight.w700),
                                       ),
                                     if (p.calificacionRecibida != null)
                                       Text(
@@ -407,8 +402,8 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
                                         icon: const Icon(Icons.star_outline_rounded, size: 18),
                                         label: const Text('Calificar tienda'),
                                         style: OutlinedButton.styleFrom(
-                                          foregroundColor: const Color(0xFFB45309),
-                                          side: const BorderSide(color: Color(0xFFB45309)),
+                                          foregroundColor: PKColors.alerta,
+                                          side: const BorderSide(color: PKColors.amarilloDorado),
                                           minimumSize: const Size(120, 48),
                                         ),
                                       ),
@@ -423,14 +418,14 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
                                           await launchUrl(uri, mode: LaunchMode.externalApplication);
                                         }
                                       },
-                                      icon: const Icon(Icons.chat_outlined, size: 16, color: Color(0xFF15803D)),
+                                      icon: const Icon(Icons.chat_outlined, size: 16, color: PKColors.primario),
                                       label: const Text(
                                         'Contactar al vendedor por WhatsApp',
-                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF15803D), fontFamily: 'DMSans'),
+                                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: PKColors.primario, fontFamily: 'DMSans'),
                                       ),
                                       style: OutlinedButton.styleFrom(
-                                        side: const BorderSide(color: Color(0xFF86EFAC)),
-                                        backgroundColor: const Color(0xFFF0FDF4),
+                                        side: BorderSide(color: PKColors.verdeNatural.withOpacity(0.5)),
+                                        backgroundColor: PKColors.verdePastel,
                                         minimumSize: const Size(double.infinity, 38),
                                       ),
                                     ),

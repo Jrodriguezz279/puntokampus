@@ -7,7 +7,7 @@
     <div style="max-width: 460px; margin: 2rem auto;">
         <div class="card" style="padding: 2.25rem 2rem; border-radius: 16px;">
             <div style="text-align: center; margin-bottom: 1.5rem;">
-                <div style="font-size: 2.8rem; margin-bottom: 0.25rem;">🎓</div>
+                <img src="/images/nutria_saludo.png" alt="Mascota PuntoKampus" width="96" height="118" style="object-fit:contain; margin: 0 auto 0.35rem; display:block;">
                 <h1 style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin: 0;">Iniciar Sesión</h1>
                 <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0.35rem 0 0;">
                     Comunidad universitaria de la Universidad Técnica de Babahoyo.

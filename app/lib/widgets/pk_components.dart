@@ -199,6 +199,200 @@ class PKCampoEtiquetado extends StatelessWidget {
   }
 }
 
+// ─── Mascota Nutria PuntoKampus (7 expresiones) ──────────────────────────────
+enum MascotaEstado {
+  corriendo,
+  saludo,
+  curiosa,
+  sorprendida,
+  triste,
+  seria,
+  dormida,
+}
+
+class PKMascota extends StatelessWidget {
+  final MascotaEstado estado;
+  final double size;
+  final BoxFit fit;
+
+  const PKMascota({
+    super.key,
+    required this.estado,
+    this.size = 110,
+    this.fit = BoxFit.contain,
+  });
+
+  String get _assetPath => switch (estado) {
+        MascotaEstado.corriendo => 'assets/images/nutria_corriendo.png',
+        MascotaEstado.saludo => 'assets/images/nutria_saludo.png',
+        MascotaEstado.curiosa => 'assets/images/nutria_curiosa.png',
+        MascotaEstado.sorprendida => 'assets/images/nutria_sorprendida.png',
+        MascotaEstado.triste => 'assets/images/nutria_triste.png',
+        MascotaEstado.seria => 'assets/images/nutria_seria.png',
+        MascotaEstado.dormida => 'assets/images/nutria_dormida.png',
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      _assetPath,
+      width: size,
+      height: size,
+      fit: fit,
+      errorBuilder: (_, __, ___) => Container(
+        width: size * 0.72,
+        height: size * 0.72,
+        decoration: const BoxDecoration(
+          color: PKColors.verdePastel,
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          Icons.pets_rounded,
+          size: size * 0.36,
+          color: PKColors.primario,
+        ),
+      ),
+    );
+  }
+}
+
+// ─── Indicador de carga animado con la nutria corriendo ───────────────────────
+class PKCargandoMascota extends StatefulWidget {
+  final String? mensaje;
+  final double mascotaSize;
+
+  const PKCargandoMascota({
+    super.key,
+    this.mensaje,
+    this.mascotaSize = 86,
+  });
+
+  @override
+  State<PKCargandoMascota> createState() => _PKCargandoMascotaState();
+}
+
+class _PKCargandoMascotaState extends State<PKCargandoMascota>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 900),
+    )..repeat();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AnimatedBuilder(
+            animation: _controller,
+            builder: (_, __) {
+              final step = (_controller.value * 3).floor();
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: List.generate(3, (i) {
+                      final active = i == step;
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        margin: const EdgeInsets.symmetric(horizontal: 5),
+                        width: active ? 9 : 7,
+                        height: active ? 9 : 7,
+                        decoration: BoxDecoration(
+                          color: active ? PKColors.primario : PKColors.verdeNatural.withOpacity(0.45),
+                          shape: BoxShape.circle,
+                        ),
+                      );
+                    }),
+                  ),
+                  const SizedBox(width: 14),
+                  Transform.translate(
+                    offset: Offset(0, -3 * (0.5 - (_controller.value - 0.5).abs())),
+                    child: PKMascota(
+                      estado: MascotaEstado.corriendo,
+                      size: widget.mascotaSize,
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+          if (widget.mensaje != null && widget.mensaje!.isNotEmpty) ...[
+            const SizedBox(height: PKSpacing.sm),
+            Text(
+              widget.mensaje!,
+              style: PKTextStyles.cuerpoSecundario,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Pantalla de Carga / Splash (Pantalla inicial limpia con nutria) ──────────
+class PKSplashScreen extends StatefulWidget {
+  final Widget nextScreen;
+  final Duration duration;
+
+  const PKSplashScreen({
+    super.key,
+    required this.nextScreen,
+    this.duration = const Duration(milliseconds: 1700),
+  });
+
+  @override
+  State<PKSplashScreen> createState() => _PKSplashScreenState();
+}
+
+class _PKSplashScreenState extends State<PKSplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(widget.duration, () {
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 350),
+          pageBuilder: (_, __, ___) => widget.nextScreen,
+          transitionsBuilder: (_, animation, __, child) => FadeTransition(
+            opacity: animation,
+            child: child,
+          ),
+        ),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold(
+      backgroundColor: PKColors.tarjeta,
+      body: SafeArea(
+        child: Center(
+          child: PKCargandoMascota(mascotaSize: 108),
+        ),
+      ),
+    );
+  }
+}
+
 // ─── Insignia "Matriculado" (plan gratis) ─────────────────────────────────────
 class PKInsigniaMatriculado extends StatelessWidget {
   const PKInsigniaMatriculado({super.key});
@@ -233,19 +427,20 @@ class PKInsigniaSaco10 extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: PKColors.primarioSuave,
+        color: PKColors.duraznoPastel,
         borderRadius: PKRadii.chipAll,
+        border: Border.all(color: PKColors.amarilloDorado.withOpacity(0.55)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.star_outline, size: 13, color: PKColors.primarioSuaveTexto),
+          const Icon(Icons.star_rounded, size: 13, color: PKColors.alerta),
           const SizedBox(width: 4),
           Text(
             'Sacó 10',
             style: PKTextStyles.etiqueta.copyWith(
-              color: PKColors.primarioSuaveTexto,
-              fontWeight: FontWeight.w600,
+              color: PKColors.avisoTextoOscuro,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ],
@@ -305,6 +500,7 @@ class PKEstadoVacio extends StatelessWidget {
   final String? subtitulo;
   final String? botonTexto;
   final VoidCallback? onBoton;
+  final MascotaEstado mascota;
 
   const PKEstadoVacio({
     super.key,
@@ -313,6 +509,7 @@ class PKEstadoVacio extends StatelessWidget {
     this.subtitulo,
     this.botonTexto,
     this.onBoton,
+    this.mascota = MascotaEstado.curiosa,
   });
 
   @override
@@ -323,15 +520,7 @@ class PKEstadoVacio extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: const BoxDecoration(
-                color: PKColors.neutroFondo,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icono, size: 36, color: PKColors.secundario),
-            ),
+            PKMascota(estado: mascota, size: 112),
             const SizedBox(height: PKSpacing.base),
             Text(titulo, textAlign: TextAlign.center, style: PKTextStyles.tituloSeccion),
             if (subtitulo != null) ...[
@@ -341,7 +530,7 @@ class PKEstadoVacio extends StatelessWidget {
             if (botonTexto != null && onBoton != null) ...[
               const SizedBox(height: PKSpacing.lg),
               SizedBox(
-                width: 200,
+                width: 210,
                 child: PKBotonPrimario(texto: botonTexto!, onPressed: onBoton),
               ),
             ],
@@ -367,15 +556,7 @@ class PKEstadoError extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: const BoxDecoration(
-                color: PKColors.errorFondo,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.warning_amber_outlined, size: 36, color: PKColors.error),
-            ),
+            const PKMascota(estado: MascotaEstado.triste, size: 112),
             const SizedBox(height: PKSpacing.base),
             Text(
               'Algo salió mal',
@@ -425,21 +606,45 @@ class PKEsqueleto extends StatelessWidget {
 // ─── Logo PuntoKampus ─────────────────────────────────────────────────────────
 class PKLogo extends StatelessWidget {
   final double fontSize;
-  const PKLogo({super.key, this.fontSize = 20});
+  final bool mostrarIcono;
+  const PKLogo({super.key, this.fontSize = 20, this.mostrarIcono = true});
 
   @override
   Widget build(BuildContext context) {
-    return RichText(
-      text: TextSpan(
-        style: PKTextStyles.logoPunto.copyWith(fontSize: fontSize),
-        children: [
-          const TextSpan(text: 'Punto'),
-          TextSpan(
-            text: 'Kampus',
-            style: PKTextStyles.logoKampus.copyWith(fontSize: fontSize),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (mostrarIcono) ...[
+          Image.asset(
+            'assets/images/logo_pk.png',
+            width: fontSize * 1.45,
+            height: fontSize * 1.45,
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => Container(
+              width: fontSize * 1.35,
+              height: fontSize * 1.35,
+              decoration: const BoxDecoration(
+                color: PKColors.primario,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(Icons.pets_rounded, size: fontSize * 0.8, color: PKColors.sobrePrimario),
+            ),
           ),
+          const SizedBox(width: 8),
         ],
-      ),
+        RichText(
+          text: TextSpan(
+            style: PKTextStyles.logoPunto.copyWith(fontSize: fontSize),
+            children: [
+              const TextSpan(text: 'Punto'),
+              TextSpan(
+                text: 'Kampus',
+                style: PKTextStyles.logoKampus.copyWith(fontSize: fontSize),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -502,18 +707,18 @@ class PKNavegacionAdaptable extends StatelessWidget {
               onDestinationSelected: onSeleccion,
               backgroundColor: PKColors.tarjeta,
               indicatorColor: PKColors.primarioSuave,
-              selectedIconTheme: const IconThemeData(color: PKColors.primarioSuaveTexto),
+              selectedIconTheme: const IconThemeData(color: PKColors.primario),
               selectedLabelTextStyle: const TextStyle(
                 fontFamily: 'DMSans',
                 fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: PKColors.primarioSuaveTexto,
+                fontWeight: FontWeight.w700,
+                color: PKColors.primario,
               ),
-              unselectedIconTheme: const IconThemeData(color: PKColors.secundario),
+              unselectedIconTheme: const IconThemeData(color: PKColors.iconoInactivo),
               unselectedLabelTextStyle: const TextStyle(
                 fontFamily: 'DMSans',
                 fontSize: 12,
-                color: PKColors.secundario,
+                color: PKColors.iconoInactivo,
               ),
               labelType: NavigationRailLabelType.all,
               destinations: items

@@ -121,7 +121,7 @@ class _CalificarBottomSheetState extends State<CalificarBottomSheet> {
                     iconSize: 36,
                     icon: Icon(
                       seleccionada ? Icons.star_rounded : Icons.star_outline_rounded,
-                      color: seleccionada ? const Color(0xFFF59E0B) : PKColors.borde,
+                      color: seleccionada ? PKColors.amarilloDorado : PKColors.borde,
                     ),
                     onPressed: _enviando
                         ? null

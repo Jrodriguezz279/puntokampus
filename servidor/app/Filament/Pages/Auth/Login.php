@@ -77,15 +77,22 @@ class Login extends BaseLogin
         // 2. Si no ha ingresado el código, enviamos el código con propósito 'panel' y pedimos que lo ingrese
         if (empty($codigo)) {
             try {
-                $authService->solicitarCodigo($correo, 'panel');
+                $codigoGenerado = $authService->solicitarCodigo($correo, 'panel');
             } catch (\Throwable $e) {
                 throw ValidationException::withMessages([
                     'data.codigo' => [$e->getMessage()],
                 ]);
             }
 
+            $mensaje = 'Hemos enviado un código de 6 dígitos a tu correo.';
+            if (app()->environment('local')) {
+                $mensaje .= " [MODO LOCAL - Tu código es: {$codigoGenerado}]";
+            } else {
+                $mensaje .= ' Ingrésalo para entrar al panel.';
+            }
+
             throw ValidationException::withMessages([
-                'data.codigo' => ['Hemos enviado un código de 6 dígitos a tu correo. Ingrésalo para entrar al panel.'],
+                'data.codigo' => [$mensaje],
             ]);
         }
 

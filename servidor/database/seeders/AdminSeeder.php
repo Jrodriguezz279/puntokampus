@@ -10,7 +10,7 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $adminPassword = env('ADMIN_DEFAULT_PASSWORD', 'AdminUtb2026!#Secure');
+        $adminPassword = env('ADMIN_DEFAULT_PASSWORD', 'PuntoKampus2026!');
 
         Usuario::updateOrCreate(
             ['correo' => 'admin@utb.edu.ec'],

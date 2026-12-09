@@ -89,13 +89,13 @@ class PKTextStyles {
     fontFamily: 'DMSans',
     fontSize: 20,
     fontWeight: FontWeight.w800,
-    color: PKColors.primario,
+    color: PKColors.titulo,
   );
 
   static const TextStyle logoKampus = TextStyle(
     fontFamily: 'DMSans',
     fontSize: 20,
     fontWeight: FontWeight.w800,
-    color: PKColors.primarioSuaveTexto,
+    color: PKColors.primario,
   );
 }

@@ -30,31 +30,15 @@ class BienvenidaScreen extends StatelessWidget {
             children: [
               const SizedBox(height: PKSpacing.lg),
 
-              // ── Área central: logo + ilustración + descripción ──────────────
+              // ── Área central: logo + mascota saludando + descripción ──────────────
               Column(
                 children: [
-                  // Logo visual (ilustración lineal)
-                  Container(
-                    width: 110,
-                    height: 110,
-                    decoration: BoxDecoration(
-                      color: PKColors.primarioSuave,
-                      borderRadius: PKRadii.tarjetaAll,
-                      border: Border.all(color: PKColors.borde),
-                    ),
-                    child: Center(
-                      child: Icon(
-                        Icons.storefront_outlined,
-                        size: 56,
-                        color: PKColors.primario,
-                      ),
-                    ),
-                  ),
+                  const PKMascota(estado: MascotaEstado.saludo, size: 128),
 
-                  const SizedBox(height: PKSpacing.lg),
+                  const SizedBox(height: PKSpacing.md),
 
-                  // Nombre de la app
-                  const PKLogo(fontSize: 32),
+                  // Nombre y logo de la app
+                  const PKLogo(fontSize: 30),
 
                   const SizedBox(height: PKSpacing.base),
 

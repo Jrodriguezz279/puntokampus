@@ -119,14 +119,7 @@ class _PremiumScreenState extends State<PremiumScreen> {
                         padding: const EdgeInsets.all(PKSpacing.base),
                         child: Row(
                           children: [
-                            Container(
-                              padding: const EdgeInsets.all(PKSpacing.sm),
-                              decoration: const BoxDecoration(
-                                color: PKColors.primarioSuave,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(Icons.star_rounded, color: PKColors.primario, size: 28),
-                            ),
+                            const PKMascota(estado: MascotaEstado.sorprendida, size: 58),
                             const SizedBox(width: PKSpacing.base),
                             Expanded(
                               child: Column(

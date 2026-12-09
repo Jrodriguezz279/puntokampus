@@ -224,12 +224,12 @@ class _MiTiendaScreenState extends State<MiTiendaScreen> {
                     Container(
                       padding: const EdgeInsets.all(PKSpacing.sm),
                       decoration: BoxDecoration(
-                        color: t.puedeRecibirPedidos ? const Color(0xFFE8F5E9) : const Color(0xFFFFEDED),
+                        color: t.puedeRecibirPedidos ? PKColors.okFondo : PKColors.errorFondo,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         t.puedeRecibirPedidos ? Icons.storefront : Icons.pause_circle_outline,
-                        color: t.puedeRecibirPedidos ? const Color(0xFF196C28) : const Color(0xFFBA1A1A),
+                        color: t.puedeRecibirPedidos ? PKColors.okTexto : PKColors.error,
                       ),
                     ),
                     const SizedBox(width: PKSpacing.md),
@@ -247,7 +247,7 @@ class _MiTiendaScreenState extends State<MiTiendaScreen> {
                                 ? (t.estaAbierto ? 'Abierta ahora en campus' : (t.siguienteApertura != null ? 'Abre ${t.siguienteApertura}' : 'Aceptando pedidos'))
                                 : 'Tu tienda está pausada en la vitrina',
                             style: PKTextStyles.etiqueta.copyWith(
-                              color: t.puedeRecibirPedidos ? const Color(0xFF196C28) : const Color(0xFFBA1A1A),
+                              color: t.puedeRecibirPedidos ? PKColors.okTexto : PKColors.error,
                             ),
                           ),
                         ],
@@ -418,7 +418,7 @@ class _MiTiendaScreenState extends State<MiTiendaScreen> {
                                             Container(
                                               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
                                               decoration: BoxDecoration(
-                                                color: const Color(0xFFCC4E01),
+                                                color: PKColors.alerta,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Text(
@@ -426,7 +426,7 @@ class _MiTiendaScreenState extends State<MiTiendaScreen> {
                                                 style: const TextStyle(
                                                   fontSize: 9,
                                                   fontWeight: FontWeight.bold,
-                                                  color: Colors.white,
+                                                  color: PKColors.sobrePrimario,
                                                   fontFamily: 'DMSans',
                                                 ),
                                               ),
@@ -1140,7 +1140,7 @@ class _FormProductoScreenState extends State<FormProductoScreen> {
                         contentPadding: EdgeInsets.zero,
                         title: const Text('Activar oferta', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, fontFamily: 'DMSans')),
                         value: _descuentoActivo,
-                        activeColor: const Color(0xFFCC4E01),
+                        activeColor: PKColors.primario,
                         onChanged: (val) => setState(() => _descuentoActivo = val),
                       ),
                     ),
@@ -1331,7 +1331,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                 fontSize: 24,
                 letterSpacing: 4,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFFA43D00),
+                color: PKColors.primario,
                 fontFamily: 'DMSans',
               ),
               decoration: InputDecoration(
@@ -1363,8 +1363,8 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
               _confirmarEntrega(p, code);
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF16A34A),
-              foregroundColor: Colors.white,
+              backgroundColor: PKColors.primario,
+              foregroundColor: PKColors.sobrePrimario,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             ),
@@ -1502,7 +1502,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
               color: PKColors.primario,
               onRefresh: () async => _cargar(),
               child: _cargando
-                  ? const Center(child: CircularProgressIndicator(color: PKColors.primario))
+                  ? const PKCargandoMascota(mensaje: 'Cargando pedidos de tu tienda...')
                   : _pedidos.isEmpty
                       ? const PKEstadoVacio(
                           icono: Icons.inbox_outlined,
@@ -1546,9 +1546,9 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                   width: double.infinity,
                                   padding: const EdgeInsets.all(PKSpacing.sm),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFEF3C7),
+                                    color: PKColors.avisoFondo,
                                     borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(color: const Color(0xFFF59E0B)),
+                                    border: Border.all(color: PKColors.alerta),
                                   ),
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1558,7 +1558,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                         style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
-                                          color: Color(0xFF92400E),
+                                          color: PKColors.avisoTextoOscuro,
                                           fontFamily: 'DMSans',
                                         ),
                                       ),
@@ -1568,7 +1568,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                         style: const TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w500,
-                                          color: Color(0xFF92400E),
+                                          color: PKColors.avisoTextoOscuro,
                                           fontFamily: 'DMSans',
                                         ),
                                       ),
@@ -1582,16 +1582,16 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                   width: double.infinity,
                                   padding: const EdgeInsets.all(PKSpacing.sm),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFEE2E2),
+                                    color: PKColors.errorFondo,
                                     borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(color: const Color(0xFFEF4444)),
+                                    border: Border.all(color: PKColors.notificacion),
                                   ),
                                   child: const Text(
                                     'Este pedido venció porque no se confirmó la entrega. Ya no se puede cambiar. Si fue un error, escribe al equipo.',
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF991B1B),
+                                      color: PKColors.notificacion,
                                       fontFamily: 'DMSans',
                                     ),
                                   ),
@@ -1611,7 +1611,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                 const SizedBox(height: 2),
                                 Text(
                                   '⭐ Comprador: ${(p.compradorEstrellas!['promedio'] as num).toStringAsFixed(1)} (${p.compradorEstrellas!['total']} pedidos)',
-                                  style: PKTextStyles.etiqueta.copyWith(color: const Color(0xFFB45309), fontWeight: FontWeight.w600),
+                                  style: PKTextStyles.etiqueta.copyWith(color: PKColors.amarilloDorado, fontWeight: FontWeight.w700),
                                 ),
                               ] else ...[
                                 const SizedBox(height: 2),
@@ -1638,18 +1638,18 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(PKSpacing.sm),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFFDAD6),
+                                      color: PKColors.errorFondo,
                                       borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(color: const Color(0xFFBA1A1A)),
+                                      border: Border.all(color: PKColors.notificacion),
                                     ),
                                     child: const Row(
                                       children: [
-                                        Icon(Icons.lock_outline, color: Color(0xFFBA1A1A), size: 18),
+                                        Icon(Icons.lock_outline, color: PKColors.notificacion, size: 18),
                                         SizedBox(width: 8),
                                         Expanded(
                                           child: Text(
                                             'Código bloqueado tras 5 intentos fallidos. Contacta al administrador.',
-                                            style: TextStyle(color: Color(0xFF93000A), fontSize: 12, fontWeight: FontWeight.bold),
+                                            style: TextStyle(color: PKColors.notificacion, fontSize: 12, fontWeight: FontWeight.bold),
                                           ),
                                         ),
                                       ],
@@ -1659,9 +1659,9 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(PKSpacing.md),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFFF8F5),
+                                      color: PKColors.fondo,
                                       borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(color: const Color(0xFFFED7AA), width: 1.5),
+                                      border: Border.all(color: PKColors.borde, width: 1.5),
                                     ),
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1673,7 +1673,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                               'Confirmar entrega con QR o código',
                                               style: PKTextStyles.etiqueta.copyWith(
                                                 fontWeight: FontWeight.w800,
-                                                color: const Color(0xFFA43D00),
+                                                color: PKColors.primario,
                                               ),
                                             ),
                                           ],
@@ -1702,14 +1702,14 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                                   fontSize: 22,
                                                   letterSpacing: 6,
                                                   fontWeight: FontWeight.w800,
-                                                  color: Color(0xFFA43D00),
+                                                  color: PKColors.primario,
                                                   fontFamily: 'DMSans',
                                                 ),
                                                 decoration: InputDecoration(
                                                   hintText: '0000',
-                                                  hintStyle: const TextStyle(letterSpacing: 6, color: Color(0xFFD9D2CC)),
+                                                  hintStyle: const TextStyle(letterSpacing: 6, color: PKColors.borde),
                                                   counterText: '',
-                                                  fillColor: Colors.white,
+                                                  fillColor: PKColors.tarjeta,
                                                   filled: true,
                                                   contentPadding: const EdgeInsets.symmetric(
                                                     vertical: PKSpacing.sm,
@@ -1717,11 +1717,11 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                                   ),
                                                   border: OutlineInputBorder(
                                                     borderRadius: BorderRadius.circular(10),
-                                                    borderSide: const BorderSide(color: Color(0xFFD9D2CC)),
+                                                    borderSide: const BorderSide(color: PKColors.borde),
                                                   ),
                                                   focusedBorder: OutlineInputBorder(
                                                     borderRadius: BorderRadius.circular(10),
-                                                    borderSide: const BorderSide(color: Color(0xFFA43D00), width: 2),
+                                                    borderSide: const BorderSide(color: PKColors.primario, width: 2),
                                                   ),
                                                 ),
                                               ),
@@ -1730,8 +1730,8 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                             ElevatedButton(
                                               onPressed: confirmando ? null : () => _confirmarEntrega(p),
                                               style: ElevatedButton.styleFrom(
-                                                backgroundColor: const Color(0xFF16A34A),
-                                                foregroundColor: Colors.white,
+                                                backgroundColor: PKColors.primario,
+                                                foregroundColor: PKColors.sobrePrimario,
                                                 elevation: 1,
                                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                                 padding: const EdgeInsets.symmetric(
@@ -1745,7 +1745,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                                       height: 20,
                                                       child: CircularProgressIndicator(
                                                         strokeWidth: 2,
-                                                        color: Colors.white,
+                                                        color: PKColors.sobrePrimario,
                                                       ),
                                                     )
                                                   : const Text(
@@ -1760,10 +1760,10 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                         Center(
                                           child: TextButton.icon(
                                             onPressed: () => _mostrarDialogoCodigo(p),
-                                            icon: const Icon(Icons.open_in_full, size: 14, color: Color(0xFFA43D00)),
+                                            icon: const Icon(Icons.open_in_full, size: 14, color: PKColors.primario),
                                             label: const Text(
                                               '¿Problemas con el teclado? Toca aquí',
-                                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFFA43D00)),
+                                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: PKColors.primario),
                                             ),
                                           ),
                                         ),
@@ -1787,7 +1787,7 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                               if (p.calificacionDada != null)
                                 Text(
                                   '⭐ Calificaste al comprador con ${p.calificacionDada} estrellas',
-                                  style: PKTextStyles.etiqueta.copyWith(color: const Color(0xFFB45309), fontWeight: FontWeight.w600),
+                                  style: PKTextStyles.etiqueta.copyWith(color: PKColors.amarilloDorado, fontWeight: FontWeight.w700),
                                 ),
                               if (p.calificacionRecibida != null)
                                 Text(
@@ -1808,8 +1808,8 @@ class _PedidosTiendaScreenState extends State<PedidosTiendaScreen> {
                                   icon: const Icon(Icons.star_outline_rounded, size: 18),
                                   label: const Text('Calificar al comprador'),
                                   style: OutlinedButton.styleFrom(
-                                    foregroundColor: const Color(0xFFB45309),
-                                    side: const BorderSide(color: Color(0xFFB45309)),
+                                    foregroundColor: PKColors.alerta,
+                                    side: const BorderSide(color: PKColors.amarilloDorado),
                                     minimumSize: const Size(140, 48),
                                   ),
                                 ),

@@ -132,5 +132,28 @@ void main() {
 
       expect(find.byType(PKEsqueleto), findsOneWidget);
     });
+
+    testWidgets('PKColors usa la paleta verde bosque y crema actualizada', (WidgetTester tester) async {
+      expect(PKColors.primario, const Color(0xFF165536));
+      expect(PKColors.verdeSecundario, const Color(0xFF256C45));
+      expect(PKColors.fondo, const Color(0xFFF8F4E9));
+      expect(PKColors.titulo, const Color(0xFF19291D));
+      expect(PKColors.alerta, const Color(0xFFD56716));
+      expect(PKColors.notificacion, const Color(0xFFD81614));
+    });
+
+    testWidgets('PKSplashScreen muestra carga con mascota y navega', (WidgetTester tester) async {
+      await tester.pumpWidget(const MaterialApp(
+        home: PKSplashScreen(
+          duration: Duration(milliseconds: 200),
+          nextScreen: Scaffold(body: Text('Listo')),
+        ),
+      ));
+
+      expect(find.byType(PKCargandoMascota), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(find.text('Listo'), findsOneWidget);
+    });
   });
 }

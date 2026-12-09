@@ -115,20 +115,20 @@ class StoreCard extends StatelessWidget {
                             ),
                           ],
                           // Tramo 2: badge "Pausada"
-                          if (!tienda.puedeRecibirPedidos) ...[ 
+                          if (!tienda.puedeRecibirPedidos) ...[
                             const SizedBox(width: PKSpacing.sm),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFFEDED),
-                                borderRadius: BorderRadius.circular(4),
+                                color: PKColors.avisoFondo,
+                                borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Text(
                                 '⏸ Pausada',
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFFBA1A1A),
+                                  color: PKColors.avisoTextoOscuro,
                                   fontFamily: 'DMSans',
                                 ),
                               ),
@@ -140,21 +140,21 @@ class StoreCard extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFDCFCE7),
-                                border: Border.all(color: const Color(0xFFBBF7D0)),
+                                color: PKColors.verdePastel,
+                                border: Border.all(color: PKColors.verdeNatural.withOpacity(0.35)),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.circle, size: 7, color: Color(0xFF16A34A)),
+                                  Icon(Icons.circle, size: 7, color: PKColors.verdeSecundario),
                                   SizedBox(width: 4),
                                   Text(
                                     'Abierto',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
-                                      color: Color(0xFF15803D),
+                                      color: PKColors.primario,
                                       fontFamily: 'DMSans',
                                     ),
                                   ),
@@ -168,21 +168,21 @@ class StoreCard extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFEE2E2),
-                                border: Border.all(color: const Color(0xFFFECACA)),
+                                color: PKColors.errorFondo,
+                                border: Border.all(color: PKColors.notificacion.withOpacity(0.3)),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: const Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.circle, size: 7, color: Color(0xFFDC2626)),
+                                  Icon(Icons.circle, size: 7, color: PKColors.notificacion),
                                   SizedBox(width: 4),
                                   Text(
                                     'Cerrado',
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
-                                      color: Color(0xFF991B1B),
+                                      color: PKColors.notificacion,
                                       fontFamily: 'DMSans',
                                     ),
                                   ),
@@ -209,21 +209,21 @@ class StoreCard extends StatelessWidget {
         margin: const EdgeInsets.only(right: 6),
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         decoration: BoxDecoration(
-          color: const Color(0xFFFEF3C7),
+          color: PKColors.duraznoPastel,
           borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: const Color(0xFFFDE68A)),
+          border: Border.all(color: PKColors.amarilloDorado.withOpacity(0.5)),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF59E0B)),
+            const Icon(Icons.star_rounded, size: 14, color: PKColors.amarilloDorado),
             const SizedBox(width: 2),
             Text(
               t.estrellasPromedio!.toStringAsFixed(1),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF92400E),
+                color: PKColors.titulo,
                 fontFamily: 'DMSans',
               ),
             ),
@@ -233,7 +233,7 @@ class StoreCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFFB45309),
+                color: PKColors.secundario,
                 fontFamily: 'DMSans',
               ),
             ),
@@ -248,7 +248,7 @@ class StoreCard extends StatelessWidget {
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF9CA3AF),
+          color: PKColors.secundario,
           fontStyle: FontStyle.italic,
           fontFamily: 'DMSans',
         ),
@@ -364,7 +364,7 @@ class ProductCard extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFCC4E01),
+                                color: PKColors.alerta,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
@@ -372,7 +372,7 @@ class ProductCard extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  color: PKColors.sobrePrimario,
                                   fontFamily: 'DMSans',
                                 ),
                               ),
@@ -449,7 +449,7 @@ class FavTiendaButton extends StatelessWidget {
               isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
               key: ValueKey(isFav),
               size: size,
-              color: isFav ? const Color(0xFFE11D48) : PKColors.secundario,
+              color: isFav ? PKColors.alerta : PKColors.iconoInactivo,
             ),
           ),
         ),
@@ -480,7 +480,7 @@ class FavProductoButton extends StatelessWidget {
               isFav ? Icons.favorite_rounded : Icons.favorite_border_rounded,
               key: ValueKey(isFav),
               size: size,
-              color: isFav ? const Color(0xFFE11D48) : PKColors.secundario,
+              color: isFav ? PKColors.alerta : PKColors.iconoInactivo,
             ),
           ),
         ),
@@ -543,11 +543,11 @@ class ProductGridCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: PKColors.primario,
+                          color: PKColors.alerta,
                           borderRadius: BorderRadius.circular(5),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.18),
+                              color: PKColors.verdeOscuro.withOpacity(0.18),
                               blurRadius: 4,
                               offset: const Offset(0, 1),
                             ),
@@ -576,7 +576,7 @@ class ProductGridCard extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF374151).withOpacity(0.85),
+                              color: PKColors.verdeOscuro.withOpacity(0.85),
                               borderRadius: BorderRadius.circular(5),
                             ),
                             child: const Text(

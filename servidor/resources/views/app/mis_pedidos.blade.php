@@ -98,13 +98,13 @@
             </div>
 
             @if ($pedido->paso_hora)
-                <div style="background:#fef3c7; border-left:4px solid #f59e0b; color:#92400e; padding:0.45rem 0.75rem; border-radius:6px; font-size:0.82rem; margin:0.5rem 0; font-weight:600;">
+                <div style="background:var(--durazno-pastel); border-left:4px solid var(--alerta); color:#8A3E08; padding:0.45rem 0.75rem; border-radius:6px; font-size:0.82rem; margin:0.5rem 0; font-weight:600;">
                     ⚠️ Pasó la hora de entrega
                 </div>
             @endif
 
             @if ($pedido->estado === 'vencido')
-                <div style="background:#fee2e2; border-left:4px solid #ef4444; color:#991b1b; padding:0.55rem 0.8rem; border-radius:6px; font-size:0.83rem; margin:0.5rem 0;">
+                <div style="background:#FDECEC; border-left:4px solid var(--notificacion); color:var(--notificacion); padding:0.55rem 0.8rem; border-radius:6px; font-size:0.83rem; margin:0.5rem 0;">
                     Este pedido venció porque no se confirmó la entrega.
                 </div>
             @endif
@@ -118,14 +118,14 @@
 
             {{-- R17 / Tramo 2: Código de entrega y QR para el comprador --}}
             @if ($pedido->estado === 'pendiente' && !empty($pedido->codigo_entrega_descifrado))
-                <div style="background:#FFF8F5; border:1.5px solid #CC4E01; border-radius:10px; padding:0.85rem; margin:0.75rem 0; text-align:center;">
-                    <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:#A73C00; font-weight:700; display:block;">
+                <div style="background:var(--verde-pastel); border:1.5px solid var(--verde-principal); border-radius:10px; padding:0.85rem; margin:0.75rem 0; text-align:center;">
+                    <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--verde-principal); font-weight:700; display:block;">
                         🔑 Código de entrega
                     </span>
-                    <div style="font-size:2rem; font-weight:900; letter-spacing:8px; color:#CC4E01; margin:0.3rem 0;">
+                    <div style="font-size:2rem; font-weight:900; letter-spacing:8px; color:var(--verde-principal); margin:0.3rem 0;">
                         {{ $pedido->codigo_entrega_descifrado }}
                     </div>
-                    <span style="font-size:0.78rem; color:#A73C00; display:block; margin-bottom:0.6rem;">
+                    <span style="font-size:0.78rem; color:var(--texto-secundario); display:block; margin-bottom:0.6rem;">
                         Muéstrale este código al vendedor o permite que escanee tu QR al recibir tu pedido.
                     </span>
                     <button type="button" class="btn btn-secondary"
@@ -145,7 +145,7 @@
                 @endforeach
                 <div style="border-top:1px dashed #e5e7eb; margin-top:0.4rem; padding-top:0.4rem; display:flex; justify-content:space-between; font-weight:700;">
                     <span>Total:</span>
-                    <span style="color:#16a34a; font-size:1rem;">${{ number_format($pedido->total, 2) }} ({{ ucfirst($pedido->forma_pago) }})</span>
+                    <span style="color:var(--verde-principal); font-size:1rem;">${{ number_format($pedido->total, 2) }} ({{ ucfirst($pedido->forma_pago) }})</span>
                 </div>
             </div>
 
@@ -164,14 +164,14 @@
                     $calDada = $pedido->calificaciones()->where('direccion', 'a_tienda')->first();
                     $calRecibida = $pedido->calificacionesSonVisibles() ? $pedido->calificaciones()->where('direccion', 'a_comprador')->first() : null;
                 @endphp
-                <div style="background:#fefce8; border:1px solid #fef08a; border-radius:8px; padding:0.6rem 0.8rem; margin-top:0.6rem; font-size:0.85rem;">
+                <div style="background:var(--crema); border:1px solid var(--borde); border-radius:8px; padding:0.6rem 0.8rem; margin-top:0.6rem; font-size:0.85rem;">
                     @if ($calDada)
-                        <div style="color:#b45309; font-weight:600; margin-bottom:0.2rem;">
+                        <div style="color:var(--alerta); font-weight:600; margin-bottom:0.2rem;">
                             ⭐ Calificaste a la tienda con {{ $calDada->estrellas }} {{ $calDada->estrellas === 1 ? 'estrella' : 'estrellas' }}
                         </div>
                     @endif
                     @if ($calRecibida)
-                        <div style="color:#15803d; font-weight:600;">
+                        <div style="color:var(--verde-principal); font-weight:600;">
                             ⭐ Calificación recibida como comprador: {{ $calRecibida->estrellas }} {{ $calRecibida->estrellas === 1 ? 'estrella' : 'estrellas' }}
                         </div>
                     @endif
@@ -198,7 +198,7 @@
         </div>
     @empty
         <div class="card" style="text-align:center; padding:3.5rem 1.5rem; color:var(--text-muted); grid-column:1/-1;">
-            <div style="font-size:3rem; margin-bottom:0.75rem;">🛍️</div>
+            <img src="/images/nutria_curiosa.png" alt="Sin pedidos" width="96" height="120" style="object-fit:contain; margin: 0 auto 0.5rem; display:block;">
             <h3 style="font-size:1.15rem; color:var(--text);">Aún no has hecho ningún pedido</h3>
             <p style="font-size:0.9rem; margin:0.4rem 0 1.25rem;">Visita la vitrina y descubre lo que preparan y venden tus compañeros.</p>
             <a href="/app" class="btn btn-primary" style="display:inline-flex; width:auto; padding:0.6rem 1.75rem;">
@@ -224,7 +224,7 @@
             <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.25rem;">
                 O si prefieres, dícale este código:
             </div>
-            <div id="pinQrModal" style="font-size:2rem; font-weight:900; letter-spacing:6px; color:#CC4E01; margin-bottom:0.5rem;">
+            <div id="pinQrModal" style="font-size:2rem; font-weight:900; letter-spacing:6px; color:var(--verde-principal); margin-bottom:0.5rem;">
                 0000
             </div>
             <button type="button" onclick="cerrarModalQr()" class="btn btn-secondary" style="width:100%; min-height:38px;">

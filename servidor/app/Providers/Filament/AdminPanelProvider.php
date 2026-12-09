@@ -28,13 +28,14 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login(\App\Filament\Pages\Auth\Login::class)
             ->brandName('PuntoKampus Admin')
+            ->favicon(asset('favicon.png'))
             ->darkMode(false)
             ->font('DM Sans')
             ->colors([
-                'primary' => '#CC4E01',
-                'success' => '#176B27',
-                'warning' => '#7A4F00',
-                'danger' => '#B71C1C',
+                'primary' => '#165536',
+                'success' => '#256C45',
+                'warning' => '#D56716',
+                'danger' => '#D81614',
                 'gray' => Color::Stone,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')

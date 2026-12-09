@@ -348,7 +348,7 @@
                 </div>
                 <form method="POST" action="/app/mi-tienda/toggle-pedidos" style="margin:0;">
                     @csrf
-                    <button type="submit" class="btn btn-primary" style="background:#16a34a; border-color:#15803d; font-size:0.82rem; padding:0.35rem 0.8rem; min-height:34px;">
+                    <button type="submit" class="btn btn-primary" style="background:var(--verde-principal); border-color:var(--verde-secundario); font-size:0.82rem; padding:0.35rem 0.8rem; min-height:34px;">
                         ▶️ Reanudar recepción de pedidos
                     </button>
                 </form>
@@ -365,8 +365,8 @@
                 <div class="kpi-num">{{ $pedidos->count() }}</div>
                 <div class="kpi-label">Pedidos Recibidos</div>
             </div>
-            <div class="kpi-card" onclick="cambiarPestana('pedidos')" style="cursor:pointer; {{ $pedidosPendientes > 0 ? 'background:#FFF8F5; border-color:#fed7aa;' : '' }}">
-                <div class="kpi-num" style="{{ $pedidosPendientes > 0 ? 'color:#ea580c;' : '' }}">{{ $pedidosPendientes }}</div>
+            <div class="kpi-card" onclick="cambiarPestana('pedidos')" style="cursor:pointer; {{ $pedidosPendientes > 0 ? 'background:var(--durazno-pastel); border-color:var(--alerta);' : '' }}">
+                <div class="kpi-num" style="{{ $pedidosPendientes > 0 ? 'color:var(--alerta);' : '' }}">{{ $pedidosPendientes }}</div>
                 <div class="kpi-label">Pendientes</div>
             </div>
             <div class="kpi-card" onclick="cambiarPestana('productos')" style="cursor:pointer;">
@@ -374,7 +374,7 @@
                 <div class="kpi-label">Productos Activos</div>
             </div>
             <div class="kpi-card" onclick="cambiarPestana('premium')" style="cursor:pointer;">
-                <div class="kpi-num" style="font-size:1.15rem; color: {{ $tienda->plan === 'premium' ? '#d97706' : '#4338ca' }};">
+                <div class="kpi-num" style="font-size:1.15rem; color: {{ $tienda->plan === 'premium' ? 'var(--alerta)' : 'var(--verde-principal)' }};">
                     {{ $tienda->plan === 'premium' ? 'Sacó 10 ⭐' : 'Matriculado' }}
                 </div>
                 <div class="kpi-label">Plan Actual</div>
@@ -386,7 +386,7 @@
     <div class="tabs-bar">
         <button type="button" class="tab-btn active" id="btn-tab-pedidos" onclick="cambiarPestana('pedidos')">
             📦 Pedidos Recibidos
-            <span class="tab-badge" style="{{ $pedidosPendientes > 0 ? 'background:#ea580c; color:white;' : '' }}">
+            <span class="tab-badge" style="{{ $pedidosPendientes > 0 ? 'background:var(--notificacion); color:white;' : '' }}">
                 {{ $pedidos->count() }}
             </span>
         </button>
@@ -417,7 +417,7 @@
                 </span>
             </div>
             @if ($pedidosPendientes > 0)
-                <span style="background:#FFF8F5; border:1px solid #fed7aa; color:#A73C00; font-size:0.8rem; font-weight:700; padding:0.3rem 0.6rem; border-radius:6px;">
+                <span style="background:var(--durazno-pastel); border:1px solid var(--alerta); color:#8A3E08; font-size:0.8rem; font-weight:700; padding:0.3rem 0.6rem; border-radius:6px;">
                     ⚠️ Tienes {{ $pedidosPendientes }} pedido(s) por entregar
                 </span>
             @endif
@@ -445,14 +445,14 @@
                     </div>
 
                     @if ($pedido->paso_hora)
-                        <div style="background:#fef3c7; border-left:4px solid #f59e0b; color:#92400e; padding:0.55rem 0.8rem; border-radius:6px; font-size:0.82rem; margin:0.5rem 0;">
+                        <div style="background:var(--durazno-pastel); border-left:4px solid var(--alerta); color:#8A3E08; padding:0.55rem 0.8rem; border-radius:6px; font-size:0.82rem; margin:0.5rem 0;">
                             <strong style="display:block;">⚠️ Pasó la hora de entrega</strong>
                             <span>Confirma la entrega o cancela antes de que venza el {{ $pedido->vence_en ? $pedido->vence_en->format('d/m/Y H:i') : '' }}.</span>
                         </div>
                     @endif
 
                     @if ($pedido->estado === 'vencido')
-                        <div style="background:#fee2e2; border-left:4px solid #ef4444; color:#991b1b; padding:0.55rem 0.8rem; border-radius:6px; font-size:0.83rem; margin:0.5rem 0;">
+                        <div style="background:#FDECEC; border-left:4px solid var(--notificacion); color:var(--notificacion); padding:0.55rem 0.8rem; border-radius:6px; font-size:0.83rem; margin:0.5rem 0;">
                             Este pedido venció porque no se confirmó la entrega. Ya no se puede cambiar. Si fue un error, escribe al equipo.
                         </div>
                     @endif
@@ -461,7 +461,7 @@
                         👤 <strong>{{ $pedido->comprador->nombres }}</strong>
                         <span style="color:var(--text-muted); font-size:0.82rem;">({{ $pedido->comprador->correo }})</span>
                         @if ($pedido->comprador->estrellasPromedioComprador())
-                            <span style="display:inline-flex; align-items:center; gap:0.2rem; font-size:11px; font-weight:700; color:#b45309; margin-left:0.4rem; background:#fef3c7; padding:1px 6px; border-radius:9999px;">
+                            <span style="display:inline-flex; align-items:center; gap:0.2rem; font-size:11px; font-weight:700; color:#8A3E08; margin-left:0.4rem; background:var(--durazno-pastel); padding:1px 6px; border-radius:9999px;">
                                 ⭐ {{ number_format($pedido->comprador->estrellasPromedioComprador(), 1) }} ({{ $pedido->comprador->estrellasTotalComprador() }})
                             </span>
                         @endif
@@ -476,7 +476,7 @@
                         @endforeach
                         <div style="border-top:1px dashed #e5e7eb; margin-top:0.4rem; padding-top:0.4rem; display:flex; justify-content:space-between; font-weight:700;">
                             <span>Total a cobrar:</span>
-                            <span style="color:#16a34a; font-size:1rem;">${{ number_format($pedido->total, 2) }} ({{ ucfirst($pedido->forma_pago) }})</span>
+                            <span style="color:var(--verde-principal); font-size:1rem;">${{ number_format($pedido->total, 2) }} ({{ ucfirst($pedido->forma_pago) }})</span>
                         </div>
                     </div>
 
@@ -488,12 +488,12 @@
                     </div>
 
                     @if ($pedido->estado === 'pendiente')
-                        <div style="background:#FFF8F5; border:1.5px solid #fed7aa; border-radius:var(--radius-sm); padding:0.85rem; margin-top:0.6rem;">
-                            <div style="font-size:0.82rem; font-weight:700; color:#A73C00; margin-bottom:0.4rem;">
+                        <div style="background:var(--verde-pastel); border:1.5px solid var(--verde-principal); border-radius:var(--radius-sm); padding:0.85rem; margin-top:0.6rem;">
+                            <div style="font-size:0.82rem; font-weight:700; color:var(--verde-principal); margin-bottom:0.4rem;">
                                 🔑 Confirmar entrega con código del comprador:
                             </div>
                             @if ($pedido->codigo_bloqueado)
-                                <div style="font-size:0.82rem; color:#dc2626; font-weight:600; padding:0.3rem 0;">
+                                <div style="font-size:0.82rem; color:var(--notificacion); font-weight:600; padding:0.3rem 0;">
                                     ⚠️ Código bloqueado tras 5 intentos fallidos. Contacta al administrador para desbloquear.
                                 </div>
                             @else
@@ -502,14 +502,14 @@
                                     <input type="text" name="codigo_entrega" maxlength="4" pattern="[0-9]{4}" placeholder="0000" required
                                            style="width:95px; text-align:center; font-size:1.25rem; font-weight:800; letter-spacing:5px; padding:0.4rem; border:1.5px solid var(--border); border-radius:8px; font-family:inherit;"
                                            title="Código de 4 dígitos dado por el comprador">
-                                    <button type="submit" class="btn btn-primary" style="background:#16a34a; flex:1; min-height:42px; font-size:0.88rem;">
+                                    <button type="submit" class="btn btn-primary" style="background:var(--verde-principal); flex:1; min-height:42px; font-size:0.88rem;">
                                         ✓ Confirmar entrega
                                     </button>
                                 </form>
                             @endif
                             <form method="POST" action="/app/mi-tienda/pedidos/{{ $pedido->codigo }}/cancelar">
                                 @csrf
-                                <button type="submit" class="btn btn-secondary" style="width:100%; min-height:30px; font-size:0.78rem; color:#dc2626; padding:0.25rem;" onclick="return confirm('¿Estás seguro de cancelar este pedido?');">
+                                <button type="submit" class="btn btn-secondary" style="width:100%; min-height:30px; font-size:0.78rem; color:var(--notificacion); padding:0.25rem;" onclick="return confirm('¿Estás seguro de cancelar este pedido?');">
                                     ✕ Cancelar pedido
                                 </button>
                             </form>
@@ -554,7 +554,7 @@
                 </div>
             @empty
                 <div class="card" style="text-align:center; color:var(--text-muted); padding:3.5rem 1.5rem; grid-column:1/-1;">
-                    <div style="font-size:3rem; margin-bottom:0.5rem;">📦</div>
+                    <img src="/images/nutria_curiosa.png" alt="Sin pedidos recibidos" width="92" height="115" style="object-fit:contain; margin: 0 auto 0.5rem; display:block;">
                     <h3 style="font-size:1.15rem; color:var(--text);">Aún no tienes pedidos recibidos</h3>
                     <p style="font-size:0.88rem; margin:0.3rem 0 1rem;">Cuando los compradores hagan un pedido en tu vitrina, aparecerá aquí inmediatamente.</p>
                     <a href="/app/tienda/{{ $tienda->slug }}" target="_blank" class="btn btn-secondary" style="display:inline-flex; width:auto;">
@@ -628,7 +628,7 @@
                                 </button>
                                 <form method="POST" action="/app/mi-tienda/producto/{{ $prod->id }}/eliminar" onsubmit="return confirm('¿Eliminar {{ addslashes($prod->nombre) }}?');" style="margin:0;">
                                     @csrf
-                                    <button type="submit" class="btn btn-secondary" style="min-height:34px; font-size:0.82rem; padding:0.3rem 0.65rem; color:#dc2626;" title="Eliminar producto">
+                                    <button type="submit" class="btn btn-secondary" style="min-height:34px; font-size:0.82rem; padding:0.3rem 0.65rem; color:var(--notificacion);" title="Eliminar producto">
                                         🗑️
                                     </button>
                                 </form>
@@ -692,11 +692,11 @@
          ======================================================== -->
     <div id="pane-premium" class="tab-pane">
         <div style="max-width: 750px; margin: 0 auto;">
-            <div class="card" style="border: 1.5px solid #FCD34D; background: linear-gradient(180deg, #FFFDF5 0%, #FFFFFF 100%); padding:1.75rem;">
+            <div class="card" style="border: 1.5px solid var(--amarillo-dorado); background: linear-gradient(180deg, var(--durazno-pastel) 0%, #FFFFFF 45%); padding:1.75rem;">
                 <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
-                    <span style="font-size:2.2rem;">⭐</span>
+                    <img src="/images/nutria_sorprendida.png" alt="Sacó 10" width="64" height="80" style="object-fit:contain; flex-shrink:0;">
                     <div>
-                        <h2 style="font-size: 1.3rem; font-weight: 800; color: #92400E; margin:0;">
+                        <h2 style="font-size: 1.3rem; font-weight: 800; color: #8A3E08; margin:0;">
                             Plan Premium "Sacó 10"
                         </h2>
                         <span style="font-size:0.85rem; color:var(--text-muted);">
@@ -705,8 +705,8 @@
                     </div>
                 </div>
 
-                <div style="background:white; border:1px solid #fef3c7; border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem;">
-                    <h3 style="font-size:0.92rem; font-weight:700; color:#92400E; margin-bottom:0.5rem;">Beneficios Exclusivos:</h3>
+                <div style="background:white; border:1px solid var(--borde); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.25rem;">
+                    <h3 style="font-size:0.92rem; font-weight:700; color:var(--verde-principal); margin-bottom:0.5rem;">Beneficios Exclusivos:</h3>
                     <ul style="font-size: 0.88rem; line-height: 1.6; color: var(--text); padding-left: 1.25rem; margin:0;">
                         <li>Insignia dorada oficial <strong>⭐ Sacó 10</strong> visible en el catálogo y tu perfil.</li>
                         <li>Posición prioritaria destacada en búsquedas y categorías.</li>
@@ -765,7 +765,7 @@
                             </div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary" style="background:#D97706; border-color:#B45309; min-height:44px; font-weight:700;">
+                        <button type="submit" class="btn btn-primary" style="background:var(--verde-principal); min-height:44px; font-weight:700;">
                             ⭐ Enviar Comprobante para Activación
                         </button>
                     </form>

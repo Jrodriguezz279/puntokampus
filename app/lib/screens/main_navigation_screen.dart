@@ -79,18 +79,18 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
                 onDestinationSelected: _onItemTapped,
                 backgroundColor: PKColors.tarjeta,
                 indicatorColor: PKColors.primarioSuave,
-                selectedIconTheme: const IconThemeData(color: PKColors.primarioSuaveTexto),
+                selectedIconTheme: const IconThemeData(color: PKColors.primario),
                 selectedLabelTextStyle: const TextStyle(
                   fontFamily: 'DMSans',
                   fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: PKColors.primarioSuaveTexto,
+                  fontWeight: FontWeight.w700,
+                  color: PKColors.primario,
                 ),
-                unselectedIconTheme: const IconThemeData(color: PKColors.secundario),
+                unselectedIconTheme: const IconThemeData(color: PKColors.iconoInactivo),
                 unselectedLabelTextStyle: const TextStyle(
                   fontFamily: 'DMSans',
                   fontSize: 12,
-                  color: PKColors.secundario,
+                  color: PKColors.iconoInactivo,
                 ),
                 labelType: NavigationRailLabelType.all,
                 destinations: _items

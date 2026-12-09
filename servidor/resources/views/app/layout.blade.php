@@ -3,33 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#165536">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <title>@yield('titulo', 'PuntoKampus — Marketplace UTB')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Warm Editorial Campus Palette */
-            --primary: #CC4E01;
-            --primary-dark: #A43D00;
-            --primary-light: #F7E3D6;
-            --accent: #8A3500;
-            --bg: #FAF5F2;
-            --surface: #FEFAF8;
-            --text: #171717;
-            --text-muted: #77716D;
-            --border: #D9D2CC;
+            /* Marca */
+            --verde-principal: #165536;
+            --verde-secundario: #256C45;
+            --verde-oscuro: #19291D;
+            --verde-natural: #629961;
+
+            /* Neutros */
+            --crema: #F8F4E9;
+            --blanco: #FFFFFF;
+            --beige: #E6DBB2;
+            --gris-claro: #D9D9D9;
+
+            /* Acentos */
+            --amarillo-dorado: #F1AA1F;
+            --amarillo-brillante: #FCC42F;
+            --lila-pastel: #EADFF2;
+            --durazno-pastel: #FCE2C5;
+            --azul-pastel: #DCE9F5;
+            --verde-pastel: #E3EBD9;
+
+            /* Textos e interacción */
+            --texto-principal: #19291D;
+            --texto-secundario: #5B6656;
+            --borde: #E5E0D6;
+            --icono-inactivo: #777777;
+            --alerta: #D56716;
+            --notificacion: #D81614;
+
+            /* Alias compatibles */
+            --primary: var(--verde-principal);
+            --primary-dark: var(--verde-secundario);
+            --primary-light: var(--verde-pastel);
+            --accent: var(--verde-secundario);
+            --bg: var(--crema);
+            --surface: var(--blanco);
+            --text: var(--texto-principal);
+            --text-muted: var(--texto-secundario);
+            --border: var(--borde);
 
             /* Radii */
-            --radius: 16px;       /* 1rem - Cards & modules */
-            --radius-md: 12px;    /* 0.75rem - Buttons & Inputs */
-            --radius-sm: 8px;     /* 0.5rem - Small elements */
-            --radius-pill: 9999px;/* Chips & Badges */
+            --radius: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --radius-pill: 9999px;
 
-            /* Warm Minimalist Elevation Levels */
-            --shadow-level-1: 0 2px 8px -2px rgba(119, 113, 109, 0.08), 0 4px 16px -4px rgba(119, 113, 109, 0.04);
-            --shadow-level-2: 0 6px 16px -2px rgba(119, 113, 109, 0.12), 0 10px 24px -4px rgba(119, 113, 109, 0.06);
-            --shadow-level-3: 0 16px 36px -6px rgba(23, 23, 23, 0.14), 0 8px 16px -4px rgba(23, 23, 23, 0.06);
+            /* Elevation */
+            --shadow-level-1: 0 2px 8px -2px rgba(25, 41, 29, 0.06), 0 4px 16px -4px rgba(25, 41, 29, 0.04);
+            --shadow-level-2: 0 6px 16px -2px rgba(25, 41, 29, 0.10), 0 10px 24px -4px rgba(25, 41, 29, 0.05);
+            --shadow-level-3: 0 16px 36px -6px rgba(25, 41, 29, 0.14), 0 8px 16px -4px rgba(25, 41, 29, 0.06);
 
             --shadow: var(--shadow-level-1);
             --shadow-md: var(--shadow-level-2);
@@ -67,12 +97,12 @@
             gap: 0.5rem;
             font-weight: 800;
             font-size: 1.2rem;
-            color: var(--primary);
+            color: var(--texto-principal);
             text-decoration: none;
             white-space: nowrap;
         }
 
-        .top-brand span.campus { color: var(--accent); }
+        .top-brand span.campus { color: var(--verde-principal); }
 
         /* Desktop nav links — hidden on mobile */
         .desktop-nav {
@@ -82,7 +112,7 @@
         .desktop-nav a {
             font-size: 0.9rem;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--icono-inactivo);
             text-decoration: none;
             padding: 0.4rem 0.75rem;
             border-radius: var(--radius-sm);
@@ -91,14 +121,14 @@
 
         .desktop-nav a:hover,
         .desktop-nav a.active {
-            color: var(--primary);
-            background: var(--primary-light);
+            color: var(--verde-principal);
+            background: var(--verde-pastel);
         }
 
         .user-pill {
             font-size: 0.8rem;
-            background: var(--primary-light);
-            color: var(--primary);
+            background: var(--verde-pastel);
+            color: var(--verde-principal);
             padding: 0.3rem 0.75rem;
             border-radius: 20px;
             font-weight: 600;
@@ -108,7 +138,7 @@
             transition: background 0.15s;
         }
 
-        .user-pill:hover { background: #f0cbb5; }
+        .user-pill:hover { background: var(--beige); }
 
         /* =========================================================
            MAIN CONTAINER
@@ -144,7 +174,7 @@
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            color: var(--text-muted);
+            color: var(--icono-inactivo);
             font-size: 0.72rem;
             font-weight: 600;
             gap: 0.2rem;
@@ -152,7 +182,7 @@
             font-family: inherit;
         }
 
-        .nav-item.active { color: var(--primary); }
+        .nav-item.active { color: var(--verde-principal); }
         .nav-item .icon { font-size: 1.25rem; }
 
         /* =========================================================
@@ -187,19 +217,19 @@
         }
 
         .btn-primary {
-            background: var(--primary);
-            color: var(--surface);
+            background: var(--verde-principal);
+            color: var(--blanco);
             width: 100%;
         }
 
-        .btn-primary:hover { background: #B34401; }
-        .btn-primary:active { transform: translateY(1px); background: #993B01; }
+        .btn-primary:hover { background: var(--verde-secundario); }
+        .btn-primary:active { transform: translateY(1px); background: var(--verde-oscuro); }
 
         .btn-accent {
-            background: var(--accent);
-            color: var(--surface);
+            background: var(--verde-secundario);
+            color: var(--blanco);
         }
-        .btn-accent:hover { background: #732C00; }
+        .btn-accent:hover { background: var(--verde-oscuro); }
 
         .btn-secondary {
             background: var(--surface);
@@ -221,16 +251,16 @@
             font-family: inherit;
         }
 
-        .badge-matriculado { background: #e0e7ff; color: #4338ca; }
-        .badge-saco10 { background: #fef3c7; color: #b45309; }
-        .badge-pendiente { background: #fef3c7; color: #b45309; }
-        .badge-entregado { background: #dcfce7; color: #15803d; }
-        .badge-cancelado { background: #fee2e2; color: #b91c1c; }
+        .badge-matriculado { background: var(--verde-pastel); color: var(--verde-principal); }
+        .badge-saco10 { background: var(--durazno-pastel); color: #8A3E08; border: 1px solid rgba(241, 170, 31, 0.5); }
+        .badge-pendiente { background: var(--durazno-pastel); color: #8A3E08; }
+        .badge-entregado { background: var(--verde-pastel); color: var(--verde-principal); }
+        .badge-cancelado { background: #FDECEC; color: var(--notificacion); }
 
         .alert-flash {
-            background: #dcfce7;
-            border-left: 4px solid #16a34a;
-            color: #14532d;
+            background: var(--verde-pastel);
+            border-left: 4px solid var(--verde-principal);
+            color: var(--verde-oscuro);
             padding: 0.75rem 1rem;
             border-radius: 6px;
             margin-bottom: 1rem;
@@ -239,13 +269,46 @@
         }
 
         .alert-error {
-            background: #fee2e2;
-            border-left: 4px solid #dc2626;
-            color: #7f1d1d;
+            background: #FDECEC;
+            border-left: 4px solid var(--notificacion);
+            color: #8B1110;
             padding: 0.75rem 1rem;
             border-radius: 6px;
             margin-bottom: 1rem;
             font-size: 0.9rem;
+        }
+
+        /* Pantalla de carga con mascota (Splash web) */
+        .pk-web-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--blanco);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.35s ease;
+        }
+        .pk-web-loader.visible { display: flex; }
+        .pk-web-loader.fade-out { opacity: 0; pointer-events: none; }
+        .pk-loader-track { display: flex; align-items: center; gap: 14px; }
+        .pk-loader-dots { display: flex; gap: 8px; }
+        .pk-loader-dots span {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--verde-principal);
+            animation: pkDotBounce 0.9s infinite ease-in-out;
+        }
+        .pk-loader-dots span:nth-child(2) { animation-delay: 0.15s; }
+        .pk-loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+        @keyframes pkDotBounce {
+            0%, 80%, 100% { opacity: 0.35; transform: scale(0.85); }
+            40% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @media (forced-colors: active) {
+            .btn, .card, .badge, .nav-item.active, .desktop-nav a.active {
+                border: 1px solid CanvasText;
+            }
         }
 
         /* =========================================================
@@ -304,10 +367,36 @@
 </head>
 <body>
 
+    <!-- Pantalla de carga inicial con mascota -->
+    <div id="pk-web-loader" class="pk-web-loader" aria-hidden="true">
+        <div class="pk-loader-track">
+            <div class="pk-loader-dots"><span></span><span></span><span></span></div>
+            <img src="/images/nutria_corriendo.png" alt="Cargando PuntoKampus" width="96" height="87" style="object-fit:contain;">
+        </div>
+    </div>
+    <script>
+        (function() {
+            try {
+                if (!sessionStorage.getItem('pk_splash_visto')) {
+                    var el = document.getElementById('pk-web-loader');
+                    el.classList.add('visible');
+                    sessionStorage.setItem('pk_splash_visto', '1');
+                    window.addEventListener('DOMContentLoaded', function() {
+                        setTimeout(function() {
+                            el.classList.add('fade-out');
+                            setTimeout(function() { el.classList.remove('visible'); }, 360);
+                        }, 450);
+                    });
+                }
+            } catch (e) {}
+        })();
+    </script>
+
     <!-- Barra Superior / Header -->
     <header class="top-bar">
         <a href="/app" class="top-brand">
-            🏪 Punto<span class="campus">Kampus</span>
+            <img src="/images/logo_pk.png" alt="Logo PuntoKampus" width="32" height="32" style="object-fit:contain;">
+            <span>Punto<span class="campus">Kampus</span></span>
         </a>
 
         <!-- Desktop Navigation Links -->
