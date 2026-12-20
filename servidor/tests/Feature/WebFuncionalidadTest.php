@@ -234,4 +234,39 @@ class WebFuncionalidadTest extends TestCase
         $resFail->assertSessionHasErrors('correo');
         $this->assertEquals(0, CodigoAcceso::where('correo', $correoFail)->count());
     }
+
+    public function test_vitrina_muestra_solo_tiendas_con_rating_cero_y_busca_por_producto(): void
+    {
+        [, $tienda] = $this->crearVendedor();
+        $producto = Producto::create([
+            'tienda_id'   => $tienda->id,
+            'nombre'      => 'Empanada Especial UTB ' . uniqid(),
+            'descripcion' => 'Crujiente recien hecha',
+            'precio'      => 1.50,
+            'disponible'  => true,
+        ]);
+
+        // Vitrina web: muestra categorías y tiendas únicamente, y rating 0.0 (0) sin texto "Nueva"
+        $resWeb = $this->get('/app');
+        $resWeb->assertStatus(200);
+        $resWeb->assertSee('Categorías');
+        $resWeb->assertSee('Tiendas en el campus');
+        $resWeb->assertSee('0.0 (0)');
+        $resWeb->assertDontSee('Destacadas y Ofertas');
+        $resWeb->assertDontSee('Catálogo de Productos');
+        $resWeb->assertDontSee('id="tab-btn-products"', false);
+
+        // Detalle de tienda web sin calificaciones también muestra 0.0 y (0)
+        $resTienda = $this->get('/app/tienda/' . $tienda->slug);
+        $resTienda->assertStatus(200);
+        $resTienda->assertSee('0.0');
+        $resTienda->assertDontSee('Nueva • Sin calificaciones');
+
+        // API de tiendas encuentra la tienda al buscar por el nombre de uno de sus productos
+        $resApi = $this->getJson('/api/v1/tiendas?buscar=Empanada');
+        $resApi->assertStatus(200);
+        $ids = collect($resApi->json('tiendas'))->pluck('id')->all();
+        $this->assertContains($tienda->id, $ids);
+        $this->assertNotNull($producto->id);
+    }
 }

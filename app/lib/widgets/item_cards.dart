@@ -211,57 +211,38 @@ class StoreCard extends StatelessWidget {
   }
 
   Widget _buildRatingBadge(Tienda t) {
-    if (t.estrellasPromedio != null && t.estrellasTotal > 0) {
-      return Container(
-        margin: const EdgeInsets.only(right: 6),
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
-          color: PKColors.duraznoPastel,
-          borderRadius: BorderRadius.circular(6),
-          border: Border.all(color: PKColors.amarilloDorado.withOpacity(0.5)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.star_rounded, size: 14, color: PKColors.amarilloDorado),
-            const SizedBox(width: 2),
-            Text(
-              t.estrellasPromedio!.toStringAsFixed(1),
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                color: PKColors.titulo,
-                fontFamily: 'DMSans',
-              ),
-            ),
-            const SizedBox(width: 2),
-            Text(
-              '(${t.estrellasTotal})',
-              style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-                color: PKColors.secundario,
-                fontFamily: 'DMSans',
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-    return const Padding(
-      padding: EdgeInsets.only(right: 6),
+    final promedioText = (t.estrellasPromedio != null && t.estrellasTotal > 0)
+        ? t.estrellasPromedio!.toStringAsFixed(1)
+        : '0.0';
+    return Container(
+      margin: const EdgeInsets.only(right: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: PKColors.duraznoPastel,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: PKColors.amarilloDorado.withOpacity(0.5)),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.auto_awesome_rounded, size: 12, color: PKColors.secundario),
-          SizedBox(width: 3),
+          const Icon(Icons.star_rounded, size: 14, color: PKColors.amarilloDorado),
+          const SizedBox(width: 2),
           Text(
-            'Nueva',
-            style: TextStyle(
-              fontSize: 11,
+            promedioText,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: PKColors.titulo,
+              fontFamily: 'DMSans',
+            ),
+          ),
+          const SizedBox(width: 2),
+          Text(
+            '(${t.estrellasTotal})',
+            style: const TextStyle(
+              fontSize: 10,
               fontWeight: FontWeight.w600,
               color: PKColors.secundario,
-              fontStyle: FontStyle.italic,
               fontFamily: 'DMSans',
             ),
           ),
@@ -840,25 +821,19 @@ class StoreGridCard extends StatelessWidget {
                           const SizedBox(height: 3),
                           Row(
                             children: [
-                              Icon(
-                                (tienda.estrellasPromedio != null && tienda.estrellasTotal > 0)
-                                    ? Icons.star_rounded
-                                    : Icons.auto_awesome_rounded,
-                                size: 14,
-                                color: (tienda.estrellasPromedio != null && tienda.estrellasTotal > 0)
-                                    ? PKColors.amarilloDorado
-                                    : PKColors.secundario,
+                              const Icon(
+                                Icons.star_rounded,
+                                size: 15,
+                                color: PKColors.amarilloDorado,
                               ),
                               const SizedBox(width: 3),
                               Expanded(
                                 child: Text(
-                                  (tienda.estrellasPromedio != null && tienda.estrellasTotal > 0)
-                                      ? '${tienda.estrellasPromedio!.toStringAsFixed(1)} (${tienda.estrellasTotal})'
-                                      : (tienda.categoria1?.nombre ?? 'Nueva'),
+                                  tienda.textoEstrellas,
                                   style: const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: PKColors.secundario,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                    color: PKColors.titulo,
                                     fontFamily: 'DMSans',
                                   ),
                                   maxLines: 1,

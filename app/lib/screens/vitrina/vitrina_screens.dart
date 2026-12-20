@@ -9,6 +9,7 @@ import '../../providers/cart_provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/vitrina_service.dart';
 import '../../widgets/item_cards.dart';
+import '../../widgets/pk_category_art.dart';
 import '../../widgets/pk_components.dart';
 import '../auth/auth_screens.dart';
 import '../carrito/carrito_screens.dart';
@@ -20,8 +21,6 @@ import 'reportar_tienda_screen.dart';
 // ══════════════════════════════════════════════════════════════════════════════
 
 // ─── P05: Vitrina Principal ───────────────────────────────────────────────────
-enum VitrinaTab { tiendas, productos }
-
 class VitrinaScreen extends StatefulWidget {
   const VitrinaScreen({super.key});
 
@@ -31,7 +30,6 @@ class VitrinaScreen extends StatefulWidget {
 
 class _VitrinaScreenState extends State<VitrinaScreen> {
   final _searchController = TextEditingController();
-  VitrinaTab _activeTab = VitrinaTab.tiendas;
 
   @override
   void initState() {
@@ -213,131 +211,12 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
               ),
             ),
 
-            // Selector Segmentado de Pestañas: Tiendas vs Productos
-            SliverToBoxAdapter(
-              child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: PKSpacing.base, vertical: PKSpacing.xs),
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(
-                  color: PKColors.neutroFondo,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: PKColors.borde),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => setState(() => _activeTab = VitrinaTab.tiendas),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 180),
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          decoration: BoxDecoration(
-                            color: _activeTab == VitrinaTab.tiendas ? PKColors.tarjeta : Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
-                            boxShadow: _activeTab == VitrinaTab.tiendas ? PKShadows.tarjeta : null,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.storefront_outlined,
-                                size: 16,
-                                color: _activeTab == VitrinaTab.tiendas ? PKColors.primario : PKColors.iconoInactivo,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Tiendas',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: _activeTab == VitrinaTab.tiendas ? FontWeight.bold : FontWeight.w500,
-                                  color: _activeTab == VitrinaTab.tiendas ? PKColors.primario : PKColors.secundario,
-                                  fontFamily: 'DMSans',
-                                ),
-                              ),
-                              const SizedBox(width: 5),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                                decoration: BoxDecoration(
-                                  color: _activeTab == VitrinaTab.tiendas ? PKColors.verdePastel : PKColors.borde,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Text(
-                                  '${vitrina.tiendas.length}',
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                    color: _activeTab == VitrinaTab.tiendas ? PKColors.primario : PKColors.secundario,
-                                    fontFamily: 'DMSans',
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => setState(() => _activeTab = VitrinaTab.productos),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 180),
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          decoration: BoxDecoration(
-                            color: _activeTab == VitrinaTab.productos ? PKColors.tarjeta : Colors.transparent,
-                            borderRadius: BorderRadius.circular(10),
-                            boxShadow: _activeTab == VitrinaTab.productos ? PKShadows.tarjeta : null,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.inventory_2_outlined,
-                                size: 16,
-                                color: _activeTab == VitrinaTab.productos ? PKColors.primario : PKColors.iconoInactivo,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'Productos',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: _activeTab == VitrinaTab.productos ? FontWeight.bold : FontWeight.w500,
-                                  color: _activeTab == VitrinaTab.productos ? PKColors.primario : PKColors.secundario,
-                                  fontFamily: 'DMSans',
-                                ),
-                              ),
-                              const SizedBox(width: 5),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                                decoration: BoxDecoration(
-                                  color: _activeTab == VitrinaTab.productos ? PKColors.verdePastel : PKColors.borde,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Text(
-                                  '${vitrina.productos.length}',
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                    color: _activeTab == VitrinaTab.productos ? PKColors.primario : PKColors.secundario,
-                                    fontFamily: 'DMSans',
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
             const SliverToBoxAdapter(child: SizedBox(height: PKSpacing.xs)),
 
-            // Categorías en tarjetas cuadradas pastel con íconos (estilo mockup)
+            // Categorías en tarjetas cuadradas pastel con ilustración vectorial
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(PKSpacing.base, PKSpacing.xs, PKSpacing.base, 4),
+                padding: const EdgeInsets.fromLTRB(PKSpacing.base, PKSpacing.xs, PKSpacing.base, 6),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -360,7 +239,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
 
             SliverToBoxAdapter(
               child: SizedBox(
-                height: 92,
+                height: 98,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base),
@@ -372,28 +251,13 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                       PKColors.azulPastel,
                       PKColors.lilaPastel,
                     ];
-                    const iconosColor = [
-                      Color(0xFF9C4207),
-                      PKColors.primario,
-                      Color(0xFF1E4E8C),
-                      Color(0xFF6B3FA0),
-                    ];
-                    const iconosLista = [
-                      Icons.restaurant_rounded,
-                      Icons.bakery_dining_rounded,
-                      Icons.school_rounded,
-                      Icons.print_rounded,
-                      Icons.local_cafe_rounded,
-                      Icons.shopping_bag_rounded,
-                    ];
 
                     if (index == 0) {
                       final isSelected = vitrina.categoriaSeleccionadaId == null;
                       return _CategorySquareTile(
                         label: 'Todas',
-                        icon: Icons.grid_view_rounded,
-                        bgColor: isSelected ? PKColors.primario : PKColors.tarjeta,
-                        iconColor: isSelected ? PKColors.sobrePrimario : PKColors.primario,
+                        artName: 'todas',
+                        bgColor: PKColors.tarjeta,
                         selected: isSelected,
                         onTap: () => vitrina.filtrarPorCategoria(null),
                       );
@@ -401,24 +265,12 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
 
                     final cat = vitrina.categorias[index - 1];
                     final isSelected = vitrina.categoriaSeleccionadaId == cat.id;
-                    final lower = cat.nombre.toLowerCase();
-                    final IconData iconData = lower.contains('tutor') || lower.contains('clase')
-                        ? Icons.school_rounded
-                        : (lower.contains('postre') || lower.contains('dulce')
-                            ? Icons.bakery_dining_rounded
-                            : (lower.contains('impres') || lower.contains('papel')
-                                ? Icons.print_rounded
-                                : (lower.contains('bebida')
-                                    ? Icons.local_cafe_rounded
-                                    : iconosLista[(index - 1) % iconosLista.length])));
                     final bg = pasteles[(index - 1) % pasteles.length];
-                    final fg = iconosColor[(index - 1) % iconosColor.length];
 
                     return _CategorySquareTile(
                       label: cat.nombre,
-                      icon: iconData,
-                      bgColor: isSelected ? PKColors.primario : bg,
-                      iconColor: isSelected ? PKColors.sobrePrimario : fg,
+                      artName: cat.nombre,
+                      bgColor: bg,
                       selected: isSelected,
                       onTap: () => vitrina.filtrarPorCategoria(isSelected ? null : cat.id),
                     );
@@ -429,15 +281,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
 
             const SliverToBoxAdapter(child: SizedBox(height: PKSpacing.sm)),
 
-            // --- Carrusel de Ofertas ---
-            if (!vitrina.cargando && vitrina.ofertas.isNotEmpty)
-              SliverToBoxAdapter(
-                child: _CarruselOfertas(
-                  ofertas: vitrina.ofertas,
-                ),
-              ),
-
-            // Título de la sección según la pestaña activa
+            // Título de la sección de Tiendas
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base, vertical: PKSpacing.sm),
@@ -445,9 +289,7 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      _activeTab == VitrinaTab.tiendas
-                          ? 'Tiendas en el campus UTB (${vitrina.tiendas.length})'
-                          : 'Catálogo de Productos (${vitrina.productos.length})',
+                      'Tiendas en el campus (${vitrina.tiendas.length})',
                       style: PKTextStyles.tituloSeccion.copyWith(fontSize: 16),
                     ),
                   ],
@@ -455,11 +297,11 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
               ),
             ),
 
-            // Contenido dinámico según la pestaña activa (Tiendas o Productos)
+            // Contenido de la vitrina (solo Tiendas)
             if (vitrina.cargando)
-              SliverFillRemaining(
+              const SliverFillRemaining(
                 hasScrollBody: false,
-                child: const Padding(
+                child: Padding(
                   padding: EdgeInsets.all(PKSpacing.xl),
                   child: PKCargandoMascota(mensaje: 'Buscando emprendimientos en el campus...'),
                 ),
@@ -472,154 +314,69 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
                   onReintentar: () => vitrina.cargarInicial(),
                 ),
               )
-            else if (_activeTab == VitrinaTab.tiendas)
-              // ─── Pestaña Tiendas ───
-              vitrina.tiendas.isEmpty
-                  ? SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(PKSpacing.xl),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const PKMascota(estado: MascotaEstado.curiosa, size: 96),
-                              const SizedBox(height: PKSpacing.md),
-                              const Text(
-                                'No encontramos tiendas',
-                                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: PKColors.titulo, fontFamily: 'DMSans'),
-                              ),
-                              const SizedBox(height: PKSpacing.xs),
-                              const Text(
-                                'Prueba buscando con otro término o revisa otra categoría.',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(fontSize: 13, color: PKColors.secundario, fontFamily: 'DMSans'),
-                              ),
-                              const SizedBox(height: PKSpacing.base),
-                              OutlinedButton.icon(
-                                icon: const Icon(Icons.refresh, size: 16),
-                                label: const Text('Ver todas las tiendas'),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  setState(() {});
-                                  vitrina.limpiarFiltros();
-                                },
-                              ),
-                            ],
-                          ),
+            else if (vitrina.tiendas.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(PKSpacing.xl),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const PKMascota(estado: MascotaEstado.curiosa, size: 96),
+                        const SizedBox(height: PKSpacing.md),
+                        const Text(
+                          'No encontramos tiendas',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: PKColors.titulo, fontFamily: 'DMSans'),
                         ),
-                      ),
-                    )
-                  : SliverPadding(
-                      padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base),
-                      sliver: SliverGrid(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.78,
+                        const SizedBox(height: PKSpacing.xs),
+                        const Text(
+                          'Prueba buscando con otro término o revisa otra categoría.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 13, color: PKColors.secundario, fontFamily: 'DMSans'),
                         ),
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                            final tienda = vitrina.tiendas[index];
-                            return StoreGridCard(
-                              tienda: tienda,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(builder: (_) => TiendaScreen(slug: tienda.slug)),
-                                );
-                              },
-                            );
+                        const SizedBox(height: PKSpacing.base),
+                        OutlinedButton.icon(
+                          icon: const Icon(Icons.refresh, size: 16),
+                          label: const Text('Ver todas las tiendas'),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() {});
+                            vitrina.limpiarFiltros();
                           },
-                          childCount: vitrina.tiendas.length,
                         ),
-                      ),
-                    )
-            else
-              // ─── Pestaña Productos ───
-              vitrina.productos.isEmpty
-                  ? SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(PKSpacing.xl),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const PKMascota(estado: MascotaEstado.curiosa, size: 96),
-                              const SizedBox(height: PKSpacing.md),
-                              const Text(
-                                'No encontramos productos',
-                                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: PKColors.titulo, fontFamily: 'DMSans'),
-                              ),
-                              const SizedBox(height: PKSpacing.xs),
-                              const Text(
-                                'Prueba buscando con otro término o revisa otra categoría.',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(fontSize: 13, color: PKColors.secundario, fontFamily: 'DMSans'),
-                              ),
-                              const SizedBox(height: PKSpacing.base),
-                              OutlinedButton.icon(
-                                icon: const Icon(Icons.refresh, size: 16),
-                                label: const Text('Ver todos los productos'),
-                                onPressed: () {
-                                  _searchController.clear();
-                                  setState(() {});
-                                  vitrina.limpiarFiltros();
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    )
-                  : SliverPadding(
-                      padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base),
-                      sliver: SliverGrid(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 0.68,
-                        ),
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                            final producto = vitrina.productos[index];
-                            return ProductGridCard(
-                              producto: producto,
-                              onTap: () {
-                                if (producto.tiendaSlug != null && producto.tiendaSlug!.isNotEmpty) {
-                                  Tienda? matchingTienda;
-                                  for (final t in vitrina.tiendas) {
-                                    if (t.slug == producto.tiendaSlug) {
-                                      matchingTienda = t;
-                                      break;
-                                    }
-                                  }
-                                  if (matchingTienda != null) {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => ProductoScreen(producto: producto, tienda: matchingTienda!),
-                                      ),
-                                    );
-                                  } else {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => TiendaScreen(slug: producto.tiendaSlug!),
-                                      ),
-                                    );
-                                  }
-                                }
-                              },
-                            );
-                          },
-                          childCount: vitrina.productos.length,
-                        ),
-                      ),
+                      ],
                     ),
+                  ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base),
+                sliver: SliverGrid(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                    childAspectRatio: 0.78,
+                  ),
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) {
+                      final tienda = vitrina.tiendas[index];
+                      return StoreGridCard(
+                        tienda: tienda,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => TiendaScreen(slug: tienda.slug)),
+                          );
+                        },
+                      );
+                    },
+                    childCount: vitrina.tiendas.length,
+                  ),
+                ),
+              ),
 
             const SliverToBoxAdapter(child: SizedBox(height: 80)),
           ],
@@ -690,196 +447,6 @@ class _VitrinaScreenState extends State<VitrinaScreen> {
           child: Icon(icon, size: 16, color: color),
         ),
       ),
-    );
-  }
-}
-
-// ─── Carrusel de Ofertas ────────────────────────────────────────────────────
-class _CarruselOfertas extends StatelessWidget {
-  final List<Producto> ofertas;
-  const _CarruselOfertas({required this.ofertas});
-
-  @override
-  Widget build(BuildContext context) {
-    if (ofertas.isEmpty) return const SizedBox.shrink();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base, vertical: PKSpacing.sm),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: PKColors.primario,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.local_fire_department_rounded, size: 13, color: PKColors.sobrePrimario),
-                    SizedBox(width: 4),
-                    Text(
-                      'OFERTAS',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: PKColors.sobrePrimario,
-                        letterSpacing: 0.5,
-                        fontFamily: 'DMSans',
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        SizedBox(
-          height: 160,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: PKSpacing.base),
-            children: [
-              ...ofertas.take(10).map((p) {
-                return GestureDetector(
-                  onTap: () {
-                    if (p.tiendaSlug != null && p.tiendaSlug!.isNotEmpty) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => TiendaScreen(slug: p.tiendaSlug!)),
-                      );
-                    }
-                  },
-                  child: Container(
-                    width: 175,
-                    margin: const EdgeInsets.only(right: PKSpacing.md, bottom: PKSpacing.sm),
-                    decoration: BoxDecoration(
-                      color: PKColors.tarjeta,
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: PKColors.borde, width: 1.5),
-                      boxShadow: PKShadows.tarjeta,
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Imagen de oferta con badge
-                        Stack(
-                          children: [
-                            Container(
-                              height: 80,
-                              width: double.infinity,
-                              color: PKColors.neutroFondo,
-                              child: (p.primeraFotoUrl != null && p.primeraFotoUrl!.isNotEmpty)
-                                  ? Image.network(
-                                      p.primeraFotoUrl!,
-                                      fit: BoxFit.cover,
-                                      errorBuilder: (_, __, ___) => const Center(
-                                        child: Icon(Icons.fastfood_outlined, color: PKColors.secundario, size: 28),
-                                      ),
-                                    )
-                                  : const Center(
-                                      child: Icon(Icons.fastfood_outlined, color: PKColors.secundario, size: 28),
-                                    ),
-                            ),
-                            Positioned(
-                              top: 6,
-                              right: 6,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                decoration: BoxDecoration(
-                                  color: PKColors.alerta,
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                                child: Text(
-                                  '-${p.porcentajeDescuento.toStringAsFixed(0)}% OFF',
-                                  style: const TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w800,
-                                    color: PKColors.sobrePrimario,
-                                    fontFamily: 'DMSans',
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 6,
-                              left: 6,
-                              child: FavProductoButton(productoId: p.id, size: 16),
-                            ),
-                          ],
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                p.nombre,
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  color: PKColors.titulo,
-                                  fontFamily: 'DMSans',
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 2),
-                              Row(
-                                children: [
-                                  Text(
-                                    '\$${p.precioEfectivo.toStringAsFixed(2)}',
-                                    style: const TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w800,
-                                      color: PKColors.primario,
-                                      fontFamily: 'DMSans',
-                                    ),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    '\$${p.precio.toStringAsFixed(2)}',
-                                    style: const TextStyle(
-                                      fontSize: 10,
-                                      decoration: TextDecoration.lineThrough,
-                                      color: PKColors.secundario,
-                                      fontFamily: 'DMSans',
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              if (p.tiendaNombre != null)
-                                Row(
-                                  children: [
-                                    const Icon(Icons.storefront_outlined, size: 11, color: PKColors.secundario),
-                                    const SizedBox(width: 3),
-                                    Expanded(
-                                      child: Text(
-                                        '${p.tiendaNombre}',
-                                        style: const TextStyle(fontSize: 10, color: PKColors.secundario, fontFamily: 'DMSans'),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }),
-            ],
-          ),
-        ),
-        const SizedBox(height: PKSpacing.sm),
-      ],
     );
   }
 }
@@ -1076,30 +643,19 @@ class _TiendaScreenState extends State<TiendaScreen> {
                           runSpacing: 4,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            if (t.estrellasPromedio != null && t.estrellasTotal > 0)
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(Icons.star_rounded, size: 16, color: PKColors.amarilloDorado),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    '${t.estrellasPromedio!.toStringAsFixed(1)} (${t.estrellasTotal} reseñas)',
-                                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: PKColors.titulo, fontFamily: 'DMSans'),
-                                  ),
-                                ],
-                              )
-                            else
-                              const Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(Icons.star_outline_rounded, size: 15, color: PKColors.iconoInactivo),
-                                  SizedBox(width: 4),
-                                  Text(
-                                    'Nueva • Sin calificaciones',
-                                    style: TextStyle(fontSize: 12, color: PKColors.secundario, fontStyle: FontStyle.italic, fontFamily: 'DMSans'),
-                                  ),
-                                ],
-                              ),
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.star_rounded, size: 17, color: PKColors.amarilloDorado),
+                                const SizedBox(width: 4),
+                                Text(
+                                  (t.estrellasPromedio != null && t.estrellasTotal > 0)
+                                      ? '${t.estrellasPromedio!.toStringAsFixed(1)} (${t.estrellasTotal})'
+                                      : '0.0 (0)',
+                                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: PKColors.titulo, fontFamily: 'DMSans'),
+                                ),
+                              ],
+                            ),
                             Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
@@ -1505,17 +1061,15 @@ class _ProductoScreenState extends State<ProductoScreen> {
 
 class _CategorySquareTile extends StatelessWidget {
   final String label;
-  final IconData icon;
+  final String artName;
   final Color bgColor;
-  final Color iconColor;
   final bool selected;
   final VoidCallback onTap;
 
   const _CategorySquareTile({
     required this.label,
-    required this.icon,
+    required this.artName,
     required this.bgColor,
-    required this.iconColor,
     required this.selected,
     required this.onTap,
   });
@@ -1525,25 +1079,27 @@ class _CategorySquareTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 76,
+        width: 78,
         margin: const EdgeInsets.only(right: 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             AnimatedContainer(
               duration: const Duration(milliseconds: 160),
-              width: 64,
-              height: 60,
+              width: 66,
+              height: 62,
               decoration: BoxDecoration(
-                color: bgColor,
+                color: selected ? PKColors.verdePastel : bgColor,
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(
-                  color: selected ? PKColors.primario : Colors.transparent,
-                  width: 2,
+                  color: selected ? PKColors.primario : PKColors.borde,
+                  width: selected ? 2 : 1,
                 ),
                 boxShadow: PKShadows.tarjeta,
               ),
-              child: Icon(icon, size: 26, color: iconColor),
+              child: Center(
+                child: PKCategoryArt(nombre: artName, size: 42),
+              ),
             ),
             const SizedBox(height: 5),
             Text(

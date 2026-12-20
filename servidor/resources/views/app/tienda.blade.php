@@ -315,18 +315,11 @@
                 </div>
 
                 <div style="display:flex; align-items:center; gap:0.45rem; margin-top:0.4rem; flex-wrap:wrap;">
-                    @if ($tienda->estrellasPromedio())
-                        <div style="display:inline-flex; align-items:center; gap:0.3rem; background:var(--durazno-pastel); border:1px solid rgba(241,170,31,0.45); padding:2px 8px; border-radius:9999px;">
-                            <x-pk-icon name="star" size="13" filled="true" style="color:var(--amarillo-dorado);" />
-                            <strong style="font-size:0.88rem; font-weight:800; color:var(--texto-principal);">{{ number_format($tienda->estrellasPromedio(), 1) }}</strong>
-                            <span style="color:var(--texto-secundario); font-size:0.75rem; font-weight:600;">({{ $tienda->estrellasTotal() }})</span>
-                        </div>
-                    @else
-                        <span class="badge" style="background:var(--crema); color:var(--texto-secundario);">
-                            <x-pk-icon name="sparkles" size="12" />
-                            <span>Nueva • Sin calificaciones</span>
-                        </span>
-                    @endif
+                    <div style="display:inline-flex; align-items:center; gap:0.3rem; background:var(--durazno-pastel); border:1px solid rgba(241,170,31,0.45); padding:2px 8px; border-radius:9999px;">
+                        <x-pk-icon name="star" size="13" filled="true" style="color:var(--amarillo-dorado);" />
+                        <strong style="font-size:0.88rem; font-weight:800; color:var(--texto-principal);">{{ $tienda->estrellasPromedio() ? number_format($tienda->estrellasPromedio(), 1) : '0.0' }}</strong>
+                        <span style="color:var(--texto-secundario); font-size:0.75rem; font-weight:600;">({{ $tienda->estrellasTotal() ?? 0 }})</span>
+                    </div>
 
                     @if ($tienda->estaAbiertoAhora())
                         <span class="badge" style="color:var(--verde-principal); background:var(--verde-pastel);">

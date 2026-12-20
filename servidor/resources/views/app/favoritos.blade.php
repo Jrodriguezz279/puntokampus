@@ -148,7 +148,13 @@
                                 </div>
                                 <div style="min-width:0;">
                                     <h3 style="font-size:0.95rem; font-weight:700; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $tienda->nombre }}</h3>
-                                    <span style="font-size:0.75rem; color:var(--texto-secundario);">{{ $tienda->categoria1->nombre ?? 'Campus UTB' }}</span>
+                                    <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap; margin-top:0.1rem;">
+                                        <span style="display:inline-flex; align-items:center; gap:0.2rem; font-size:0.75rem; font-weight:700; color:var(--texto-principal);">
+                                            <x-pk-icon name="star" size="12" filled="true" style="color:var(--amarillo-dorado);" />
+                                            <span>{{ $tienda->estrellasPromedio() ? number_format($tienda->estrellasPromedio(), 1) . ' (' . $tienda->estrellasTotal() . ')' : '0.0 (0)' }}</span>
+                                        </span>
+                                        <span style="font-size:0.72rem; color:var(--texto-secundario);">• {{ $tienda->categoria1->nombre ?? 'Campus UTB' }}</span>
+                                    </div>
                                 </div>
                             </div>
                             <button type="button" class="pk-fav-btn is-fav" data-fav-store="{{ $tienda->id }}"
@@ -186,8 +192,8 @@
             <p style="font-size:0.84rem; color:var(--texto-secundario); margin:0.35rem 0 1rem;">
                 Toca el ícono de corazón en cualquier producto para guardarlo aquí.
             </p>
-            <a href="/app?tab=products" class="btn btn-primary" style="display:inline-flex; width:auto; padding:0 1.4rem;">
-                Explorar productos
+            <a href="/app" class="btn btn-primary" style="display:inline-flex; width:auto; padding:0 1.4rem;">
+                Explorar tiendas
             </a>
         </div>
 

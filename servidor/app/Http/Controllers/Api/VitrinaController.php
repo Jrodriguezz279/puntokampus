@@ -82,12 +82,20 @@ class VitrinaController extends Controller
             });
         }
 
-        // Búsqueda con unaccent + ILIKE
+        // Búsqueda con unaccent + ILIKE en nombre, descripción o productos activos de la tienda
         if ($request->filled('buscar')) {
             $termino = trim($request->input('buscar'));
             $query->where(function ($q) use ($termino) {
                 $q->whereRaw("unaccent(lower(nombre)) ILIKE unaccent(lower(?))", ["%{$termino}%"])
-                  ->orWhereRaw("unaccent(lower(coalesce(descripcion, ''))) ILIKE unaccent(lower(?))", ["%{$termino}%"]);
+                  ->orWhereRaw("unaccent(lower(coalesce(descripcion, ''))) ILIKE unaccent(lower(?))", ["%{$termino}%"])
+                  ->orWhereHas('productos', function ($pq) use ($termino) {
+                      $pq->whereNull('eliminado_en')
+                         ->where('disponible', true)
+                         ->where(function ($pq2) use ($termino) {
+                             $pq2->whereRaw("unaccent(lower(nombre)) ILIKE unaccent(lower(?))", ["%{$termino}%"])
+                                 ->orWhereRaw("unaccent(lower(coalesce(descripcion, ''))) ILIKE unaccent(lower(?))", ["%{$termino}%"]);
+                         });
+                  });
             });
         }
 
@@ -147,7 +155,7 @@ class VitrinaController extends Controller
             });
         }
 
-        // Búsqueda con unaccent + ILIKE
+        // Búsqueda con unaccent + ILIKE en productos
         if ($request->filled('buscar')) {
             $termino = trim($request->input('buscar'));
             $query->where(function ($q) use ($termino) {

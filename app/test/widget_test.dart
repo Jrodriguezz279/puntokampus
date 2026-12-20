@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puntokampus/main.dart';
+import 'package:puntokampus/models/tienda.dart';
 import 'package:puntokampus/theme/theme.dart';
+import 'package:puntokampus/widgets/pk_category_art.dart';
 import 'package:puntokampus/widgets/pk_components.dart';
 
 void main() {
@@ -154,6 +156,46 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
       expect(find.text('Listo'), findsOneWidget);
+    });
+
+    testWidgets('Tienda textoEstrellas muestra 0.0 (0) sin calificaciones y promedio cuando existe', (WidgetTester tester) async {
+      final tiendaNueva = Tienda(
+        id: 1,
+        usuarioId: 10,
+        nombre: 'Dulce Campus',
+        slug: 'dulce-campus',
+      );
+      expect(tiendaNueva.textoEstrellas, '0.0 (0)');
+
+      final tiendaCalificada = Tienda(
+        id: 2,
+        usuarioId: 11,
+        nombre: 'Café UTB',
+        slug: 'cafe-utb',
+        estrellasPromedio: 4.8,
+        estrellasTotal: 120,
+      );
+      expect(tiendaCalificada.textoEstrellas, '4.8 (120)');
+    });
+
+    testWidgets('PKCategoryArt renderiza ilustraciones vectoriales por categoria', (WidgetTester tester) async {
+      await tester.pumpWidget(crearTestApp(
+        const Row(
+          children: [
+            PKCategoryArt(nombre: 'todas'),
+            PKCategoryArt(nombre: 'Comida'),
+            PKCategoryArt(nombre: 'Postres y dulces'),
+            PKCategoryArt(nombre: 'Bebidas'),
+            PKCategoryArt(nombre: 'Ropa y accesorios'),
+            PKCategoryArt(nombre: 'Tecnología'),
+            PKCategoryArt(nombre: 'Útiles y papelería'),
+            PKCategoryArt(nombre: 'Servicios'),
+            PKCategoryArt(nombre: 'Otros'),
+          ],
+        ),
+      ));
+
+      expect(find.byType(PKCategoryArt), findsNWidgets(9));
     });
   });
 }
