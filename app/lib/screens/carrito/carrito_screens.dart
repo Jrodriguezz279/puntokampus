@@ -41,7 +41,7 @@ class CarritoScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: PKColors.fondo,
       appBar: AppBar(
-        title: const Text('Mi Carrito'),
+        title: const Text('Tu pedido'),
         actions: [
           IconButton(
             icon: const Icon(Icons.delete_outline, color: PKColors.error),
@@ -58,6 +58,7 @@ class CarritoScreen extends StatelessWidget {
                       onPressed: () {
                         cart.vaciar();
                         Navigator.pop(ctx);
+                        pkSnackOk(context, 'Carrito vaciado.');
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: PKColors.error,
@@ -369,6 +370,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       cart.vaciar();
 
       if (!mounted) return;
+      pkSnackOk(context, '¡Pedido #$codigo confirmado correctamente!');
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(

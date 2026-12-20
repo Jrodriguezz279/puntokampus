@@ -119,22 +119,31 @@
     <div class="orders-grid" id="misPedidosGrid">
     @forelse ($pedidos as $pedido)
         <div class="order-card" data-estado="{{ $pedido->estado }}">
-            <div class="order-header">
-                <div>
-                    <strong style="color:var(--verde-principal); font-size:0.98rem;">#{{ $pedido->codigo }}</strong>
-                    <span style="font-size:0.75rem; color:var(--texto-secundario); margin-left:0.35rem;">
-                        {{ $pedido->creado_en ? $pedido->creado_en->format('d/m/Y H:i') : '' }}
-                    </span>
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.55rem;">
+                <div style="width:46px; height:46px; border-radius:9999px; background:var(--verde-pastel); color:var(--verde-principal); display:flex; align-items:center; justify-content:center; font-weight:800; overflow:hidden; flex-shrink:0; border:1px solid rgba(22,85,54,0.12);">
+                    @if ($pedido->tienda->logo_url)
+                        <img src="{{ $pedido->tienda->logo_url }}" alt="{{ $pedido->tienda->nombre }}" style="width:100%; height:100%; object-fit:cover;">
+                    @else
+                        {{ mb_substr($pedido->tienda->nombre, 0, 1) }}
+                    @endif
                 </div>
-                @if ($pedido->estado === 'entregado')
-                    <span class="badge badge-entregado">Entregado</span>
-                @elseif ($pedido->estado === 'pendiente')
-                    <span class="badge badge-pendiente">Pendiente</span>
-                @elseif ($pedido->estado === 'vencido')
-                    <span class="badge badge-cancelado">Vencido</span>
-                @else
-                    <span class="badge badge-cancelado">{{ ucfirst($pedido->estado) }}</span>
-                @endif
+                <div style="flex:1; min-width:0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                        <strong style="font-size:0.98rem; color:var(--texto-principal); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $pedido->tienda->nombre }}</strong>
+                        @if ($pedido->estado === 'entregado')
+                            <span class="badge badge-entregado">Entregado</span>
+                        @elseif ($pedido->estado === 'pendiente')
+                            <span class="badge badge-pendiente">Pendiente</span>
+                        @elseif ($pedido->estado === 'vencido')
+                            <span class="badge badge-cancelado">Vencido</span>
+                        @else
+                            <span class="badge badge-cancelado">{{ ucfirst($pedido->estado) }}</span>
+                        @endif
+                    </div>
+                    <div style="font-size:0.76rem; color:var(--texto-secundario); margin-top:2px;">
+                        <strong style="color:var(--verde-principal);">#{{ $pedido->codigo }}</strong> • ${{ number_format($pedido->total, 2) }} • {{ $pedido->creado_en ? $pedido->creado_en->format('d/m/Y H:i') : '' }}
+                    </div>
+                </div>
             </div>
 
             @if ($pedido->paso_hora)
@@ -149,15 +158,6 @@
                     Este pedido venció porque no se confirmó la entrega.
                 </div>
             @endif
-
-            <div style="font-size:0.92rem; font-weight:700; display:flex; align-items:center; gap:0.35rem; margin-bottom:0.2rem;">
-                <x-pk-icon name="store" size="15" style="color:var(--verde-principal);" />
-                <span>{{ $pedido->tienda->nombre }}</span>
-            </div>
-            <div style="font-size:0.76rem; color:var(--texto-secundario); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.3rem;">
-                <x-pk-icon name="calendar" size="13" />
-                <span>Realizado el {{ $pedido->creado_en ? $pedido->creado_en->format('d/m/Y H:i') : '' }}</span>
-            </div>
 
             @if ($pedido->estado === 'pendiente' && !empty($pedido->codigo_entrega_descifrado))
                 <div style="background:var(--verde-pastel); border:1px solid rgba(22,85,54,0.22); border-radius:14px; padding:0.75rem; margin:0.6rem 0; text-align:center;">

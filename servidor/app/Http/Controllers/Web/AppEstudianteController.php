@@ -304,7 +304,7 @@ class AppEstudianteController extends Controller
             'registro_correo' => $correo,
         ]);
 
-        return redirect('/app/registro/verificar');
+        return redirect('/app/registro/verificar')->with('mensaje', "Código de 6 dígitos enviado correctamente a {$correo}.");
     }
 
     /**
@@ -397,7 +397,7 @@ class AppEstudianteController extends Controller
             'recuperar_correo' => $correo,
         ]);
 
-        return redirect('/app/olvide-contrasena/recuperar');
+        return redirect('/app/olvide-contrasena/recuperar')->with('mensaje', "Código de recuperación enviado correctamente a {$correo}.");
     }
 
     /**
@@ -475,7 +475,7 @@ class AppEstudianteController extends Controller
             'login_correo' => $correo,
         ]);
 
-        return redirect('/app/login/verificar');
+        return redirect('/app/login/verificar')->with('mensaje', "Código de 6 dígitos enviado correctamente a {$correo}.");
     }
 
     /**

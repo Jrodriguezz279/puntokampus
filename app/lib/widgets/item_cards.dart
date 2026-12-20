@@ -453,7 +453,13 @@ class FavTiendaButton extends StatelessWidget {
     return Tooltip(
       message: isFav ? 'Quitar de favoritos' : 'Agregar a favoritos',
       child: InkWell(
-        onTap: () => favs.toggleTienda(tiendaId),
+        onTap: () async {
+          final agregado = !isFav;
+          await favs.toggleTienda(tiendaId);
+          if (context.mounted && agregado) {
+            pkSnackOk(context, 'Tienda guardada en Favoritos');
+          }
+        },
         borderRadius: BorderRadius.circular(20),
         child: Padding(
           padding: const EdgeInsets.all(4),
@@ -484,7 +490,13 @@ class FavProductoButton extends StatelessWidget {
     return Tooltip(
       message: isFav ? 'Quitar de favoritos' : 'Agregar a favoritos',
       child: InkWell(
-        onTap: () => favs.toggleProducto(productoId),
+        onTap: () async {
+          final agregado = !isFav;
+          await favs.toggleProducto(productoId);
+          if (context.mounted && agregado) {
+            pkSnackOk(context, 'Producto guardado en Favoritos');
+          }
+        },
         borderRadius: BorderRadius.circular(20),
         child: Padding(
           padding: const EdgeInsets.all(4),
@@ -698,6 +710,377 @@ class ProductGridCard extends StatelessWidget {
                             ),
                           ),
                         ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Tarjeta compacta de tienda en cuadrícula 2 columnas (diseño mockup Stitch)
+class StoreGridCard extends StatelessWidget {
+  final Tienda tienda;
+  final VoidCallback onTap;
+
+  const StoreGridCard({
+    super.key,
+    required this.tienda,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final fotoUrl = (tienda.portadaUrl != null && tienda.portadaUrl!.isNotEmpty)
+        ? tienda.portadaUrl
+        : tienda.logoUrl;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: PKColors.tarjeta,
+        borderRadius: PKRadii.tarjetaAll,
+        border: Border.all(color: PKColors.borde),
+        boxShadow: PKShadows.tarjeta,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Foto superior + corazon flotante + estado
+              Stack(
+                children: [
+                  Container(
+                    height: 102,
+                    width: double.infinity,
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [PKColors.verdePastel, Color(0xFFDFEAD4)],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                    child: (fotoUrl != null && fotoUrl.isNotEmpty)
+                        ? Image.network(
+                            fotoUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => _initialAvatar(),
+                          )
+                        : _initialAvatar(),
+                  ),
+                  Positioned(
+                    top: 7,
+                    right: 7,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.94),
+                        shape: BoxShape.circle,
+                        boxShadow: const [BoxShadow(color: Color(0x18000000), blurRadius: 6, offset: Offset(0, 2))],
+                      ),
+                      child: FavTiendaButton(tiendaId: tienda.id, size: 17),
+                    ),
+                  ),
+                  Positioned(
+                    top: 7,
+                    left: 7,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: tienda.puedeRecibirPedidos
+                            ? (tienda.estaAbierto ? PKColors.verdePastel : Colors.white.withOpacity(0.92))
+                            : PKColors.avisoFondo,
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        !tienda.puedeRecibirPedidos
+                            ? 'Pausada'
+                            : (tienda.estaAbierto ? 'Abierto' : 'Cerrado'),
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: !tienda.puedeRecibirPedidos
+                              ? PKColors.avisoTextoOscuro
+                              : (tienda.estaAbierto ? PKColors.primario : PKColors.secundario),
+                          fontFamily: 'DMSans',
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            tienda.nombre,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w800,
+                              color: PKColors.titulo,
+                              fontFamily: 'DMSans',
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 3),
+                          Row(
+                            children: [
+                              Icon(
+                                (tienda.estrellasPromedio != null && tienda.estrellasTotal > 0)
+                                    ? Icons.star_rounded
+                                    : Icons.auto_awesome_rounded,
+                                size: 14,
+                                color: (tienda.estrellasPromedio != null && tienda.estrellasTotal > 0)
+                                    ? PKColors.amarilloDorado
+                                    : PKColors.secundario,
+                              ),
+                              const SizedBox(width: 3),
+                              Expanded(
+                                child: Text(
+                                  (tienda.estrellasPromedio != null && tienda.estrellasTotal > 0)
+                                      ? '${tienda.estrellasPromedio!.toStringAsFixed(1)} (${tienda.estrellasTotal})'
+                                      : (tienda.categoria1?.nombre ?? 'Nueva'),
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
+                                    color: PKColors.secundario,
+                                    fontFamily: 'DMSans',
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 32,
+                        child: ElevatedButton(
+                          onPressed: onTap,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: PKColors.primario,
+                            foregroundColor: PKColors.sobrePrimario,
+                            elevation: 0,
+                            padding: EdgeInsets.zero,
+                            shape: const StadiumBorder(),
+                          ),
+                          child: const Text(
+                            'Entrar',
+                            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, fontFamily: 'DMSans'),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _initialAvatar() {
+    return Center(
+      child: Container(
+        width: 48,
+        height: 48,
+        decoration: BoxDecoration(
+          color: PKColors.tarjeta,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: PKShadows.tarjeta,
+        ),
+        child: Center(
+          child: Text(
+            tienda.nombre.isNotEmpty ? tienda.nombre[0].toUpperCase() : 'T',
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w800,
+              color: PKColors.primario,
+              fontFamily: 'DMSans',
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Tarjeta de producto en cuadrícula dentro de TiendaScreen con botón pill "Agregar"
+class ProductCatalogGridCard extends StatelessWidget {
+  final Producto producto;
+  final VoidCallback onTap;
+  final VoidCallback onAddToCart;
+
+  const ProductCatalogGridCard({
+    super.key,
+    required this.producto,
+    required this.onTap,
+    required this.onAddToCart,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: PKColors.tarjeta,
+        borderRadius: PKRadii.tarjetaAll,
+        border: Border.all(color: PKColors.borde),
+        boxShadow: PKShadows.tarjeta,
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  Container(
+                    height: 108,
+                    width: double.infinity,
+                    color: PKColors.neutroFondo,
+                    child: (producto.primeraFotoUrl != null && producto.primeraFotoUrl!.isNotEmpty)
+                        ? Image.network(
+                            producto.primeraFotoUrl!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => const Center(
+                              child: Icon(Icons.fastfood_outlined, color: PKColors.secundario, size: 28),
+                            ),
+                          )
+                        : const Center(
+                            child: Icon(Icons.fastfood_outlined, color: PKColors.secundario, size: 28),
+                          ),
+                  ),
+                  Positioned(
+                    top: 7,
+                    right: 7,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.94),
+                        shape: BoxShape.circle,
+                        boxShadow: const [BoxShadow(color: Color(0x18000000), blurRadius: 6, offset: Offset(0, 2))],
+                      ),
+                      child: FavProductoButton(productoId: producto.id, size: 17),
+                    ),
+                  ),
+                  if (producto.tieneDescuento)
+                    Positioned(
+                      top: 7,
+                      left: 7,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: PKColors.alerta,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          '-${producto.porcentajeDescuento.toStringAsFixed(0)}%',
+                          style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: Colors.white, fontFamily: 'DMSans'),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            producto.nombre,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: PKColors.titulo,
+                              fontFamily: 'DMSans',
+                              height: 1.2,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: 3),
+                          Row(
+                            children: [
+                              Text(
+                                '\$${producto.precioEfectivo.toStringAsFixed(2)}',
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color: PKColors.primario,
+                                  fontFamily: 'DMSans',
+                                ),
+                              ),
+                              if (producto.tieneDescuento) ...[
+                                const SizedBox(width: 4),
+                                Text(
+                                  '\$${producto.precio.toStringAsFixed(2)}',
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                    decoration: TextDecoration.lineThrough,
+                                    color: PKColors.secundario,
+                                    fontFamily: 'DMSans',
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 32,
+                        child: producto.disponible
+                            ? ElevatedButton(
+                                onPressed: onAddToCart,
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: PKColors.primario,
+                                  foregroundColor: PKColors.sobrePrimario,
+                                  elevation: 0,
+                                  padding: EdgeInsets.zero,
+                                  shape: const StadiumBorder(),
+                                ),
+                                child: const Text(
+                                  'Agregar',
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, fontFamily: 'DMSans'),
+                                ),
+                              )
+                            : Container(
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: PKColors.neutroFondo,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: const Text(
+                                  'Agotado',
+                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: PKColors.secundario, fontFamily: 'DMSans'),
+                                ),
+                              ),
                       ),
                     ],
                   ),

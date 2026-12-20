@@ -451,11 +451,6 @@
                                 <span class="badge" style="background:var(--alerta); color:white; font-size:0.72rem; font-weight:700; position:absolute; top:10px; left:10px;">
                                     -{{ $producto->descuento_porcentaje ?: $producto->porcentaje_descuento }}% OFF
                                 </span>
-                                <span class="product-price-badge" style="background:var(--alerta);">
-                                    ${{ number_format($producto->precio_efectivo, 2) }}
-                                </span>
-                            @else
-                                <span class="product-price-badge">${{ number_format($producto->precio, 2) }}</span>
                             @endif
                         </div>
                         <div class="product-details">
@@ -495,26 +490,25 @@
                                             ];
                                         @endphp
                                         <button type="button"
-                                                class="btn btn-secondary"
-                                                style="height:34px; padding:0 0.65rem; font-size:0.78rem; width:auto;"
+                                                class="btn btn-primary"
+                                                style="height:34px; padding:0 0.85rem; font-size:0.78rem; border-radius:9999px; width:auto;"
                                                 title="Agregar al carrito"
                                                 data-cart-item="{{ json_encode($tiendaCartItem) }}"
                                                 onclick="PKStore.addFromEl(this)">
                                             <x-pk-icon name="plus" size="14" />
-                                            <span>Carrito</span>
+                                            <span>Agregar</span>
                                         </button>
                                         @auth
                                             <button type="button"
-                                                    class="btn btn-primary"
-                                                    style="height:34px; padding:0 0.85rem; font-size:0.8rem; width:auto;"
+                                                    class="btn btn-secondary"
+                                                    style="height:34px; padding:0 0.75rem; font-size:0.78rem; border-radius:9999px; width:auto;"
                                                     onclick="abrirPedido({{ $producto->id }}, '{{ addslashes($producto->nombre) }}', {{ $producto->precio_efectivo }}, {{ $producto->tiene_descuento ? 'true' : 'false' }}, {{ $producto->precio }})">
-                                                <x-pk-icon name="cart" size="14" />
                                                 <span>Pedir</span>
                                             </button>
                                         @else
-                                            <a href="/app/carrito" class="btn btn-primary"
-                                               style="height:34px; padding:0 0.8rem; font-size:0.8rem; width:auto;">
-                                                <span>Ir al carrito</span>
+                                            <a href="/app/carrito" class="btn btn-secondary"
+                                               style="height:34px; padding:0 0.75rem; font-size:0.78rem; border-radius:9999px; width:auto;">
+                                                <span>Carrito</span>
                                             </a>
                                         @endauth
                                     </div>

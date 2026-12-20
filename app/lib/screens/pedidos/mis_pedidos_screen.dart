@@ -136,6 +136,8 @@ class _MisPedidosScreenState extends State<MisPedidosScreen> with RouteAware {
 
     try {
       await PedidoService.cancelarPedidoComprador(p.codigo);
+      if (!mounted) return;
+      pkSnackOk(context, 'Pedido #${p.codigo} cancelado correctamente.');
       _cargar(intentos: 0);
     } catch (e) {
       if (!mounted) return;

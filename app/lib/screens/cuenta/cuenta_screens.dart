@@ -47,80 +47,77 @@ class CuentaScreen extends StatelessWidget {
         padding: const EdgeInsets.all(PKSpacing.base),
         child: Column(
           children: [
-            // Tarjeta de Perfil
+            // Tarjeta de Perfil centrada (estilo mockup)
             PKTarjeta(
-              child: Row(
+              padding: const EdgeInsets.symmetric(horizontal: PKSpacing.lg, vertical: PKSpacing.xl),
+              child: Column(
                 children: [
                   Container(
-                    width: 60,
-                    height: 60,
+                    width: 78,
+                    height: 78,
                     decoration: const BoxDecoration(
-                      color: PKColors.primarioSuave,
+                      color: PKColors.lilaPastel,
                       shape: BoxShape.circle,
                     ),
-                    child: Center(
-                      child: Text(
-                        u.nombres?.isNotEmpty == true ? u.nombres![0].toUpperCase() : 'U',
-                        style: const TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: PKColors.primario,
-                          fontFamily: 'DMSans',
-                        ),
-                      ),
-                    ),
+                    child: const Icon(Icons.person_rounded, size: 42, color: PKColors.primario),
                   ),
-                  const SizedBox(width: PKSpacing.base),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  const SizedBox(height: PKSpacing.md),
+                  Text(
+                    u.nombres ?? 'Estudiante UTB',
+                    style: PKTextStyles.tituloTarjeta.copyWith(fontSize: 18),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: PKColors.fondo,
+                      borderRadius: BorderRadius.circular(999),
+                      border: Border.all(color: PKColors.borde),
+                    ),
+                    child: Text(u.correo, style: PKTextStyles.etiqueta),
+                  ),
+                  if (u.carrera != null) ...[
+                    const SizedBox(height: 8),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(u.nombres ?? 'Estudiante UTB', style: PKTextStyles.tituloTarjeta),
-                        const SizedBox(height: 2),
-                        Text(u.correo, style: PKTextStyles.etiqueta),
-                        if (u.carrera != null) ...[
-                          const SizedBox(height: 2),
-                          Row(
-                            children: [
-                              const Icon(Icons.school_outlined, size: 14, color: PKColors.secundario),
-                              const SizedBox(width: 4),
-                              Flexible(child: Text('${u.carrera}', style: PKTextStyles.etiqueta, overflow: TextOverflow.ellipsis)),
-                            ],
-                          ),
-                        ],
-                        const SizedBox(height: PKSpacing.xs),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: PKColors.fondo,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: PKColors.borde),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.star_rounded,
-                                size: 14,
-                                color: (u.estrellasPromedio != null && u.estrellasTotal > 0)
-                                    ? PKColors.amarilloDorado
-                                    : PKColors.secundario,
-                              ),
-                              const SizedBox(width: 4),
-                              Flexible(
-                                child: Text(
-                                  (u.estrellasPromedio != null && u.estrellasTotal > 0)
-                                      ? '${u.estrellasPromedio!.toStringAsFixed(1)} (${u.estrellasTotal} calificaciones)'
-                                      : 'Todavía no tienes calificaciones',
-                                  style: PKTextStyles.etiqueta.copyWith(
-                                    color: (u.estrellasPromedio != null && u.estrellasTotal > 0)
-                                        ? PKColors.alerta
-                                        : PKColors.secundario,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
+                        const Icon(Icons.school_outlined, size: 14, color: PKColors.secundario),
+                        const SizedBox(width: 4),
+                        Flexible(child: Text('${u.carrera}', style: PKTextStyles.etiqueta, overflow: TextOverflow.ellipsis)),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: PKSpacing.sm),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: PKColors.duraznoPastel,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.star_rounded,
+                          size: 14,
+                          color: (u.estrellasPromedio != null && u.estrellasTotal > 0)
+                              ? PKColors.amarilloDorado
+                              : PKColors.secundario,
+                        ),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(
+                            (u.estrellasPromedio != null && u.estrellasTotal > 0)
+                                ? '${u.estrellasPromedio!.toStringAsFixed(1)} (${u.estrellasTotal} calificaciones)'
+                                : 'Todavía no tienes calificaciones',
+                            style: PKTextStyles.etiqueta.copyWith(
+                              color: (u.estrellasPromedio != null && u.estrellasTotal > 0)
+                                  ? PKColors.alerta
+                                  : PKColors.secundario,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],
@@ -132,7 +129,7 @@ class CuentaScreen extends StatelessWidget {
 
             const SizedBox(height: PKSpacing.base),
 
-            // Opciones de Configuración
+            // Opciones agrupadas
             PKTarjeta(
               padding: EdgeInsets.zero,
               child: Column(
@@ -140,8 +137,15 @@ class CuentaScreen extends StatelessWidget {
                   SwitchListTile(
                     title: Text('Mostrar mi WhatsApp en mi tienda', style: PKTextStyles.cuerpo.copyWith(fontSize: 15)),
                     value: u.mostrarWhatsapp,
-                    onChanged: (val) {
-                      auth.actualizarPerfil(mostrarWhatsapp: val);
+                    activeColor: PKColors.primario,
+                    onChanged: (val) async {
+                      final ok = await auth.actualizarPerfil(mostrarWhatsapp: val);
+                      if (!context.mounted) return;
+                      if (ok) {
+                        pkSnackOk(context, 'Preferencia actualizada correctamente.');
+                      } else {
+                        pkSnackError(context, auth.error ?? 'No se pudo actualizar.');
+                      }
                     },
                   ),
                   const Divider(height: 1),
@@ -155,16 +159,19 @@ class CuentaScreen extends StatelessWidget {
                   ),
                   const Divider(height: 1),
                   ListTile(
-                    leading: const Icon(Icons.exit_to_app, color: PKColors.error),
+                    leading: const Icon(Icons.delete_outline_rounded, color: PKColors.error),
                     title: Text(
-                      'Cerrar Sesión',
+                      'Eliminar cuenta',
                       style: PKTextStyles.cuerpo.copyWith(
                         color: PKColors.error,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                         fontSize: 15,
                       ),
                     ),
-                    onTap: () => auth.salir(),
+                    trailing: const Icon(Icons.chevron_right, color: PKColors.secundario),
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => const BorrarCuentaScreen()));
+                    },
                   ),
                 ],
               ),
@@ -172,23 +179,23 @@ class CuentaScreen extends StatelessWidget {
 
             const SizedBox(height: PKSpacing.base),
 
-            // Zona Peligrosa (Borrar Cuenta)
-            PKTarjeta(
-              padding: EdgeInsets.zero,
-              child: ListTile(
-                leading: const Icon(Icons.delete_forever, color: PKColors.error),
-                title: Text(
-                  'Borrar mi cuenta',
-                  style: PKTextStyles.cuerpo.copyWith(
-                    color: PKColors.error,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
-                  ),
-                ),
-                subtitle: Text('Elimina definitivamente tu cuenta, tienda y productos.', style: PKTextStyles.etiqueta),
-                onTap: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const BorrarCuentaScreen()));
+            SizedBox(
+              width: double.infinity,
+              height: 46,
+              child: ElevatedButton.icon(
+                onPressed: () async {
+                  await auth.salir();
+                  if (!context.mounted) return;
+                  pkSnackOk(context, 'Sesión cerrada correctamente.');
                 },
+                icon: const Icon(Icons.exit_to_app_rounded, size: 18),
+                label: const Text('Cerrar sesión', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15, fontFamily: 'DMSans')),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: PKColors.verdePastel,
+                  foregroundColor: PKColors.titulo,
+                  elevation: 0,
+                  shape: const StadiumBorder(),
+                ),
               ),
             ),
           ],
@@ -276,6 +283,7 @@ class _BorrarCuentaScreenState extends State<BorrarCuentaScreen> {
     try {
       await AuthService.borrarCuenta(_codigoController.text.trim());
       if (!mounted) return;
+      pkSnackOk(context, 'Tu cuenta fue eliminada correctamente.');
       Navigator.popUntil(context, (route) => route.isFirst);
     } catch (e) {
       setState(() => _procesando = false);

@@ -95,9 +95,9 @@
         align-items: center;
         background: var(--blanco);
         border: 1.5px solid var(--borde);
-        border-radius: 14px;
+        border-radius: 9999px;
         height: 44px;
-        box-shadow: 0 2px 10px rgba(25, 41, 29, 0.05);
+        box-shadow: 0 4px 14px rgba(25, 41, 29, 0.06);
         transition: border-color 0.16s, box-shadow 0.16s;
     }
 
@@ -155,44 +155,66 @@
 
     .pk-categories-scroll {
         display: flex;
-        align-items: center;
-        gap: 0.45rem;
+        align-items: flex-start;
+        gap: 0.7rem;
         overflow-x: auto;
-        padding: 0.15rem 0;
+        padding: 0.2rem 0.15rem 0.35rem;
         scrollbar-width: none;
         flex: 1;
         min-width: 0;
     }
     .pk-categories-scroll::-webkit-scrollbar { display: none; }
 
-    .pk-cat-chip {
+    .pk-cat-tile {
         flex-shrink: 0;
-        height: 34px;
-        padding: 0 0.85rem;
-        border-radius: var(--radius-pill);
-        border: 1px solid rgba(25, 41, 29, 0.08);
-        font-size: 0.78rem;
-        font-weight: 600;
-        display: inline-flex;
+        display: flex;
+        flex-direction: column;
         align-items: center;
         gap: 0.35rem;
         text-decoration: none;
         color: var(--texto-principal);
-        background: var(--blanco);
-        box-shadow: 0 1px 4px rgba(25, 41, 29, 0.04);
-        transition: all 0.15s ease;
-        white-space: nowrap;
+        width: 76px;
+        transition: transform 0.16s ease;
     }
-    .pk-cat-chip.pastel-0 { background: var(--verde-pastel); }
-    .pk-cat-chip.pastel-1 { background: var(--durazno-pastel); }
-    .pk-cat-chip.pastel-2 { background: var(--azul-pastel); }
-    .pk-cat-chip.pastel-3 { background: var(--lila-pastel); }
-    .pk-cat-chip:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
-    .pk-cat-chip.active {
+    .pk-cat-tile:hover { transform: translateY(-2px); }
+
+    .pk-cat-box {
+        width: 66px;
+        height: 62px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--blanco);
+        border: 1.5px solid rgba(25, 41, 29, 0.07);
+        box-shadow: 0 3px 10px -2px rgba(25, 41, 29, 0.07);
+        color: var(--verde-principal);
+        transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+    }
+    .pk-cat-tile.pastel-0 .pk-cat-box { background: var(--durazno-pastel); color: #9C4207; }
+    .pk-cat-tile.pastel-1 .pk-cat-box { background: var(--verde-pastel); color: var(--verde-principal); }
+    .pk-cat-tile.pastel-2 .pk-cat-box { background: var(--azul-pastel); color: #1E4E8C; }
+    .pk-cat-tile.pastel-3 .pk-cat-box { background: var(--lila-pastel); color: #6B3FA0; }
+    .pk-cat-tile.active .pk-cat-box {
         background: linear-gradient(135deg, var(--verde-principal), var(--verde-secundario));
         color: var(--blanco);
-        border-color: transparent;
-        box-shadow: 0 4px 12px -2px rgba(22, 85, 54, 0.32);
+        border-color: var(--verde-principal);
+        box-shadow: 0 6px 14px -3px rgba(22, 85, 54, 0.36);
+    }
+
+    .pk-cat-label {
+        font-size: 0.74rem;
+        font-weight: 600;
+        text-align: center;
+        line-height: 1.15;
+        max-width: 76px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .pk-cat-tile.active .pk-cat-label {
+        color: var(--verde-principal);
+        font-weight: 800;
     }
 
     .pk-segmented {
@@ -353,37 +375,54 @@
     .pk-store-card {
         background: var(--blanco);
         border: 1px solid rgba(25, 41, 29, 0.08);
-        border-radius: var(--radius);
-        padding: 0.95rem 1.05rem;
+        border-radius: 22px;
+        overflow: hidden;
         box-shadow: var(--shadow);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 0.7rem;
         transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .pk-store-card:hover {
         transform: translateY(-3px);
-        box-shadow: var(--shadow-md);
+        box-shadow: var(--shadow-lg);
         border-color: rgba(22, 85, 54, 0.28);
     }
 
-    .pk-store-avatar {
-        width: 44px;
-        height: 44px;
-        border-radius: 13px;
-        background: var(--verde-pastel);
+    .pk-store-cover {
+        position: relative;
+        height: 122px;
+        background: linear-gradient(135deg, var(--verde-pastel) 0%, #DFEAD4 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+    .pk-store-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pk-store-body {
+        padding: 0.85rem 1rem 0.95rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        flex: 1;
+        justify-content: space-between;
+    }
+
+    .pk-store-avatar-fallback {
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+        background: var(--blanco);
         color: var(--verde-principal);
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 800;
-        font-size: 1.05rem;
-        overflow: hidden;
-        flex-shrink: 0;
+        font-size: 1.4rem;
+        box-shadow: var(--shadow);
         border: 1px solid rgba(22, 85, 54, 0.12);
     }
-    .pk-store-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
     .pk-store-footer {
         padding-top: 0.6rem;
@@ -513,18 +552,37 @@
         </div>
     </section>
 
-    <!-- 2. Categorías pastel + Selector Tiendas / Productos -->
-    <section class="pk-controls-bar">
-        <div class="pk-categories-scroll">
+    <!-- 2. Categorías pastel intuitivas + Selector Tiendas / Productos -->
+    <section class="pk-controls-bar" style="align-items:center;">
+        <div class="pk-categories-scroll" aria-label="Categorías de la vitrina">
             <a href="/app{{ $busqueda ? '?q='.$busqueda : '' }}"
-               class="pk-cat-chip {{ !$categoriaId ? 'active' : '' }}">
-                <x-pk-icon name="grid" size="14" />
-                <span>Todas</span>
+               class="pk-cat-tile {{ !$categoriaId ? 'active' : '' }}">
+                <div class="pk-cat-box">
+                    <x-pk-icon name="grid" size="24" />
+                </div>
+                <span class="pk-cat-label">Todas</span>
             </a>
+            @php
+                $catIcons = ['tag', 'sparkles', 'graduation', 'package', 'store', 'flame'];
+            @endphp
             @foreach ($categorias as $idx => $cat)
+                @php
+                    $lowerName = mb_strtolower($cat->nombre);
+                    $iconName = str_contains($lowerName, 'tutor') || str_contains($lowerName, 'clase')
+                        ? 'graduation'
+                        : (str_contains($lowerName, 'postre') || str_contains($lowerName, 'dulce')
+                            ? 'sparkles'
+                            : (str_contains($lowerName, 'comida') || str_contains($lowerName, 'snack')
+                                ? 'flame'
+                                : $catIcons[$idx % count($catIcons)]));
+                @endphp
                 <a href="/app?categoria={{ $cat->id }}{{ $busqueda ? '&q='.$busqueda : '' }}"
-                   class="pk-cat-chip pastel-{{ $idx % 4 }} {{ $categoriaId == $cat->id ? 'active' : '' }}">
-                    <span>{{ $cat->nombre }}</span>
+                   class="pk-cat-tile pastel-{{ $idx % 4 }} {{ $categoriaId == $cat->id ? 'active' : '' }}"
+                   title="{{ $cat->nombre }}">
+                    <div class="pk-cat-box">
+                        <x-pk-icon :name="$iconName" size="24" />
+                    </div>
+                    <span class="pk-cat-label">{{ $cat->nombre }}</span>
                 </a>
             @endforeach
         </div>
@@ -676,81 +734,62 @@
         <div class="pk-stores-grid">
             @forelse ($tiendas as $tienda)
                 <article class="pk-store-card">
-                    <div>
-                        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.65rem;">
-                            <div style="display:flex; align-items:center; gap:0.65rem; min-width:0;">
-                                <div class="pk-store-avatar">
-                                    @if ($tienda->logo_url)
-                                        <img src="{{ $tienda->logo_url }}" alt="{{ $tienda->nombre }}"
-                                             onerror="this.onerror=null;this.parentElement.innerText='{{ mb_substr($tienda->nombre, 0, 1) }}';">
-                                    @else
-                                        {{ mb_substr($tienda->nombre, 0, 1) }}
-                                    @endif
-                                </div>
-                                <div style="min-width:0;">
-                                    <h3 style="font-size:0.95rem; font-weight:700; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $tienda->nombre }}</h3>
-                                    <div style="display:inline-flex; align-items:center; gap:0.3rem; font-size:0.74rem; color:var(--texto-secundario); margin-top:2px;">
-                                        <x-pk-icon name="tag" size="12" />
-                                        <span>{{ $tienda->categoria1->nombre }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div style="display:flex; align-items:center; gap:0.35rem; flex-shrink:0;">
+                    <div class="pk-store-cover">
+                        @if ($tienda->portada_url)
+                            <img src="{{ $tienda->portada_url }}" alt="{{ $tienda->nombre }}" loading="lazy">
+                        @elseif ($tienda->logo_url)
+                            <img src="{{ $tienda->logo_url }}" alt="{{ $tienda->nombre }}" loading="lazy"
+                                 onerror="this.onerror=null;this.outerHTML='<div class=\'pk-store-avatar-fallback\'>{{ mb_substr($tienda->nombre, 0, 1) }}</div>';">
+                        @else
+                            <div class="pk-store-avatar-fallback">{{ mb_substr($tienda->nombre, 0, 1) }}</div>
+                        @endif
+                        <div class="pk-badge-top" style="right:8px; justify-content:space-between; align-items:flex-start;">
+                            <div style="display:flex; gap:4px; flex-wrap:wrap;">
                                 <span class="pk-pill {{ $tienda->estaAbiertoAhora() ? 'pk-pill-open' : 'pk-pill-closed' }}">
                                     {{ $tienda->estaAbiertoAhora() ? 'Abierto' : ($tienda->recibiendo_pedidos ? 'Cerrado' : 'Pausada') }}
                                 </span>
-                                <button type="button" class="pk-fav-btn" data-fav-store="{{ $tienda->id }}"
-                                        onclick="PKStore.toggleFavStore({{ $tienda->id }})"
-                                        aria-label="Guardar tienda {{ $tienda->nombre }} en favoritos" title="Favorito">
-                                    <x-pk-icon name="heart" size="15" />
-                                </button>
+                                @if ($tienda->plan === 'premium')
+                                    <span class="badge badge-saco10">
+                                        <x-pk-icon name="star" size="11" filled="true" />
+                                        <span>Sacó 10</span>
+                                    </span>
+                                @endif
                             </div>
+                            <button type="button" class="pk-fav-btn" data-fav-store="{{ $tienda->id }}"
+                                    onclick="PKStore.toggleFavStore({{ $tienda->id }})"
+                                    aria-label="Guardar tienda {{ $tienda->nombre }} en favoritos" title="Favorito">
+                                <x-pk-icon name="heart" size="15" />
+                            </button>
                         </div>
-
-                        <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-top:0.55rem;">
-                            @if ($tienda->plan === 'premium')
-                                <span class="badge badge-saco10">
-                                    <x-pk-icon name="star" size="11" filled="true" />
-                                    <span>Sacó 10</span>
-                                </span>
-                            @else
-                                <span class="badge badge-matriculado">Matriculado</span>
-                            @endif
-
-                            @if ($tienda->estrellasPromedio())
-                                <span class="pk-pill pk-pill-rating">
-                                    <x-pk-icon name="star" size="11" filled="true" style="color:var(--amarillo-dorado);" />
-                                    <span>{{ number_format($tienda->estrellasPromedio(), 1) }} ({{ $tienda->estrellasTotal() }})</span>
-                                </span>
-                            @else
-                                <span class="pk-pill" style="background:var(--crema); color:var(--texto-secundario);">
-                                    <x-pk-icon name="sparkles" size="11" />
-                                    <span>Nueva</span>
-                                </span>
-                            @endif
-
-                            @if ($tienda->productos->where('descuento_activo', true)->count() > 0)
-                                <span class="pk-pill pk-pill-offer">
-                                    <x-pk-icon name="flame" size="11" />
-                                    <span>Ofertas</span>
-                                </span>
-                            @endif
-                        </div>
-
-                        <p style="font-size:0.8rem; color:var(--texto-secundario); margin:0.5rem 0 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
-                            {{ $tienda->descripcion ?: 'Emprendimiento verificado de la comunidad estudiantil UTB.' }}
-                        </p>
                     </div>
 
-                    <div class="pk-store-footer">
-                        <span style="display:inline-flex; align-items:center; gap:0.25rem; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-                            <x-pk-icon name="map-pin" size="13" style="color:var(--verde-principal);" />
-                            <span>{{ $tienda->puntoEntrega->nombre ?? 'Campus UTB' }}</span>
-                        </span>
+                    <div class="pk-store-body">
+                        <div>
+                            <h3 style="font-size:0.98rem; font-weight:800; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--texto-principal);">{{ $tienda->nombre }}</h3>
+                            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; margin-top:0.28rem;">
+                                @if ($tienda->estrellasPromedio())
+                                    <span style="display:inline-flex; align-items:center; gap:0.22rem; font-size:0.78rem; font-weight:700; color:var(--texto-principal);">
+                                        <x-pk-icon name="star" size="13" filled="true" style="color:var(--amarillo-dorado);" />
+                                        <span>{{ number_format($tienda->estrellasPromedio(), 1) }} ({{ $tienda->estrellasTotal() }})</span>
+                                    </span>
+                                @else
+                                    <span style="font-size:0.75rem; color:var(--texto-secundario); display:inline-flex; align-items:center; gap:0.2rem;">
+                                        <x-pk-icon name="sparkles" size="12" />
+                                        <span>Nueva</span>
+                                    </span>
+                                @endif
+                                <span style="color:var(--borde);">•</span>
+                                <span style="font-size:0.74rem; color:var(--texto-secundario); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ $tienda->categoria1->nombre }}</span>
+                            </div>
 
-                        <a href="/app/tienda/{{ $tienda->slug }}" class="btn btn-primary" style="width:auto; height:32px; padding:0 0.8rem; font-size:0.78rem; border-radius:10px;">
+                            <p style="font-size:0.78rem; color:var(--texto-secundario); margin:0.4rem 0 0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                                {{ $tienda->descripcion ?: ($tienda->puntoEntrega->nombre ?? 'Campus UTB') }}
+                            </p>
+                        </div>
+
+                        <a href="/app/tienda/{{ $tienda->slug }}" class="btn btn-primary" style="width:100%; height:36px; font-size:0.84rem; border-radius:9999px; font-weight:700;">
                             <span>Entrar</span>
-                            <x-pk-icon name="arrow-right" size="13" />
+                            <x-pk-icon name="arrow-right" size="14" />
                         </a>
                     </div>
                 </article>

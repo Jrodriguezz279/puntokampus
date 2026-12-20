@@ -397,16 +397,62 @@
         .alert-flash {
             display: flex;
             align-items: center;
-            gap: 0.55rem;
-            background: var(--verde-pastel);
-            border: 1px solid rgba(22, 85, 54, 0.2);
-            color: var(--verde-oscuro);
-            padding: 0.7rem 1rem;
-            border-radius: var(--radius-md);
+            gap: 0.65rem;
+            background: #E3EBD9;
+            border: 1.5px solid rgba(22, 85, 54, 0.35);
+            border-left: 4px solid var(--verde-principal);
+            color: var(--verde-principal);
+            padding: 0.78rem 1.05rem;
+            border-radius: 14px;
             margin-bottom: 0.9rem;
             font-size: 0.88rem;
+            font-weight: 700;
+            box-shadow: 0 6px 16px -4px rgba(22, 85, 54, 0.16);
+        }
+
+        .pk-toast-region {
+            position: fixed;
+            bottom: 82px;
+            right: 1.25rem;
+            z-index: 260;
+            pointer-events: none;
+        }
+
+        .pk-toast-popover {
+            pointer-events: auto;
+            position: fixed;
+            inset: auto 1.25rem 82px auto;
+            margin: 0;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-secundario) 100%);
+            color: var(--blanco);
+            padding: 0.78rem 1rem;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(22, 85, 54, 0.32);
+            display: none;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.85rem;
             font-weight: 600;
-            box-shadow: var(--shadow);
+            max-width: min(370px, calc(100vw - 2rem));
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s;
+            transition-behavior: allow-discrete;
+        }
+
+        .pk-toast-popover:is(:popover-open, .\:popover-open),
+        .pk-toast-popover.is-open {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pk-toast-popover {
+                transition: none;
+                transform: none;
+            }
         }
 
         .alert-error {
@@ -890,10 +936,16 @@
         @endauth
     </nav>
 
-    <!-- Toast de notificaciones de carrito / favoritos -->
-    <div id="pkToast" role="status" aria-live="polite" style="display:none; position:fixed; bottom:82px; right:1.25rem; z-index:260; background:var(--verde-oscuro); color:var(--blanco); padding:0.75rem 1.05rem; border-radius:16px; box-shadow:0 12px 30px rgba(25,41,29,0.28); align-items:center; gap:0.75rem; font-size:0.84rem; font-weight:600; max-width:360px;">
-        <span id="pkToastMsg"></span>
-        <a id="pkToastLink" href="/app/carrito" style="display:none; color:var(--amarillo-brillante); text-decoration:none; font-weight:800; white-space:nowrap;">Ver carrito</a>
+    <!-- Toast verde de confirmación (notificaciones) -->
+    <div role="region" aria-label="Notificaciones" class="pk-toast-region">
+        <div id="pkToast" popover="manual" role="status" aria-live="polite" class="pk-toast-popover">
+            <x-pk-icon name="check-circle" size="18" style="color:var(--blanco);" />
+            <span id="pkToastMsg" style="flex:1;"></span>
+            <a id="pkToastLink" href="/app/carrito" style="display:none; color:var(--amarillo-brillante); text-decoration:none; font-weight:800; white-space:nowrap;">Ver carrito</a>
+            <button type="button" popovertarget="pkToast" popovertargetaction="hide" onclick="PKStore.hideToast()" style="background:none; border:none; color:rgba(255,255,255,0.85); cursor:pointer; display:inline-flex; padding:2px;" aria-label="Cerrar notificación">
+                <x-pk-icon name="x" size="15" />
+            </button>
+        </div>
     </div>
 
     <!-- Modal confirmación cambio de tienda en carrito (R11) -->
@@ -1075,9 +1127,32 @@
                     } else if (linkEl) {
                         linkEl.style.display = 'none';
                     }
-                    el.style.display = 'flex';
+                    try {
+                        if (typeof el.showPopover === 'function') {
+                            if (!el.matches(':popover-open')) el.showPopover();
+                        } else {
+                            el.classList.add('is-open');
+                        }
+                    } catch (e) {
+                        el.classList.add('is-open');
+                    }
+                    if (typeof ariaNotify === 'function') {
+                        try { ariaNotify(msg); } catch (e) {}
+                    }
                     clearTimeout(toastTimer);
-                    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3400);
+                    toastTimer = setTimeout(() => this.hideToast(), 3800);
+                },
+
+                hideToast() {
+                    const el = document.getElementById('pkToast');
+                    if (!el) return;
+                    clearTimeout(toastTimer);
+                    try {
+                        if (typeof el.hidePopover === 'function' && el.matches(':popover-open')) {
+                            el.hidePopover();
+                        }
+                    } catch (e) {}
+                    el.classList.remove('is-open');
                 },
 
                 syncBadges() {

@@ -130,6 +130,7 @@ class _CorreoScreenState extends State<CorreoScreen> {
 
     if (ok) {
       Provider.of<TiendaProvider>(context, listen: false).cargarMiTienda();
+      pkSnackOk(context, '¡Sesión iniciada correctamente!');
       if (auth.usuario?.nombres == null || auth.usuario!.nombres!.isEmpty) {
         Navigator.pushReplacement(
           context,
@@ -442,6 +443,7 @@ class _RegistroScreenState extends State<RegistroScreen> {
       }
       if (!mounted) return;
       Provider.of<TiendaProvider>(context, listen: false).cargarMiTienda();
+      pkSnackOk(context, '¡Cuenta registrada correctamente!');
       if (auth.usuario?.nombres == null || auth.usuario!.nombres!.isEmpty) {
         Navigator.pushReplacement(
           context,
@@ -811,6 +813,7 @@ class _CodigoScreenState extends State<CodigoScreen> {
 
     if (ok) {
       Provider.of<TiendaProvider>(context, listen: false).cargarMiTienda();
+      pkSnackOk(context, '¡Sesión iniciada correctamente!');
       if (auth.usuario?.nombres == null || auth.usuario!.nombres!.isEmpty) {
         Navigator.pushReplacement(
           context,
@@ -956,7 +959,10 @@ class _PerfilScreenState extends State<PerfilScreen> {
     );
 
     if (!mounted) return;
-    if (ok) Navigator.popUntil(context, (route) => route.isFirst);
+    if (ok) {
+      pkSnackOk(context, '¡Perfil completado correctamente!');
+      Navigator.popUntil(context, (route) => route.isFirst);
+    }
   }
 
   @override

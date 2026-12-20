@@ -651,21 +651,61 @@ class PKLogo extends StatelessWidget {
 
 // ─── Snackbar helpers ─────────────────────────────────────────────────────────
 void pkSnackOk(BuildContext context, String mensaje) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(mensaje, style: PKTextStyles.etiqueta.copyWith(color: PKColors.okTexto)),
-      backgroundColor: PKColors.okFondo,
-    ),
-  );
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        backgroundColor: PKColors.primario,
+        content: Row(
+          children: [
+            const Icon(Icons.check_circle_rounded, color: PKColors.sobrePrimario, size: 20),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                mensaje,
+                style: PKTextStyles.etiqueta.copyWith(
+                  color: PKColors.sobrePrimario,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
 }
 
 void pkSnackError(BuildContext context, String mensaje) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(mensaje, style: PKTextStyles.etiqueta.copyWith(color: PKColors.error)),
-      backgroundColor: PKColors.errorFondo,
-    ),
-  );
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        backgroundColor: PKColors.errorFondo,
+        content: Row(
+          children: [
+            const Icon(Icons.error_outline_rounded, color: PKColors.error, size: 20),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                mensaje,
+                style: PKTextStyles.etiqueta.copyWith(
+                  color: PKColors.error,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
 }
 
 void pkSnackInfo(BuildContext context, String mensaje) {

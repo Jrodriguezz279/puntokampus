@@ -14,6 +14,7 @@ import '../../services/pedido_service.dart';
 import '../../services/tienda_service.dart';
 import '../../widgets/pk_components.dart';
 import '../../widgets/calificar_bottom_sheet.dart';
+import '../vitrina/vitrina_screens.dart';
 import 'premium_screen.dart';
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -211,6 +212,27 @@ class _MiTiendaScreenState extends State<MiTiendaScreen> {
                       PKInfoLinea(icono: Icons.place_outlined, texto: 'Entrega: ${t.puntoEntrega!.nombre}'),
                     if (t.horario != null)
                       PKInfoLinea(icono: Icons.schedule_outlined, texto: 'Horario: ${t.horario}'),
+                    const SizedBox(height: PKSpacing.sm),
+                    SizedBox(
+                      width: double.infinity,
+                      height: 36,
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => TiendaScreen(slug: t.slug)),
+                          );
+                        },
+                        icon: const Icon(Icons.visibility_outlined, size: 16),
+                        label: const Text('Ver mi tienda', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, fontFamily: 'DMSans')),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: PKColors.verdePastel,
+                          foregroundColor: PKColors.primario,
+                          elevation: 0,
+                          shape: const StadiumBorder(),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -492,9 +514,15 @@ class _MiTiendaScreenState extends State<MiTiendaScreen> {
                                             actions: [
                                               TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancelar')),
                                               ElevatedButton(
-                                                onPressed: () {
-                                                  tiendaProv.eliminarProducto(prod.id);
+                                                onPressed: () async {
                                                   Navigator.pop(ctx);
+                                                  final ok = await tiendaProv.eliminarProducto(prod.id);
+                                                  if (!context.mounted) return;
+                                                  if (ok) {
+                                                    pkSnackOk(context, 'Producto eliminado correctamente.');
+                                                  } else {
+                                                    pkSnackError(context, tiendaProv.error ?? 'No se pudo eliminar el producto.');
+                                                  }
                                                 },
                                                 style: ElevatedButton.styleFrom(
                                                   backgroundColor: PKColors.error,
@@ -689,6 +717,12 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
       } catch (_) {}
       if (!mounted) return;
       setState(() => _guardando = false);
+      pkSnackOk(
+        context,
+        widget.tienda == null
+            ? '¡Tienda creada y publicada correctamente!'
+            : '¡Información de la tienda actualizada correctamente!',
+      );
       Navigator.pop(context);
     } else {
       setState(() => _guardando = false);
