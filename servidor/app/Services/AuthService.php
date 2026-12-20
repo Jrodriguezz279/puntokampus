@@ -66,7 +66,7 @@ class AuthService
         // Generar código de 6 dígitos aleatorio
         $codigoPlano = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
 
-        CodigoAcceso::create([
+        $registroCodigo = CodigoAcceso::create([
             'correo' => $correo,
             'codigo_hash' => Hash::make($codigoPlano),
             'proposito' => $proposito,
@@ -75,7 +75,12 @@ class AuthService
             'usado_en' => null,
         ]);
 
-        Mail::to($correo)->send(new CodigoAccesoMailable($codigoPlano));
+        try {
+            Mail::to($correo)->send(new CodigoAccesoMailable($codigoPlano));
+        } catch (\Throwable $e) {
+            $registroCodigo->delete();
+            throw $e;
+        }
 
         return $codigoPlano;
     }

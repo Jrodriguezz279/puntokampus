@@ -24,8 +24,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -286,8 +288,16 @@ class AppEstudianteController extends Controller
 
         try {
             $this->authService->solicitarCodigo($correo, 'registro');
+        } catch (ValidationException $e) {
+            return back()->withErrors($e->errors())->withInput();
         } catch (\Throwable $e) {
-            return back()->withErrors(['correo' => $e->getMessage()])->withInput();
+            Log::error('Error enviando código de registro por correo', [
+                'correo' => $correo,
+                'error'  => $e->getMessage(),
+            ]);
+            return back()->withErrors([
+                'correo' => 'No pudimos enviar el código a tu correo en este momento. Intenta nuevamente en unos segundos.',
+            ])->withInput();
         }
 
         session([
@@ -371,8 +381,16 @@ class AppEstudianteController extends Controller
 
         try {
             $this->authService->solicitarCodigoRecuperacion($correo);
+        } catch (ValidationException $e) {
+            return back()->withErrors($e->errors())->withInput();
         } catch (\Throwable $e) {
-            return back()->withErrors(['correo' => $e->getMessage()])->withInput();
+            Log::error('Error enviando código de recuperación por correo', [
+                'correo' => $correo,
+                'error'  => $e->getMessage(),
+            ]);
+            return back()->withErrors([
+                'correo' => 'No pudimos enviar el código de recuperación en este momento. Intenta nuevamente en unos segundos.',
+            ])->withInput();
         }
 
         session([
@@ -439,21 +457,22 @@ class AppEstudianteController extends Controller
             return back()->withErrors(['correo' => 'Solo se puede entrar con un correo de la UTB (termina en utb.edu.ec).'])->withInput();
         }
 
-        // Generar código de 6 dígitos
-        $codigoPlano = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        try {
+            $this->authService->solicitarCodigo($correo, 'acceso');
+        } catch (ValidationException $e) {
+            return back()->withErrors($e->errors())->withInput();
+        } catch (\Throwable $e) {
+            Log::error('Error enviando código de acceso por correo', [
+                'correo' => $correo,
+                'error'  => $e->getMessage(),
+            ]);
+            return back()->withErrors([
+                'correo' => 'No pudimos enviar el código a tu correo en este momento. Intenta nuevamente en unos segundos.',
+            ])->withInput();
+        }
 
-        CodigoAcceso::create([
-            'correo'      => $correo,
-            'codigo_hash' => Hash::make($codigoPlano),
-            'expira_en'   => now()->addMinutes(10),
-            'intentos'    => 0,
-            'usado_en'    => null,
-        ]);
-
-        // Guardar correo y código en sesión para conveniencia de pruebas
         session([
             'login_correo' => $correo,
-            'codigo_demo'  => $codigoPlano,
         ]);
 
         return redirect('/app/login/verificar');
@@ -462,16 +481,14 @@ class AppEstudianteController extends Controller
     /**
      * P03: Pantalla de Verificación de Código de 6 Dígitos
      */
-    public function verificarView(): View
+    public function verificarView(): View|RedirectResponse
     {
         $correo = session('login_correo');
         if (!$correo) {
             return redirect('/app/login');
         }
 
-        $codigoDemo = session('codigo_demo');
-
-        return view('app.verificar', compact('correo', 'codigoDemo'));
+        return view('app.verificar', compact('correo'));
     }
 
     /**
@@ -484,40 +501,28 @@ class AppEstudianteController extends Controller
         ]);
 
         $correo = session('login_correo');
-        $codigo = trim($request->input('codigo'));
-
-        $registroCodigo = CodigoAcceso::where('correo', $correo)
-            ->whereNull('usado_en')
-            ->orderBy('creado_en', 'desc')
-            ->first();
-
-        if (!$registroCodigo || $registroCodigo->expira_en->isPast()) {
-            return back()->withErrors(['codigo' => 'Este código ya venció. Pide uno nuevo.']);
+        if (!$correo) {
+            return redirect('/app/login');
         }
 
-        if (!Hash::check($codigo, $registroCodigo->codigo_hash)) {
-            $registroCodigo->increment('intentos');
-            $restantes = 5 - $registroCodigo->intentos;
-            return back()->withErrors(['codigo' => "Ese código no es correcto. Te quedan {$restantes} intentos."]);
+        try {
+            $resultado = $this->authService->verificarCodigo(
+                $correo,
+                trim($request->input('codigo')),
+                'web',
+                null,
+                'acceso'
+            );
+
+            $usuario = $resultado['usuario'];
+            Auth::login($usuario);
+
+            session()->forget(['login_correo', 'codigo_demo']);
+
+            return redirect('/app')->with('mensaje', "¡Bienvenido/a, {$usuario->nombres}!");
+        } catch (ValidationException $e) {
+            return back()->withErrors($e->errors());
         }
-
-        $registroCodigo->update(['usado_en' => now()]);
-
-        // Obtener o crear usuario
-        $usuario = Usuario::firstOrCreate(
-            ['correo' => $correo],
-            [
-                'nombres'              => explode('@', $correo)[0],
-                'estado'               => 'activa',
-                'acepto_privacidad_en' => now(),
-            ]
-        );
-
-        Auth::login($usuario);
-
-        session()->forget(['login_correo', 'codigo_demo']);
-
-        return redirect('/app')->with('mensaje', "¡Bienvenido/a, {$usuario->nombres}!");
     }
 
     /**

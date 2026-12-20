@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Mail\CodigoAccesoMailable;
 use App\Models\Categoria;
+use App\Models\CodigoAcceso;
 use App\Models\Pedido;
 use App\Models\Producto;
 use App\Models\PuntoEntrega;
@@ -10,6 +12,8 @@ use App\Models\Tienda;
 use App\Models\Usuario;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -163,5 +167,71 @@ class WebFuncionalidadTest extends TestCase
         $this->assertNotNull($pedido);
         $this->assertEquals(5.00, (float) $pedido->total);
         $this->assertCount(2, $pedido->items);
+    }
+
+    public function test_registro_web_envia_codigo_por_correo_y_completa_registro(): void
+    {
+        Mail::fake();
+        $correo = 'nuevo_reg_' . uniqid() . '@est.utb.edu.ec';
+
+        $res = $this->post('/app/registro/codigo', [
+            'correo' => $correo,
+        ]);
+        $res->assertRedirect('/app/registro/verificar');
+        $res->assertSessionHas('registro_correo', $correo);
+
+        $codigoEnviado = null;
+        Mail::assertSent(CodigoAccesoMailable::class, function (CodigoAccesoMailable $mail) use ($correo, &$codigoEnviado) {
+            $codigoEnviado = $mail->codigo;
+            return $mail->hasTo($correo);
+        });
+
+        $this->assertNotNull($codigoEnviado);
+        $this->assertMatchesRegularExpression('/^\d{6}$/', $codigoEnviado);
+
+        $resCompletar = $this->post('/app/registro/verificar', [
+            'codigo'     => $codigoEnviado,
+            'nombres'    => 'Estudiante Prueba',
+            'contrasena' => 'ClaveSeguraUTB2026!',
+        ]);
+        $resCompletar->assertRedirect('/app');
+        $this->assertDatabaseHas('usuarios', [
+            'correo'  => $correo,
+            'nombres' => 'Estudiante Prueba',
+        ]);
+    }
+
+    public function test_brevo_transport_envia_correo_por_https_y_no_bloquea_throttle_si_falla(): void
+    {
+        config([
+            'mail.default'      => 'brevo',
+            'services.brevo.key' => 'xkeysib-test-12345',
+            'mail.from.address' => 'puntokampus@gmail.com',
+            'mail.from.name'    => 'PuntoKampus',
+        ]);
+
+        Http::fake([
+            'https://api.brevo.com/v3/smtp/email' => Http::sequence()
+                ->push(['messageId' => '<abc@brevo.com>'], 201)
+                ->push(['message' => 'unauthorized'], 401),
+        ]);
+
+        $correoOk = 'brevo_ok_' . uniqid() . '@est.utb.edu.ec';
+        $resOk = $this->post('/app/registro/codigo', ['correo' => $correoOk]);
+        $resOk->assertRedirect('/app/registro/verificar');
+
+        Http::assertSent(function ($request) use ($correoOk) {
+            return $request->url() === 'https://api.brevo.com/v3/smtp/email'
+                && $request->hasHeader('api-key', 'xkeysib-test-12345')
+                && ($request['sender']['email'] ?? null) === 'puntokampus@gmail.com'
+                && ($request['to'][0]['email'] ?? null) === $correoOk
+                && str_contains((string) ($request['htmlContent'] ?? ''), 'Tu código de PuntoKampus');
+        });
+
+        // Si el envío falla, no debe dejar el registro de CodigoAcceso bloqueando reintentos
+        $correoFail = 'brevo_fail_' . uniqid() . '@est.utb.edu.ec';
+        $resFail = $this->post('/app/registro/codigo', ['correo' => $correoFail]);
+        $resFail->assertSessionHasErrors('correo');
+        $this->assertEquals(0, CodigoAcceso::where('correo', $correoFail)->count());
     }
 }

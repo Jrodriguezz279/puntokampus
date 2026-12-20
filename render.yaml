@@ -61,3 +61,11 @@ services:
         value: database
       - key: QUEUE_CONNECTION
         value: database
+      - key: MAIL_MAILER
+        value: brevo
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: PuntoKampus
+      - key: BREVO_API_KEY
+        sync: false
