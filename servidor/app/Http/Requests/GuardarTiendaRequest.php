@@ -29,20 +29,17 @@ class GuardarTiendaRequest extends FormRequest
             'punto_entrega_id' => ['nullable', 'exists:puntos_entrega,id'],
         ];
 
-        // R6: Si es creación o faltan datos de vendedor en usuario, validarlos
-        if ($esCreacion && (!$usuario->whatsapp || !$usuario->codigo_estudiante)) {
-            $reglas['codigo_estudiante'] = ['required', 'string', 'max:50'];
-            $reglas['facultad'] = ['required', 'string', 'max:100'];
-            $reglas['carrera'] = ['required', 'string', 'max:100'];
-            $reglas['semestre'] = ['required', 'integer', 'between:1,10'];
-            $reglas['whatsapp'] = ['required', 'string', 'regex:/^(\+?593|0)?9\d{8}$/'];
-        } else {
-            $reglas['codigo_estudiante'] = ['nullable', 'string', 'max:50'];
-            $reglas['facultad'] = ['nullable', 'string', 'max:100'];
-            $reglas['carrera'] = ['nullable', 'string', 'max:100'];
-            $reglas['semestre'] = ['nullable', 'integer', 'between:1,10'];
-            $reglas['whatsapp'] = ['nullable', 'string', 'regex:/^(\+?593|0)?9\d{8}$/'];
-        }
+        // R6: Al crear tienda desde Web o App Móvil, solo el WhatsApp es obligatorio si el usuario aún no lo tiene.
+        // Los datos académicos (código, facultad, carrera, semestre) son opcionales.
+        $reglas['codigo_estudiante'] = ['nullable', 'string', 'max:50'];
+        $reglas['facultad'] = ['nullable', 'string', 'max:100'];
+        $reglas['carrera'] = ['nullable', 'string', 'max:100'];
+        $reglas['semestre'] = ['nullable', 'integer', 'between:1,10'];
+        $reglas['whatsapp'] = [
+            ($esCreacion && empty($usuario?->whatsapp)) ? 'required' : 'nullable',
+            'string',
+            'regex:/^(\+?593|0)?9\d{8}$/',
+        ];
 
         return $reglas;
     }

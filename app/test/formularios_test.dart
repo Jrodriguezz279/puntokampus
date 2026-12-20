@@ -84,10 +84,12 @@ void main() {
 
       expect(find.text('Crear mi tienda'), findsWidgets);
       expect(find.text('Nombre de la tienda *'), findsOneWidget);
-      expect(find.text('Descripción *'), findsOneWidget);
+      expect(find.text('Descripción (opcional)'), findsOneWidget);
       expect(find.text('Categoría principal *'), findsOneWidget);
+      expect(find.text('Segunda categoría (opcional)'), findsOneWidget);
       expect(find.text('Punto de entrega preferido *'), findsOneWidget);
-      expect(find.text('Horario disponible *'), findsOneWidget);
+      expect(find.text('Horario de atención (opcional)'), findsOneWidget);
+      expect(find.text('WhatsApp para recibir pedidos *'), findsOneWidget);
       expect(find.text('Logo de la tienda (opcional)'), findsOneWidget);
     });
 

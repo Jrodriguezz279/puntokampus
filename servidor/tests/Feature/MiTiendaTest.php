@@ -74,6 +74,32 @@ class MiTiendaTest extends TestCase
     }
 
     /**
+     * R6: Crear tienda desde App Móvil sin datos académicos (solo WhatsApp) debe funcionar.
+     */
+    public function test_crear_tienda_sin_codigo_estudiante_ni_datos_academicos(): void
+    {
+        $usuario = $this->crearUsuario();
+        $token = $usuario->createToken('test')->plainTextToken;
+
+        $cat1 = Categoria::first();
+        $punto = PuntoEntrega::first();
+
+        $res = $this->withHeader('Authorization', "Bearer {$token}")
+            ->postJson('/api/v1/mi-tienda', [
+                'nombre' => 'Tienda Movil Sin Codigo',
+                'descripcion' => 'Postres y snacks',
+                'categoria_1_id' => $cat1->id,
+                'punto_entrega_id' => $punto->id,
+                'whatsapp' => '0998887766',
+            ]);
+
+        $res->assertStatus(201)
+            ->assertJsonPath('tienda.nombre', 'Tienda Movil Sin Codigo');
+
+        $this->assertEquals('593998887766', $usuario->fresh()->whatsapp);
+    }
+
+    /**
      * R6: No permite crear una segunda tienda a la misma cuenta.
      */
     public function test_no_permite_crear_mas_de_una_tienda_por_usuario(): void

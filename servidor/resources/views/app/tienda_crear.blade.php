@@ -92,6 +92,39 @@
                            value="{{ old('horario') }}" maxlength="100">
                 </div>
 
+                <div style="display:flex; gap:0.75rem; margin-bottom: 1rem; flex-wrap:wrap;">
+                    <div style="flex:1; min-width:160px;">
+                        <label for="hora_apertura" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">
+                            Hora de apertura (opcional)
+                        </label>
+                        <input type="time" id="hora_apertura" name="hora_apertura"
+                               class="form-control" style="width:100%; padding:0.6rem 0.85rem; border:1px solid var(--border); border-radius:8px;"
+                               value="{{ old('hora_apertura') }}">
+                    </div>
+                    <div style="flex:1; min-width:160px;">
+                        <label for="hora_cierre" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">
+                            Hora de cierre (opcional)
+                        </label>
+                        <input type="time" id="hora_cierre" name="hora_cierre"
+                               class="form-control" style="width:100%; padding:0.6rem 0.85rem; border:1px solid var(--border); border-radius:8px;"
+                               value="{{ old('hora_cierre') }}">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <span style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.4rem;">
+                        Días de atención en el campus (opcional)
+                    </span>
+                    <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                        @foreach ([1 => 'Lun', 2 => 'Mar', 3 => 'Mié', 4 => 'Jue', 5 => 'Vie', 6 => 'Sáb', 7 => 'Dom'] as $numDia => $nomDia)
+                            <label style="display:inline-flex; align-items:center; gap:0.3rem; padding:0.35rem 0.65rem; border-radius:9999px; border:1px solid var(--borde); background:var(--crema); font-size:0.8rem; font-weight:600; cursor:pointer;">
+                                <input type="checkbox" name="dias_atencion[]" value="{{ $numDia }}" {{ in_array($numDia, old('dias_atencion', [1,2,3,4,5])) ? 'checked' : '' }}>
+                                <span>{{ $nomDia }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                </div>
+
                 <div class="form-group" style="margin-bottom: 1.5rem;">
                     <label for="descripcion" style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.3rem;">
                         Descripción breve de tu tienda

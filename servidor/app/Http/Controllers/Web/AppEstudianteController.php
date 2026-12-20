@@ -584,7 +584,7 @@ class AppEstudianteController extends Controller
             'categoria_2_id'     => ['nullable', 'different:categoria_1_id', 'exists:categorias,id'],
             'punto_entrega_id'   => ['nullable', 'exists:puntos_entrega,id'],
             'horario'            => ['nullable', 'string', 'max:100'],
-            'dias_atencion'      => ['nullable', 'string', 'max:100'],
+            'dias_atencion'      => ['nullable'],
             'hora_apertura'      => ['nullable', 'string', 'max:10'],
             'hora_cierre'        => ['nullable', 'string', 'max:10'],
             'recibiendo_pedidos' => ['nullable', 'boolean'],
@@ -620,13 +620,17 @@ class AppEstudianteController extends Controller
             $tienda->logo_url = $url;
         }
 
+        $diasAtencion = is_array($datos['dias_atencion'] ?? null)
+            ? json_encode(array_values(array_map('intval', $datos['dias_atencion'])))
+            : ($datos['dias_atencion'] ?? null);
+
         $tienda->nombre = $datos['nombre'];
         $tienda->descripcion = $datos['descripcion'] ?? null;
         $tienda->categoria_1_id = $datos['categoria_1_id'];
         $tienda->categoria_2_id = $datos['categoria_2_id'] ?? null;
         $tienda->punto_entrega_id = $datos['punto_entrega_id'] ?? null;
         $tienda->horario = $datos['horario'] ?? null;
-        $tienda->dias_atencion = $datos['dias_atencion'] ?? null;
+        $tienda->dias_atencion = $diasAtencion;
         $tienda->hora_apertura = $datos['hora_apertura'] ?? null;
         $tienda->hora_cierre = $datos['hora_cierre'] ?? null;
         $tienda->recibiendo_pedidos = $request->has('recibiendo_pedidos') ? (bool) $request->input('recibiendo_pedidos') : true;
@@ -653,7 +657,7 @@ class AppEstudianteController extends Controller
             'categoria_2_id'     => ['nullable', 'different:categoria_1_id', 'exists:categorias,id'],
             'punto_entrega_id'   => ['nullable', 'exists:puntos_entrega,id'],
             'horario'            => ['nullable', 'string', 'max:100'],
-            'dias_atencion'      => ['nullable', 'string', 'max:100'],
+            'dias_atencion'      => ['nullable'],
             'hora_apertura'      => ['nullable', 'string', 'max:10'],
             'hora_cierre'        => ['nullable', 'string', 'max:10'],
             'recibiendo_pedidos' => ['nullable', 'boolean'],
@@ -684,6 +688,10 @@ class AppEstudianteController extends Controller
             $logoUrl = $this->imagenService->procesarYGuardar($request->file('logo'), 'logos');
         }
 
+        $diasAtencion = is_array($datos['dias_atencion'] ?? null)
+            ? json_encode(array_values(array_map('intval', $datos['dias_atencion'])))
+            : ($datos['dias_atencion'] ?? null);
+
         Tienda::create([
             'usuario_id'         => $usuario->id,
             'nombre'             => $datos['nombre'],
@@ -693,7 +701,7 @@ class AppEstudianteController extends Controller
             'categoria_2_id'     => $datos['categoria_2_id'] ?? null,
             'punto_entrega_id'   => $datos['punto_entrega_id'] ?? null,
             'horario'            => $datos['horario'] ?? null,
-            'dias_atencion'      => $datos['dias_atencion'] ?? null,
+            'dias_atencion'      => $diasAtencion,
             'hora_apertura'      => $datos['hora_apertura'] ?? null,
             'hora_cierre'        => $datos['hora_cierre'] ?? null,
             'recibiendo_pedidos' => $request->has('recibiendo_pedidos') ? (bool) $request->input('recibiendo_pedidos') : true,

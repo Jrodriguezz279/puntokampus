@@ -7,6 +7,7 @@ import '../../constants/app_strings.dart';
 import '../../models/pedido.dart';
 import '../../models/producto.dart';
 import '../../models/tienda.dart';
+import '../../providers/auth_provider.dart';
 import '../../providers/tienda_provider.dart';
 import '../../providers/vitrina_provider.dart';
 import '../../services/pedido_service.dart';
@@ -543,8 +544,9 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
   final _horaAperturaController = TextEditingController();
   final _horaCierreController = TextEditingController();
   bool _recibiendoPedidos = true;
-  List<int> _diasAtencion = [];
+  List<int> _diasAtencion = [1, 2, 3, 4, 5];
   int? _cat1Id;
+  int? _cat2Id;
   int? _puntoId;
   Uint8List? _logoBytes;
   String? _logoNombre;
@@ -572,7 +574,16 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
         _diasAtencion = List<int>.from(widget.tienda!.diasAtencion!);
       }
       _cat1Id = widget.tienda!.categoria1?.id;
+      _cat2Id = widget.tienda!.categoria2?.id;
       _puntoId = widget.tienda!.puntoEntrega?.id;
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final auth = Provider.of<AuthProvider>(context, listen: false);
+        if (_whatsappController.text.isEmpty && (auth.usuario?.whatsapp ?? '').isNotEmpty) {
+          _whatsappController.text = auth.usuario!.whatsapp!;
+        }
+      });
     }
   }
 
@@ -611,7 +622,20 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
     final vitrina = Provider.of<VitrinaProvider>(context, listen: false);
     final tiendaProv = Provider.of<TiendaProvider>(context, listen: false);
 
+    final nombre = _nombreController.text.trim();
+    final whatsapp = _whatsappController.text.trim();
+
+    if (nombre.length < 3) {
+      pkSnackError(context, 'El nombre de la tienda debe tener al menos 3 caracteres.');
+      return;
+    }
+    if (widget.tienda == null && whatsapp.isEmpty) {
+      pkSnackError(context, 'Ingresa tu número de WhatsApp para recibir pedidos.');
+      return;
+    }
+
     final catId = _cat1Id ?? (vitrina.categorias.isNotEmpty ? vitrina.categorias.first.id : 1);
+    final int? cat2Id = (_cat2Id != null && _cat2Id != catId) ? _cat2Id : null;
     final puntoId = _puntoId ?? (vitrina.puntosEntrega.isNotEmpty ? vitrina.puntosEntrega.first.id : 1);
 
     String? normalizarHora(String raw) {
@@ -630,12 +654,13 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
 
     setState(() => _guardando = true);
     final ok = await tiendaProv.guardarTienda(
-      nombre: _nombreController.text.trim(),
+      nombre: nombre,
       descripcion: _descripcionController.text.trim(),
       categoria1Id: catId,
+      categoria2Id: cat2Id,
       puntoEntregaId: puntoId,
       horario: _horarioController.text.trim(),
-      whatsapp: _whatsappController.text.trim(),
+      whatsapp: whatsapp,
       recibiendoPedidos: _recibiendoPedidos,
       diasAtencion: _diasAtencion,
       horaApertura: normalizarHora(_horaAperturaController.text),
@@ -727,7 +752,7 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
                   ),
                   const SizedBox(height: PKSpacing.base),
                   PKCampoEtiquetado(
-                    etiqueta: 'Descripción *',
+                    etiqueta: 'Descripción (opcional)',
                     hint: '¿Qué vendes o ofreces?',
                     maxLines: 2,
                     controller: _descripcionController,
@@ -751,7 +776,23 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
                     items: vitrina.categorias
                         .map((c) => DropdownMenuItem<int>(value: c.id, child: Text(c.nombre, style: PKTextStyles.cuerpo)))
                         .toList(),
-                    onChanged: (val) => setState(() => _cat1Id = val),
+                    onChanged: (val) => setState(() {
+                      _cat1Id = val;
+                      if (_cat2Id == val) _cat2Id = null;
+                    }),
+                  ),
+                  const SizedBox(height: PKSpacing.base),
+                  Text('Segunda categoría (opcional)', style: PKTextStyles.etiqueta),
+                  const SizedBox(height: PKSpacing.xs),
+                  DropdownButtonFormField<int?>(
+                    value: vitrina.categorias.any((c) => c.id == _cat2Id && c.id != selectedCatId) ? _cat2Id : null,
+                    items: [
+                      const DropdownMenuItem<int?>(value: null, child: Text('Ninguna', style: PKTextStyles.cuerpo)),
+                      ...vitrina.categorias
+                          .where((c) => c.id != selectedCatId)
+                          .map((c) => DropdownMenuItem<int?>(value: c.id, child: Text(c.nombre, style: PKTextStyles.cuerpo))),
+                    ],
+                    onChanged: (val) => setState(() => _cat2Id = val),
                   ),
                   const SizedBox(height: PKSpacing.base),
                   Text('Punto de entrega preferido *', style: PKTextStyles.etiqueta),
@@ -792,7 +833,7 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
                   Text('Contacto y horarios', style: PKTextStyles.tituloTarjeta),
                   const SizedBox(height: PKSpacing.base),
                   PKCampoEtiquetado(
-                    etiqueta: 'Horario disponible *',
+                    etiqueta: 'Horario de atención (opcional)',
                     hint: 'Ej. Lun a Vie 09:00 - 14:00',
                     controller: _horarioController,
                   ),
@@ -867,7 +908,7 @@ class _FormTiendaScreenState extends State<FormTiendaScreen> {
                   ),
                   const SizedBox(height: PKSpacing.base),
                   PKCampoEtiquetado(
-                    etiqueta: 'WhatsApp para pedidos',
+                    etiqueta: 'WhatsApp para recibir pedidos *',
                     hint: 'Ej. 0987654321',
                     keyboardType: TextInputType.phone,
                     controller: _whatsappController,
