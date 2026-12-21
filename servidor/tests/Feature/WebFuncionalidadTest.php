@@ -269,4 +269,46 @@ class WebFuncionalidadTest extends TestCase
         $this->assertContains($tienda->id, $ids);
         $this->assertNotNull($producto->id);
     }
+
+    public function test_assetlinks_y_confirmar_qr_android_con_fallback_web(): void
+    {
+        putenv('ANDROID_SHA256_FINGERPRINTS=AA:BB:CC:DD:EE:FF');
+        $resLinks = $this->getJson('/.well-known/assetlinks.json');
+        $resLinks->assertStatus(200)
+            ->assertJsonPath('0.target.package_name', 'ec.edu.utb.puntokampus')
+            ->assertJsonPath('0.target.sha256_cert_fingerprints.0', 'AA:BB:CC:DD:EE:FF');
+        putenv('ANDROID_SHA256_FINGERPRINTS');
+
+        [$vendedor, $tienda] = $this->crearVendedor();
+        $comprador = $this->crearComprador();
+        $punto = PuntoEntrega::first();
+
+        $pedido = Pedido::create([
+            'codigo'           => 'PK-' . strtoupper(Str::random(6)),
+            'comprador_id'     => $comprador->id,
+            'tienda_id'        => $tienda->id,
+            'punto_entrega_id' => $punto->id,
+            'hora_entrega'     => now()->addHours(2),
+            'forma_pago'       => 'efectivo',
+            'total'            => 4.50,
+            'estado'           => 'pendiente',
+            'codigo_entrega'   => Crypt::encryptString('4829'),
+        ]);
+
+        // Desde móvil Android sin ?web=1 muestra pantalla bridge con intent:// a la app y fallback a web
+        $resAndroid = $this->withHeader('User-Agent', 'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/126.0')
+            ->get("/app/pedidos/{$pedido->codigo}/confirmar?c=4829");
+        $resAndroid->assertStatus(200);
+        $resAndroid->assertSee('ec.edu.utb.puntokampus', false);
+        $resAndroid->assertSee('intent://', false);
+        $resAndroid->assertSee('web=1', false);
+
+        // Con ?web=1 (fallback cuando no está instalada la app) confirma directo en la web
+        $resWeb = $this->actingAs($vendedor)
+            ->withHeader('User-Agent', 'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/126.0')
+            ->get("/app/pedidos/{$pedido->codigo}/confirmar?c=4829&web=1");
+        $resWeb->assertRedirect('/app/mi-tienda');
+        $pedido->refresh();
+        $this->assertEquals('entregado', $pedido->estado);
+    }
 }

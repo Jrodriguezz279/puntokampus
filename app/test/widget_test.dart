@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:puntokampus/main.dart';
 import 'package:puntokampus/models/tienda.dart';
+import 'package:puntokampus/services/deep_link_service.dart';
 import 'package:puntokampus/theme/theme.dart';
 import 'package:puntokampus/widgets/pk_category_art.dart';
 import 'package:puntokampus/widgets/pk_components.dart';
@@ -196,6 +197,27 @@ void main() {
       ));
 
       expect(find.byType(PKCategoryArt), findsNWidgets(9));
+    });
+
+    test('DeepLinkService parsea App Links HTTPS y esquema puntokampus de confirmacion QR', () {
+      final httpsLink = DeepLinkService.parseConfirmacionUri(
+        Uri.parse('https://puntokampus-app.onrender.com/app/pedidos/PK-9A2B3C/confirmar?c=4829'),
+      );
+      expect(httpsLink, isNotNull);
+      expect(httpsLink!.codigoPedido, 'PK-9A2B3C');
+      expect(httpsLink.codigoEntrega, '4829');
+
+      final schemeLink = DeepLinkService.parseConfirmacionUri(
+        Uri.parse('puntokampus://confirmar-entrega?codigo=PK-XYZ999&c=1024'),
+      );
+      expect(schemeLink, isNotNull);
+      expect(schemeLink!.codigoPedido, 'PK-XYZ999');
+      expect(schemeLink.codigoEntrega, '1024');
+
+      final ignored = DeepLinkService.parseConfirmacionUri(
+        Uri.parse('https://puntokampus-app.onrender.com/app/tienda/dulce-campus'),
+      );
+      expect(ignored, isNull);
     });
   });
 }

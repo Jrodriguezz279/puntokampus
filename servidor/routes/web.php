@@ -10,6 +10,27 @@ Route::get('/', function () {
     return redirect('/app');
 });
 
+// Verificación Android App Links (.well-known/assetlinks.json)
+Route::get('/.well-known/assetlinks.json', function () {
+    $raw = (string) env('ANDROID_SHA256_FINGERPRINTS', '');
+    $fingerprints = array_values(array_filter(array_map('trim', explode(',', $raw))));
+
+    if (empty($fingerprints)) {
+        return response()->json([]);
+    }
+
+    return response()->json([
+        [
+            'relation' => ['delegate_permission/common.handle_all_urls'],
+            'target'   => [
+                'namespace'                => 'android_app',
+                'package_name'             => 'ec.edu.utb.puntokampus',
+                'sha256_cert_fingerprints' => $fingerprints,
+            ],
+        ],
+    ]);
+});
+
 // Páginas Públicas Exigidas por Google Play y Políticas
 Route::get('/privacidad', [PaginasPublicasController::class, 'privacidad']);
 Route::get('/borrar-cuenta', [PaginasPublicasController::class, 'borrarCuentaForm']);

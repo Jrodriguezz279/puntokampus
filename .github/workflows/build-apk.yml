@@ -59,6 +59,14 @@ jobs:
         working-directory: app
         run: flutter build apk --release
 
+      - name: 🔐 Extraer huella SHA-256 del APK para App Links
+        id: cert
+        run: |
+          SHA256=$(keytool -printcert -jarfile app/build/app/outputs/flutter-apk/app-release.apk | grep -m1 "SHA256:" | sed 's/.*SHA256:[[:space:]]*//')
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+          echo "### App Links SHA-256" >> "$GITHUB_STEP_SUMMARY"
+          echo "\`ANDROID_SHA256_FINGERPRINTS=$SHA256\`" >> "$GITHUB_STEP_SUMMARY"
+
       - name: 📤 Subir APK como artefacto descargable
         uses: actions/upload-artifact@v4
         with:
@@ -75,10 +83,9 @@ jobs:
           name: "PuntoKampus UTB (Última versión APK)"
           body: |
             ### 📱 PuntoKampus UTB - APK Release Oficial
-            - Confirmación de entrega con código de 4 dígitos para vendedores.
-            - Edición completa de productos (nombre, precio, descripción, foto y disponibilidad).
-            - Diseño visual Warm Editorial.
-            - Descarga directa del APK sin descomprimir zip.
+            - Confirmación de entrega por escaneo QR directo en la app móvil.
+            - Vitrina enfocada en tiendas con categorías vectoriales.
+            - SHA-256 para Android App Links (`ANDROID_SHA256_FINGERPRINTS`): `${{ steps.cert.outputs.sha256 }}`
           files: app/build/app/outputs/flutter-apk/app-release.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

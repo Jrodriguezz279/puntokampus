@@ -1095,8 +1095,26 @@ class AppEstudianteController extends Controller
     /**
      * Tramo 2: Confirmación directa por escaneo de código QR desde la cámara del vendedor
      */
-    public function confirmarEntregaWeb(Request $request, string $codigo): RedirectResponse
+    public function confirmarEntregaWeb(Request $request, string $codigo): View|RedirectResponse
     {
+        $codigoIngresado = trim((string) $request->query('c', ''));
+
+        // Si el escaneo se abrió desde un navegador Android sin App Link verificado y no pidió ?web=1,
+        // intentar abrir primero la app PuntoKampus (con fallback automático a la web si no está instalada).
+        $ua = strtolower((string) $request->userAgent());
+        if (str_contains($ua, 'android') && $request->query('web') !== '1') {
+            $queryC = $codigoIngresado !== '' ? ('?c=' . rawurlencode($codigoIngresado)) : '';
+            $webFallbackUrl = url("/app/pedidos/{$codigo}/confirmar") . ($queryC !== '' ? "{$queryC}&web=1" : '?web=1');
+            $host = $request->getHttpHost() ?: 'puntokampus-app.onrender.com';
+            $intentUrl = "intent://{$host}/app/pedidos/{$codigo}/confirmar{$queryC}#Intent;scheme=https;package=ec.edu.utb.puntokampus;S.browser_fallback_url=" . rawurlencode($webFallbackUrl) . ';end';
+
+            return view('app.confirmar_qr_handoff', [
+                'codigo'         => $codigo,
+                'intentUrl'      => $intentUrl,
+                'webFallbackUrl' => $webFallbackUrl,
+            ]);
+        }
+
         Pedido::vencerPendientesExpirados();
         $pedido = Pedido::where('codigo', $codigo)->firstOrFail();
         $usuario = Auth::user();
@@ -1119,8 +1137,6 @@ class AppEstudianteController extends Controller
         if ($pedido->codigo_bloqueado) {
             return redirect('/app/mi-tienda')->withErrors(['general' => 'Código bloqueado tras 5 intentos fallidos. Contacta al administrador para desbloquear.']);
         }
-
-        $codigoIngresado = trim((string) $request->query('c', ''));
 
         if (empty($codigoIngresado) || !$pedido->verificarCodigoEntrega($codigoIngresado)) {
             $pedido->refresh();
