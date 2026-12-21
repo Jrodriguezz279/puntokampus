@@ -283,90 +283,10 @@ class _CorreoScreenState extends State<CorreoScreen> {
                       ),
                     ),
                   ),
-
-                  const SizedBox(height: PKSpacing.xl),
-
-                  // ── Acceso rápido demo ────────────────────────────────────────
-                  Center(
-                    child: Text(
-                      'Acceso rápido de evaluación (con contraseña guardada):',
-                      style: PKTextStyles.etiqueta,
-                    ),
-                  ),
-                  const SizedBox(height: PKSpacing.sm),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _BotonAccesoRapido(
-                          label: 'María\nCompradora',
-                          icono: Icons.shopping_bag_outlined,
-                          onTap: () {
-                            _correoController.text = 'maria.compradora@est.utb.edu.ec';
-                            _passwordController.text = 'Compradora2026!';
-                            _iniciarSesion();
-                          },
-                        ),
-                      ),
-                      const SizedBox(width: PKSpacing.sm),
-                      Expanded(
-                        child: _BotonAccesoRapido(
-                          label: 'Carlos\nVendedor',
-                          icono: Icons.storefront_outlined,
-                          onTap: () {
-                            _correoController.text = 'carlos.vendedor@est.utb.edu.ec';
-                            _passwordController.text = 'Vendedor2026!';
-                            _iniciarSesion();
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
                 ],
               ),
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _BotonAccesoRapido extends StatelessWidget {
-  final String label;
-  final IconData icono;
-  final VoidCallback onTap;
-
-  const _BotonAccesoRapido({
-    required this.label,
-    required this.icono,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: PKSpacing.md, horizontal: PKSpacing.sm),
-        decoration: BoxDecoration(
-          color: PKColors.primarioSuave,
-          borderRadius: PKRadii.botonAll,
-          border: Border.all(color: PKColors.primarioSuaveTexto.withAlpha(50)),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icono, size: 18, color: PKColors.primarioSuaveTexto),
-            const SizedBox(width: PKSpacing.xs),
-            Text(
-              label,
-              textAlign: TextAlign.center,
-              style: PKTextStyles.etiqueta.copyWith(
-                color: PKColors.primarioSuaveTexto,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
         ),
       ),
     );
